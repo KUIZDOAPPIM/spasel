@@ -1,0 +1,59 @@
+1
+00:00:08,100 --> 00:00:14,900
+Dua misi hari ini: prompt dokumen sekolah, dan kehadiran ibu bapa dengan kod QR.
+
+2
+00:00:15,600 --> 00:00:22,400
+AI hanya sebaik arahan yang kita beri. Satu prompt lengkap jimat lima kali pembetulan.
+
+3
+00:00:23,100 --> 00:00:29,900
+Enam kepingan: Peranan, Tugasan, Konteks, Format, Gaya dan Had.
+
+4
+00:00:30,600 --> 00:00:37,400
+Nyatakan saiz, tarikh, tema dan warna. Taip teks sendiri di Canva supaya ejaan tepat.
+
+5
+00:00:38,100 --> 00:00:44,900
+Beri format sekolah dan fakta sebenar. Suruh AI bertanya jika maklumat tidak cukup.
+
+6
+00:00:45,600 --> 00:00:52,400
+Tampal nota kasar program. AI susun dalam jadual satu muka surat A4.
+
+7
+00:00:53,100 --> 00:00:59,900
+Minta tiga pilihan ayat dan latar tanpa teks. Ratusan nama? Guna Bulk Create.
+
+8
+00:01:00,600 --> 00:01:07,400
+Sebut subjek, tahun, topik dan tahap murid. Minta skema jawapan sekali.
+
+9
+00:01:08,100 --> 00:01:14,900
+Jangan masukkan data peribadi murid. Semak fakta sebelum diedarkan.
+
+10
+00:01:15,600 --> 00:01:22,400
+Ibu bapa imbas, isi 30 saat, data terus masuk ke Google Sheets.
+
+11
+00:01:23,100 --> 00:01:29,900
+Bina Google Form: nama penjaga, hubungan, nama murid, kelas dan tujuan datang.
+
+12
+00:01:30,600 --> 00:01:37,400
+Pastikan tiada log masuk. Akaun DELIMa: matikan had pengguna organisasi.
+
+13
+00:01:38,100 --> 00:01:44,900
+Salin pautan borang, tampal, dan kod QR terus terhasil dalam slaid.
+
+14
+00:01:45,600 --> 00:01:52,400
+Cetak, tampal di pintu masuk, dan uji guna telefon orang lain sehari sebelum.
+
+15
+00:01:53,100 --> 00:01:59,900
+Terima kasih. Fasilitator: Cikgu Syazone. Kuasa AI, untuk kerja yang lebih pantas.
