@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengkel AI Guru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  cinematic, hushed, minimal: a doomsday countdown in iron and emerald
+   IDEA   a film's title cards: black iron plates, one emerald glow, a clock one minute to twelve
+   PICTURE the doomsday clock ring on the title; a five-station route for the QR flow; live QR maker
+   COLOUR  near-black iron ground, steel ink, one emerald accent (fixed: one visual world)
+   TYPE    Cinzel (regal, carved) + Inter, IBM Plex Mono for prompts
+   LAYOUT  one slide per screen, horizontal snap; two columns on laptop, stacked on phone */
+:root{color-scheme:dark;--bg:#060908;--plate:#0e1412;--plate2:#131b18;--line:#24302b;--ink:#e7ede9;--mute:#93a29c;--em:#2ee597;--em2:#138a57;--glow:rgba(46,229,151,.16)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,82px)}
+h2{font-size:clamp(30px,3.8vw,50px);margin-bottom:.45em}
+h3{font-size:20px;font-weight:600;margin-bottom:.35em}
+p{margin:0 0 .8em;max-width:62ch}
+.mute{color:var(--mute)}
+.em{color:var(--em)}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;display:flex;position:relative;background:radial-gradient(ellipse 70% 60% at 100% 0%,var(--glow),transparent 60%),radial-gradient(ellipse 60% 50% at 0% 100%,rgba(46,229,151,.05),transparent 70%)}
+.in{width:min(1200px,100%);margin:auto;padding:clamp(28px,6vh,72px) max(5vw,20px) 104px;position:relative;z-index:1}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--mute)}
+ul.l{margin:0 0 1em;padding:0;list-style:none}
+ul.l li{padding:8px 0 8px 22px;border-top:1px solid var(--line);position:relative}
+ul.l li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;border:1.5px solid var(--em);transform:rotate(45deg)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--mute);margin:0 6px 6px 0}
+.note{border-left:2px solid var(--em);padding:10px 14px;background:var(--plate);border-radius:0 8px 8px 0;font-size:15px;margin-top:14px}
+.note b{color:var(--em);font-weight:600}
+/* title slide */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px}
+.ring{width:100%;aspect-ratio:1;display:block;max-height:72vh}
+.ring .tk{transform-origin:300px 300px;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ring .tk{animation:none}.deck{scroll-behavior:auto}}
+.kicker{font-size:17px;color:var(--em);margin-bottom:18px}
+.by{margin-top:28px;font-size:15px;color:var(--mute)}
+/* agenda */
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:12px}
+.part{background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:26px}
+.part .big{font-family:Cinzel,serif;font-size:64px;line-height:1;color:var(--em);opacity:.9}
+/* formula */
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:8px}
+.pl{background:linear-gradient(180deg,var(--plate2),var(--plate));border:1px solid var(--line);border-radius:12px;padding:18px}
+.pl h3{color:var(--em);font-size:19px}
+.pl p{font-size:14.5px;margin:0 0 8px;color:var(--mute)}
+.pl i{display:block;font-style:normal;font-size:14px;color:var(--ink);border-top:1px dashed var(--line);padding-top:8px}
+/* prompt box */
+.pb{background:#0a0f0d;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(46,229,151,.06),0 30px 60px -30px rgba(46,229,151,.25)}
+.pbh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);background:var(--plate)}
+.pbh span{font-size:14px;color:var(--mute)}
+.pb pre{margin:0;padding:18px;white-space:pre-wrap;font:14.5px/1.62 "IBM Plex Mono",ui-monospace,monospace;color:#cfd8d4;max-height:min(58vh,560px);overflow:auto;outline:none}
+.pb pre:focus{box-shadow:inset 0 0 0 2px var(--em2)}
+.pb b{color:var(--em);font-weight:500}
+button,.btn{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--plate2);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--em2)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--em);outline-offset:2px}
+button.pri{background:var(--em);color:#04120b;border-color:var(--em)}
+/* table */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);background:var(--plate);font-size:14px}
+tr:last-child td{border-bottom:0}
+td b{color:var(--em);font-weight:600}
+/* steps */
+ol.st{counter-reset:k;list-style:none;margin:0;padding:0}
+ol.st li{counter-increment:k;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+ol.st li::before{content:counter(k);width:34px;height:34px;border:1.5px solid var(--em);border-radius:50%;display:grid;place-items:center;font:600 15px Inter;color:var(--em)}
+kbd{font:500 13.5px "IBM Plex Mono",monospace;background:var(--plate2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;white-space:nowrap}
+/* route */
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin:34px 0 10px}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:38px;height:2px;background:linear-gradient(90deg,var(--em2),var(--em),var(--em2))}
+.stn{text-align:center;position:relative;padding:0 6px}
+.stn .n{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;background:var(--bg);border:2px solid var(--em);display:grid;place-items:center;box-shadow:0 0 0 8px var(--bg),0 0 40px var(--glow)}
+.stn svg{width:34px;height:34px;fill:none;stroke:var(--em);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stn b{display:block;font-size:16px}
+.stn span{font-size:14px;color:var(--mute)}
+/* qr tool */
+.qr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:start;background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:20px}
+.qr label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.qr input{width:100%;font:16px "IBM Plex Mono",monospace;color:var(--ink);background:#0a0f0d;border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:44px}
+.qbox{background:#fff;padding:14px;border-radius:10px;width:212px;height:212px;display:grid;place-items:center}
+.qbox img,.qbox canvas{display:block;width:184px!important;height:184px!important}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.4em}
+/* closing */
+.end h1{font-size:clamp(44px,7vw,96px)}
+.recap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px max(2vw,12px);background:linear-gradient(180deg,rgba(6,9,8,0),rgba(6,9,8,.94) 35%)}
+.nav .tr{flex:1;height:2px;background:var(--line);position:relative;border-radius:2px}
+.nav .fl{position:absolute;left:0;top:0;bottom:0;background:var(--em);width:0;transition:width .3s}
+.nav .ct{font:500 14px "IBM Plex Mono",monospace;color:var(--mute);white-space:nowrap;min-width:5.2em;text-align:center}
+.nav button{width:44px;padding:0;display:grid;place-items:center}
+.nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.two,.hero{grid-template-columns:minmax(0,1fr)}.hero .ring{max-width:340px;margin:0 auto;order:-1}.recap,.parts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.route{grid-template-columns:minmax(0,1fr);gap:14px}.route::before{left:45px;right:auto;top:10px;bottom:10px;width:2px;height:auto}.stn{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;text-align:left;align-items:center}.stn .n{margin:0}.qr{grid-template-columns:minmax(0,1fr)}.qbox{margin:0 auto}table{font-size:14px}th,td{padding:8px 10px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="core"><stop offset="0" stop-color="#2ee597" stop-opacity=".55"/><stop offset=".55" stop-color="#138a57" stop-opacity=".18"/><stop offset="1" stop-color="#060908" stop-opacity="0"/></radialGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2723"/><stop offset="1" stop-color="#0b100e"/></linearGradient>
+  </defs>
+  <symbol id="ring" viewBox="0 0 600 600">
+    <circle cx="300" cy="300" r="292" fill="url(#iron)" stroke="#24302b" stroke-width="1.5"/>
+    <circle cx="300" cy="300" r="270" fill="none" stroke="#24302b"/>
+    <g class="tk" id="ticks"></g>
+    <circle cx="300" cy="300" r="205" fill="none" stroke="#2ee597" stroke-opacity=".28"/>
+    <circle cx="300" cy="300" r="190" fill="url(#core)"/>
+    <circle cx="300" cy="300" r="120" fill="none" stroke="#2ee597" stroke-opacity=".5" stroke-dasharray="2 7"/>
+    <circle cx="300" cy="300" r="62" fill="#060908" stroke="#2ee597" stroke-width="2"/>
+    <line x1="300" y1="300" x2="300" y2="58" stroke="#e7ede9" stroke-width="4" stroke-linecap="round"/>
+    <line x1="300" y1="300" x2="276" y2="72" stroke="#2ee597" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="300" cy="300" r="9" fill="#2ee597"/>
+  </symbol>
+</svg>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="s" id="s1" data-t="Tajuk"><div class="in hero">
+  <div>
+    <div class="kicker">Bengkel literasi AI untuk guru</div>
+    <h1>Satu minit sebelum <span class="em">siap</span>.</h1>
+    <p class="lead" style="margin-top:22px">Prompt untuk banner, kertas kerja, laporan satu muka, sijil dan lembaran kerja. Kemudian, kehadiran ibu bapa dengan Google Form dan kod QR.</p>
+    <p class="by">Tekan <kbd>→</kbd> atau butang di bawah untuk mula</p>
+  </div>
+  <svg class="ring" aria-label="Jam doomsday, satu minit sebelum dua belas"><use href="#ring"/></svg>
+</div></section>
+
+<!-- 2 -->
+<section class="s" id="s2" data-t="Agenda"><div class="in">
+  <h2>Dua misi hari ini</h2>
+  <div class="parts">
+    <div class="part"><div class="big">A</div><h3>Prompt dokumen sekolah</h3>
+      <ul class="l"><li>Formula prompt 6 bahagian</li><li>Banner &amp; bunting</li><li>Kertas kerja program</li><li>Laporan satu muka surat (OPR)</li><li>Sijil penghargaan</li><li>Lembaran kerja murid</li></ul></div>
+    <div class="part"><div class="big">B</div><h3>Kehadiran ibu bapa dengan QR</h3>
+      <ul class="l"><li>Bina Google Form kehadiran</li><li>Tetapan supaya tiada log masuk</li><li>Jana kod QR (alat dalam slaid)</li><li>Pamer, rekod &amp; semak di Google Sheets</li><li>Senarai semak sebelum hari program</li></ul></div>
+  </div>
+</div></section>
+
+<!-- 3 -->
+<section class="s" id="s3" data-t="Bahagian A"><div class="in hero">
+  <div>
+    <div class="kicker">Bahagian A</div>
+    <h1>Prompt yang menyiapkan dokumen</h1>
+    <p class="lead" style="margin-top:22px">AI hanya sebaik arahan yang diberi. Satu prompt lengkap menjimatkan lima kali pembetulan.</p>
+    <span class="tag">ChatGPT</span><span class="tag">Gemini</span><span class="tag">Copilot</span><span class="tag">Canva Magic</span>
+  </div>
+  <svg class="ring" aria-hidden="true"><use href="#ring"/></svg>
+</div></section>
+
+<!-- 4 -->
+<section class="s" id="s4" data-t="Formula prompt"><div class="in">
+  <h2>Formula prompt: 6 kepingan besi</h2>
+  <p class="lead">Masukkan keenam-enam ini dan hasilnya hampir siap guna pada cubaan pertama.</p>
+  <div class="plates">
+    <div class="pl"><h3>Peranan</h3><p>Siapa AI patut jadi.</p><i>“Anda Penolong Kanan HEM yang berpengalaman.”</i></div>
+    <div class="pl"><h3>Tugasan</h3><p>Apa yang perlu dihasilkan.</p><i>“Sediakan kertas kerja rasmi.”</i></div>
+    <div class="pl"><h3>Konteks</h3><p>Fakta sebenar program.</p><i>Nama sekolah, tarikh, tempat, peserta, bajet.</i></div>
+    <div class="pl"><h3>Format</h3><p>Struktur dan saiz.</p><i>“Jadual 2 lajur, satu muka A4.”</i></div>
+    <div class="pl"><h3>Gaya</h3><p>Nada dan bahasa.</p><i>“Bahasa Melayu formal, ayat ringkas.”</i></div>
+    <div class="pl"><h3>Had</h3><p>Apa yang dielakkan.</p><i>“Jangan reka nama orang. Tanya jika tak cukup maklumat.”</i></div>
+  </div>
+</div></section>
+
+<!-- 5 -->
+<section class="s" id="s5" data-t="Banner"><div class="in two">
+  <div>
+    <h2>Banner &amp; bunting</h2>
+    <p class="lead">Untuk AI penjana imej: ChatGPT, Gemini atau Canva Magic Media.</p>
+    <ul class="l"><li>Nyatakan saiz sebenar: 2×5 kaki (bunting) atau 10×3 kaki (banner).</li><li>Sebut warna, ilustrasi dan ruang untuk logo.</li><li>Pilih yang terbaik daripada 3–4 hasil, kemudian minta ubah.</li></ul>
+    <div class="note"><b>Petua:</b> AI imej kerap salah eja. Jana latar dan ilustrasi sahaja, kemudian taip teks sendiri di Canva.</div>
+  </div>
+  <div class="pb"><div class="pbh"><span>Prompt banner · klik untuk edit</span><button class="cp">Salin</button></div>
+<pre contenteditable="true" spellcheck="false">Reka sebuah bunting menegak bersaiz <b>2 kaki x 5 kaki</b> untuk program <b>Hari Sukan Tahunan 2027</b> di <b>SK Taman Seri</b>.
+
+Maklumat untuk dipaparkan:
+- Tarikh: <b>20 Mac 2027 (Sabtu)</b>
+- Masa: <b>7.30 pagi</b>
+- Tempat: <b>Padang Sekolah</b>
+- Tema: <b>"Sukan Membina Juara"</b>
+
+Gaya: moden dan bersih, warna utama <b>biru tua dan kuning</b>, ilustrasi <b>murid sekolah rendah berlari di trek</b>.
+Sediakan ruang kosong di bahagian atas untuk logo sekolah dan logo KPM.
+Semua teks dalam Bahasa Melayu, ejaan tepat, fon tebal yang mudah dibaca dari jauh. Jangan tambah teks lain.</pre></div>
+</div></section>
+
+<!-- 6 -->
+<section class="s" id="s6" data-t="Kertas kerja"><div class="in two">
+  <div>
+    <h2>Kertas kerja program</h2>
+    <p class="lead">Berikan struktur format sekolah Malaysia supaya AI tidak mereka format sendiri.</p>
+    <ul class="l"><li>Isi fakta sebenar: tarikh, peserta, bajet dan sumber dana.</li><li>Minta jadual untuk tentatif dan anggaran belanja.</li><li>Ayat terakhir prompt memaksa AI bertanya dahulu.</li></ul>
+    <div class="note"><b>Susulan:</b> “Semak jumlah bajet”, “Tambah 1 objektif berkaitan sahsiah”, “Tukar ke format Word”.</div>
+  </div>
+  <div class="pb"><div class="pbh"><span>Prompt kertas kerja · klik untuk edit</span><button class="cp">Salin</button></div>
+<pre contenteditable="true" spellcheck="false">Anda seorang <b>Penolong Kanan Kokurikulum</b> yang berpengalaman. Sediakan kertas kerja rasmi untuk program <b>Kem Kepimpinan Pengawas 2027</b> di <b>SMK Bandar Baru</b>.
+
+Maklumat:
+- Tarikh: <b>14 hingga 15 Mei 2027</b>
+- Tempat: <b>Dewan Sekolah</b>
+- Peserta: <b>60 orang pengawas</b>
+- Anggaran bajet: <b>RM2,500</b> (sumber: <b>PIBG</b>)
+
+Gunakan format ini:
+1. Tajuk  2. Pengenalan  3. Rasional
+4. Objektif (3 hingga 4, kata kerja yang boleh diukur)
+5. Tarikh, masa dan tempat  6. Sasaran
+7. Tentatif program (jadual mengikut hari)
+8. Jawatankuasa pelaksana (jawatan sahaja, tanpa nama)
+9. Anggaran perbelanjaan (jadual, jumlah mesti tepat)
+10. Penutup
+11. Ruang: Disediakan oleh / Disemak oleh / Diluluskan oleh
+
+Bahasa Melayu formal, ayat ringkas. Jika ada maklumat penting yang tiada, tanya saya dahulu sebelum menulis.</pre></div>
+</div></section>
+
+<!-- 7 -->
+<section class="s" id="s7" data-t="Laporan satu muka"><div class="in two">
+  <div>
+    <h2>Laporan satu muka surat</h2>
+    <p class="lead">One Page Report (OPR) selepas program. Tampal nota kasar anda, biar AI menyusun.</p>
+    <ul class="l"><li>Sertakan angka penglibatan sebenar.</li><li>Minta kekuatan dan penambahbaikan secara jujur.</li><li>Ruang gambar berlabel memudahkan susun atur di Canva atau Word.</li></ul>
+    <div class="note"><b>Terus siap cetak:</b> tambah “Hasilkan dalam HTML bersaiz A4 yang boleh dicetak” atau tampal hasil ke templat OPR Canva.</div>
+  </div>
+  <div class="pb"><div class="pbh"><span>Prompt OPR · klik untuk edit</span><button class="cp">Salin</button></div>
+<pre contenteditable="true" spellcheck="false">Sediakan Laporan Satu Muka Surat (One Page Report) untuk program <b>Bacaan Perdana Bulan Bahasa</b> yang telah diadakan pada <b>12 Oktober 2026, 7.30 hingga 9.00 pagi</b> di <b>Dataran Perhimpunan SK Taman Seri</b>.
+
+Penglibatan: <b>420 murid dan 28 guru</b>.
+Nota aktiviti saya: <b>murid membaca senyap 20 minit, deklamasi sajak oleh murid Tahun 5, cabutan bertuah 10 buah buku, ucapan Guru Besar</b>.
+
+Susun dalam jadual 2 lajur dengan baris:
+Nama program | Tarikh, masa dan tempat | Objektif | Sasaran dan penglibatan | Ringkasan aktiviti (3 hingga 4 poin) | Kekuatan | Penambahbaikan | Ruang 4 gambar berkapsyen | Disediakan oleh
+
+Muat dalam satu muka surat A4. Bahasa Melayu formal, ringkas dan padat. Jangan tambah fakta yang tiada dalam nota saya.</pre></div>
+</div></section>
+
+<!-- 8 -->
+<section class="s" id="s8" data-t="Sijil"><div class="in two">
+  <div>
+    <h2>Sijil penghargaan</h2>
+    <p class="lead">Dua kerja dalam satu prompt: ayat sijil dan prompt latar sijil.</p>
+    <ul class="l"><li>Minta 3 pilihan ayat, pilih yang paling sesuai.</li><li>Latar sijil tanpa teks supaya nama mudah dimasukkan.</li><li>Saiz A4 melintang ialah format paling selamat dicetak.</li></ul>
+    <div class="note"><b>Ratusan nama?</b> Senaraikan nama dalam Google Sheets, kemudian guna <b>Bulk Create</b> di Canva (akaun pendidikan) atau add-on <b>Autocrat</b> dengan Google Slides.</div>
+  </div>
+  <div class="pb"><div class="pbh"><span>Prompt sijil · klik untuk edit</span><button class="cp">Salin</button></div>
+<pre contenteditable="true" spellcheck="false">Tulis teks untuk <b>Sijil Penghargaan</b> kepada <b>guru pengiring</b> sempena <b>Kejohanan Olahraga Peringkat Daerah 2026</b> anjuran <b>SK Taman Seri</b>.
+
+1. Beri 3 pilihan ayat penghargaan (formal, 1 hingga 2 baris).
+2. Susun teks sijil: tajuk sijil, "Dengan ini disahkan bahawa", ruang nama, ayat penghargaan, tarikh <b>25 November 2026</b>, ruang tandatangan <b>Guru Besar</b>.
+3. Kemudian tulis satu prompt reka bentuk untuk latar sijil:
+   - A4 melintang
+   - bingkai <b>emas nipis</b> dengan latar <b>hijau zamrud tua</b>
+   - ruang kosong besar di tengah untuk teks
+   - tiada sebarang teks atau huruf dalam gambar
+
+Bahasa Melayu formal.</pre></div>
+</div></section>
+
+<!-- 9 -->
+<section class="s" id="s9" data-t="Lembaran kerja"><div class="in two">
+  <div>
+    <h2>Lembaran kerja murid</h2>
+    <p class="lead">Sebut subjek, tahun, topik, tahap murid dan jenis soalan. AI akan ikut kurikulum jika anda menyebutnya.</p>
+    <ul class="l"><li>Minta skema jawapan di halaman berasingan.</li><li>Nyatakan masa menjawab supaya bilangan soalan munasabah.</li><li>Rajah: minta AI terangkan rajah, lukis atau cari sendiri.</li></ul>
+    <div class="note"><b>Pembezaan:</b> “Buat 3 versi lembaran yang sama: murid lemah, sederhana dan cemerlang.”</div>
+  </div>
+  <div class="pb"><div class="pbh"><span>Prompt lembaran kerja · klik untuk edit</span><button class="cp">Salin</button></div>
+<pre contenteditable="true" spellcheck="false">Anda guru <b>Sains Tahun 4</b> yang mahir KSSR (Semakan). Hasilkan lembaran kerja bertajuk <b>Kitaran Hidup Haiwan</b> untuk murid <b>tahap sederhana</b>, masa menjawab <b>30 minit</b>.
+
+Kandungan:
+A. <b>5</b> soalan aneka pilihan (A, B, C, D)
+B. <b>5</b> soalan isi tempat kosong, sediakan kotak kata
+C. Rajah kitaran hidup <b>rama-rama</b> untuk dilabel (terangkan rajah yang perlu dilukis)
+D. <b>1</b> soalan KBAT
+
+Tandakan tahap penguasaan (TP1 hingga TP4) bagi setiap bahagian.
+Arahan ringkas, bahasa mudah difahami murid 10 tahun, ruang jawapan yang cukup.
+Sertakan skema jawapan pada halaman berasingan.</pre></div>
+</div></section>
+
+<!-- 10 -->
+<section class="s" id="s10" data-t="Petua &amp; etika"><div class="in two">
+  <div>
+    <h2>Tiga ayat ajaib</h2>
+    <ul class="l">
+      <li><b>“Tanya saya dahulu jika maklumat tidak cukup.”</b><br><span class="mute">Elak AI mereka fakta.</span></li>
+      <li><b>“Beri 3 pilihan.”</b><br><span class="mute">Lebih cepat memilih daripada membetulkan.</span></li>
+      <li><b>“Semak semula ejaan, jumlah dan tarikh.”</b><br><span class="mute">AI kadang tersilap mengira bajet dan hari.</span></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Garis merah</h2>
+    <ul class="l">
+      <li>Jangan masukkan data peribadi murid: nombor MyKid, alamat, maklumat kesihatan.</li>
+      <li>Guna nama samaran, contohnya “Murid A”, semasa meminta ulasan.</li>
+      <li>Semak fakta kurikulum dengan DSKP sebelum diedarkan.</li>
+      <li>Anda tetap penulis dokumen: baca sebelum tandatangan.</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 11 -->
+<section class="s" id="s11" data-t="Bahagian B"><div class="in">
+  <div class="kicker">Bahagian B</div>
+  <h1 style="font-size:clamp(36px,5vw,64px)">Kehadiran ibu bapa dengan kod QR</h1>
+  <p class="lead" style="margin-top:16px">Ibu bapa tiba, imbas, isi 30 saat. Anda dapat senarai lengkap dengan cap masa, tanpa buku log.</p>
+  <div class="route">
+    <div class="stn"><div class="n"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><b>Google Form</b><span>Soalan kehadiran</span></div></div>
+    <div class="stn"><div class="n"><svg viewBox="0 0 24 24"><path d="M9 15l6-6"/><path d="M11 6.5l1.5-1.5a3.5 3.5 0 015 5L16 11.5"/><path d="M13 17.5L11.5 19a3.5 3.5 0 01-5-5L8 12.5"/></svg></div><div><b>Pautan</b><span>Terbit &amp; salin</span></div></div>
+    <div class="stn"><div class="n"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3"/></svg></div><div><b>Kod QR</b><span>Cetak &amp; tampal</span></div></div>
+    <div class="stn"><div class="n"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><b>Ibu bapa imbas</b><span>Kamera telefon</span></div></div>
+    <div class="stn"><div class="n"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M9 4v16"/></svg></div><div><b>Google Sheets</b><span>Data masa nyata</span></div></div>
+  </div>
+</div></section>
+
+<!-- 12 -->
+<section class="s" id="s12" data-t="Langkah 1: Bina borang"><div class="in two">
+  <div>
+    <div class="kicker">Langkah 1</div>
+    <h2>Bina borang</h2>
+    <ol class="st">
+      <li><div>Buka <kbd>forms.google.com</kbd> dan pilih <b>Kosong</b> (Blank).</div></li>
+      <li><div>Tajuk: <b>Kehadiran Ibu Bapa: Hari Terbuka 2027</b>. Dalam penerangan, nyatakan tujuan data dikumpul.</div></li>
+      <li><div>Tambah soalan seperti jadual. Hidupkan suis <b>Wajib</b> (Required).</div></li>
+      <li><div>Klik ikon mata <b>Pratonton</b> untuk lihat paparan telefon.</div></li>
+    </ol>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Soalan</th><th>Jenis</th><th>Wajib</th></tr></thead>
+    <tbody>
+      <tr><td>Nama ibu / bapa / penjaga</td><td>Jawapan ringkas</td><td><b>Ya</b></td></tr>
+      <tr><td>Hubungan dengan murid</td><td>Pilihan berganda: Bapa, Ibu, Penjaga</td><td><b>Ya</b></td></tr>
+      <tr><td>Nama murid</td><td>Jawapan ringkas</td><td><b>Ya</b></td></tr>
+      <tr><td>Kelas murid</td><td>Lungsur (Dropdown): 1 Bestari, 1 Cemerlang…</td><td><b>Ya</b></td></tr>
+      <tr><td>Tujuan kedatangan</td><td>Lungsur: Ambil kad laporan, Jumpa guru kelas, Urusan pejabat, Lain-lain</td><td><b>Ya</b></td></tr>
+      <tr><td>No. telefon</td><td>Jawapan ringkas + pengesahan nombor</td><td>Tidak</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- 13 -->
+<section class="s" id="s13" data-t="Langkah 2: Tetapan"><div class="in two">
+  <div>
+    <div class="kicker">Langkah 2</div>
+    <h2>Tetapan supaya tiada log masuk</h2>
+    <p class="lead">Ini punca paling biasa ibu bapa tidak dapat mengisi borang. Semak satu per satu di tab <b>Tetapan</b> (Settings) → <b>Respons</b>.</p>
+    <div class="note"><b>Akaun DELIMa</b> (@moe-dl.edu.my): tetapan “Hadkan kepada pengguna dalam organisasi” biasanya dihidupkan secara lalai. Matikan, jika tidak ibu bapa akan diminta log masuk akaun sekolah.</div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Tetapan</th><th>Pilih</th></tr></thead>
+    <tbody>
+      <tr><td>Kumpul alamat e-mel</td><td><b>Jangan kumpul</b> (Do not collect)</td></tr>
+      <tr><td>Hadkan kepada pengguna dalam organisasi</td><td><b>Mati</b></td></tr>
+      <tr><td>Hadkan kepada 1 respons</td><td><b>Mati</b> (ia memaksa log masuk Google)</td></tr>
+      <tr><td>Terbitkan (Publish) → Responden</td><td><b>Sesiapa yang ada pautan</b> (Anyone with the link)</td></tr>
+      <tr><td>Pembentangan → Mesej pengesahan</td><td>“Terima kasih, kehadiran anda telah direkodkan. Sila ke kaunter.”</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- 14 -->
+<section class="s" id="s14" data-t="Langkah 3: Kod QR"><div class="in two">
+  <div>
+    <div class="kicker">Langkah 3</div>
+    <h2>Pautan jadi kod QR</h2>
+    <ol class="st">
+      <li><div>Klik ikon pautan di atas borang (<b>Salin pautan responden</b>), atau <b>Hantar</b> → ikon pautan → tanda <b>Pendekkan URL</b> → <b>Salin</b>.</div></li>
+      <li><div>Tampal pautan dalam kotak di sebelah. Kod QR terhasil serta-merta.</div></li>
+      <li><div>Cara lain: buka pautan di Chrome, klik kanan halaman → <b>Cipta kod QR untuk halaman ini</b>. Atau aplikasi <b>QR Code</b> dalam Canva.</div></li>
+    </ol>
+  </div>
+  <div>
+    <div class="qr">
+      <div>
+        <label for="qurl">Pautan Google Form anda</label>
+        <input id="qurl" type="url" inputmode="url" autocomplete="off" value="https://forms.gle/ContohKehadiran27">
+        <div class="qrow"><button class="pri" id="qgo">Jana QR</button><button id="qdl">Muat turun PNG</button></div>
+        <div class="msg" id="qmsg">Contoh pautan dipaparkan. Tampal pautan sebenar anda.</div>
+      </div>
+      <div class="qbox" id="qbox" aria-label="Kod QR"></div>
+    </div>
+    <div class="note"><b>Butang muat turun tidak berfungsi?</b> Klik kanan atau tekan lama pada kod QR → Simpan imej.</div>
+  </div>
+</div></section>
+
+<!-- 15 -->
+<section class="s" id="s15" data-t="Langkah 4: Pamer &amp; rekod"><div class="in two">
+  <div>
+    <div class="kicker">Langkah 4</div>
+    <h2>Pamer, rekod, semak</h2>
+    <ol class="st">
+      <li><div>Cetak poster A4: “<b>Imbas untuk Daftar Kehadiran</b>”. Kod QR sekurang-kurangnya <b>8 cm</b>, lamina, tampal di pondok pengawal dan pintu dewan.</div></li>
+      <li><div>Tab <b>Respons</b> → <b>Pautkan ke Helaian</b> (Link to Sheets). Setiap respons masuk masa nyata bersama cap masa.</div></li>
+      <li><div>Di Sheets: tapis mengikut kelas, kira jumlah dengan <kbd>=COUNTA(B2:B)</kbd>.</div></li>
+      <li><div>Selepas program, matikan <b>Menerima respons</b>.</div></li>
+    </ol>
+  </div>
+  <div>
+    <h3>Uji sehari sebelum</h3>
+    <ul class="l">
+      <li>Imbas guna telefon orang lain, dengan data mudah alih, tanpa log masuk Google.</li>
+      <li>Hantar satu respons ujian, kemudian padam di tab Respons.</li>
+      <li>Sediakan buku kehadiran manual sebagai sandaran jika talian lemah.</li>
+      <li>Letak seorang pengawas di sebelah poster untuk membantu ibu bapa warga emas.</li>
+    </ul>
+    <div class="pb" style="margin-top:14px"><div class="pbh"><span>Prompt bonus: teks poster QR</span><button class="cp">Salin</button></div>
+<pre contenteditable="true" spellcheck="false">Tulis teks poster A4 untuk meja pendaftaran <b>Hari Terbuka SK Taman Seri</b>: tajuk besar "Imbas untuk Daftar Kehadiran", 3 langkah ringkas (buka kamera, imbas, isi dan hantar), dan satu ayat ucapan alu-aluan mesra untuk ibu bapa. Bahasa Melayu mudah.</pre></div>
+  </div>
+</div></section>
+
+<!-- 16 -->
+<section class="s end" id="s16" data-t="Penutup"><div class="in">
+  <div class="kicker">Misi selesai</div>
+  <h1>Terima kasih.</h1>
+  <div class="recap">
+    <div><h3 class="em">Ingat formula</h3><p class="mute">Peranan, Tugasan, Konteks, Format, Gaya, Had. Salin prompt dalam dek ini, tukar bahagian hijau, dan anda sudah ada lima dokumen dalam satu petang.</p></div>
+    <div><h3 class="em">Ingat aliran QR</h3><p class="mute">Borang → tetapan tanpa log masuk → terbit → pautan → QR → Sheets. Uji dengan telefon orang lain sebelum hari program.</p></div>
+  </div>
+  <p class="by">Nama sekolah, tarikh dan program dalam dek ini ialah contoh.</p>
+</div></section>
+
+</main>
+
+<nav class="nav" aria-label="Navigasi slaid">
+  <button id="prev" aria-label="Slaid sebelum"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="tr"><div class="fl" id="fl"></div></div>
+  <span class="ct" id="ct">1 / 16</span>
+  <button id="next" aria-label="Slaid seterusnya"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button id="fs" aria-label="Skrin penuh"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.s')];
+  const fl = document.getElementById('fl'), ct = document.getElementById('ct');
+  const N = slides.length;
+
+  // clock ticks
+  const tk = document.getElementById('ticks');
+  let t = '';
+  for (let i = 0; i < 60; i++) {
+    const a = i * 6 * Math.PI / 180, long = i % 5 === 0;
+    const r1 = 270, r2 = long ? 238 : 254;
+    const x1 = 300 + r1 * Math.sin(a), y1 = 300 - r1 * Math.cos(a);
+    const x2 = 300 + r2 * Math.sin(a), y2 = 300 - r2 * Math.cos(a);
+    t += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${i === 59 ? '#2ee597' : '#5d6c66'}" stroke-width="${long ? 3 : 1.4}"/>`;
+  }
+  tk.innerHTML = t;
+
+  // navigation
+  let cur = 0;
+  const show = i => {
+    cur = i;
+    fl.style.width = ((i + 1) / N * 100) + '%';
+    ct.textContent = (i + 1) + ' / ' + N;
+    try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {}
+  };
+  const go = i => {
+    i = Math.max(0, Math.min(N - 1, i));
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  let raf = 0;
+  deck.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const i = Math.round(deck.scrollLeft / deck.clientWidth);
+      if (i !== cur) show(i);
+    });
+  });
+  const onResize = new ResizeObserver(() => { deck.scrollLeft = cur * deck.clientWidth; });
+  onResize.observe(deck);
+  document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('next').addEventListener('click', () => go(cur + 1));
+  document.getElementById('fs').addEventListener('click', () => {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+    } catch (e) {}
+  });
+  document.addEventListener('keydown', e => {
+    const el = e.target;
+    if (el.isContentEditable || el.tagName === 'INPUT') return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(N - 1);
+  });
+  const m = /^#s(\d+)$/.exec(location.hash);
+  if (m) { const i = Math.min(N, Math.max(1, +m[1])) - 1; deck.scrollLeft = i * deck.clientWidth; show(i); } else show(0);
+
+  // copy buttons
+  document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', async () => {
+    const txt = b.closest('.pb').querySelector('pre').innerText.trim();
+    try { await navigator.clipboard.writeText(txt); b.textContent = 'Disalin'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(b.closest('.pb').querySelector('pre'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      b.textContent = 'Tekan Ctrl+C';
+    }
+    setTimeout(() => { b.textContent = 'Salin'; }, 1800);
+  }));
+
+  // QR maker
+  const qbox = document.getElementById('qbox'), qurl = document.getElementById('qurl'), qmsg = document.getElementById('qmsg');
+  let qr = null;
+  const make = () => {
+    const v = qurl.value.trim();
+    if (!v) { qmsg.textContent = 'Tampal pautan dahulu.'; return; }
+    if (typeof QRCode === 'undefined') { qmsg.textContent = 'Penjana QR tidak dapat dimuatkan. Guna cara Chrome atau Canva.'; return; }
+    try {
+      if (!qr) qr = new QRCode(qbox, { text: v, width: 368, height: 368, colorDark: '#060908', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+      else qr.makeCode(v);
+      qmsg.textContent = /forms\.gle|docs\.google\.com\/forms/.test(v) ? 'Siap. Imbas dengan telefon untuk menguji.' : 'Siap. Pautan ini bukan Google Form, pastikan ia betul.';
+    } catch (e) { qmsg.textContent = 'Pautan terlalu panjang. Guna Pendekkan URL di Google Form.'; }
+  };
+  document.getElementById('qgo').addEventListener('click', make);
+  qurl.addEventListener('keydown', e => { if (e.key === 'Enter') make(); });
+  document.getElementById('qdl').addEventListener('click', () => {
+    const c = qbox.querySelector('canvas');
+    if (!c) { qmsg.textContent = 'Jana QR dahulu.'; return; }
+    try {
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png'); a.download = 'qr-kehadiran.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      qmsg.textContent = 'Jika fail tidak dimuat turun, klik kanan kod QR → Simpan imej.';
+    } catch (e) { qmsg.textContent = 'Klik kanan kod QR → Simpan imej.'; }
+  });
+  make();
+}
+</script>
+</body>
+</html>

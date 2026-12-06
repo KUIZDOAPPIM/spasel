@@ -1,0 +1,7 @@
+# Bengkel AI Guru
+
+Dek slaid HTML (tema minimalis sinematik "doomsday"): prompt AI untuk banner, kertas kerja, laporan satu muka, sijil dan lembaran kerja, serta panduan kehadiran ibu bapa dengan Google Form + kod QR.
+
+Buka `index.html` dalam pelayar, atau hidupkan GitHub Pages (Settings > Pages > branch ini, folder root) untuk jadikannya laman web.
+
+Navigasi: anak panah kiri/kanan, butang bawah, atau butang skrin penuh.
