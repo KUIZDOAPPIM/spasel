@@ -533,9 +533,19 @@ Sertakan skema jawapan pada halaman berasingan.</pre></div>
   };
   document.getElementById('qgo').addEventListener('click', make);
   qurl.addEventListener('keydown', e => { if (e.key === 'Enter') make(); });
+  let dl = null;
+  try { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { dl = d; }).catch(() => {}); } catch (e) {}
   document.getElementById('qdl').addEventListener('click', () => {
     const c = qbox.querySelector('canvas');
     if (!c) { qmsg.textContent = 'Jana QR dahulu.'; return; }
+    if (dl) {
+      c.toBlob(b => {
+        dl.save({ filename: 'qr-kehadiran.png', data: b })
+          .then(() => { qmsg.textContent = 'Kod QR disimpan.'; })
+          .catch(err => { qmsg.textContent = err && err.code === 'declined' ? 'Muat turun dibatalkan.' : 'Klik kanan kod QR → Simpan imej.'; });
+      }, 'image/png');
+      return;
+    }
     try {
       const a = document.createElement('a');
       a.href = c.toDataURL('image/png'); a.download = 'qr-kehadiran.png';
