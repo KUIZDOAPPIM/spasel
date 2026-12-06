@@ -1,4 +1,4 @@
-# Bengkel AI Guru
+# Kuasa AI: Kursus Asas AI KPPMSM Pahang (7 Disember 2026)
 
 Dek slaid HTML (tema minimalis sinematik "doomsday"): prompt AI untuk banner, kertas kerja, laporan satu muka, sijil dan lembaran kerja, serta panduan kehadiran ibu bapa dengan Google Form + kod QR.
 

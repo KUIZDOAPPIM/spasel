@@ -3,25 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bengkel AI Guru</title>
+<title>Kuasa AI KPPMSM Pahang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE  cinematic, hushed, minimal: a doomsday countdown in iron and emerald
-   IDEA   a film's title cards: black iron plates, one emerald glow, a clock one minute to twelve
+/* VOICE  cinematic superhero title cards: chrome lettering, iron, one emerald glow
+   IDEA   a blockbuster poster: huge chrome title, billing block with the programme details, a clock one minute to twelve
    PICTURE the doomsday clock ring on the title; a five-station route for the QR flow; live QR maker
    COLOUR  near-black iron ground, steel ink, one emerald accent (fixed: one visual world)
-   TYPE    Cinzel (regal, carved) + Inter, IBM Plex Mono for prompts
+   TYPE    Anton in chrome gradient for titles + Inter, IBM Plex Mono for prompts
    LAYOUT  one slide per screen, horizontal snap; two columns on laptop, stacked on phone */
 :root{color-scheme:dark;--bg:#060908;--plate:#0e1412;--plate2:#131b18;--line:#24302b;--ink:#e7ede9;--mute:#93a29c;--em:#2ee597;--em2:#138a57;--glow:rgba(46,229,151,.16)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6.4vw,82px)}
-h2{font-size:clamp(30px,3.8vw,50px);margin-bottom:.45em}
-h3{font-size:20px;font-weight:600;margin-bottom:.35em}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1;letter-spacing:.012em;background:linear-gradient(180deg,#fff 0%,#e3ebe7 34%,#7d8b86 50%,#eef5f2 58%,#a5b2ad 100%);background-size:100% 1em;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(44px,7vw,96px)}
+h2{font-size:clamp(34px,4.4vw,60px);margin-bottom:.45em;position:relative;padding-bottom:.24em}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:80px;height:4px;background:var(--em);transform-origin:left;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
+.s.on h2::after{animation:slash .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slash{from{transform:scaleX(0)}}
+h3{font:600 20px/1.2 Inter,system-ui,sans-serif;margin-bottom:.35em}
+h1 .em,h2 .em{background:linear-gradient(180deg,#dcffee 0%,#2ee597 46%,#0f7d50 100%);background-size:100% 1em;-webkit-background-clip:text;background-clip:text;color:transparent}
 p{margin:0 0 .8em;max-width:62ch}
 .mute{color:var(--mute)}
 .em{color:var(--em)}
@@ -42,13 +47,24 @@ ul.l li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:8p
 .ring{width:100%;aspect-ratio:1;display:block;max-height:72vh}
 .ring .tk{transform-origin:300px 300px;animation:spin 120s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.ring .tk{animation:none}.deck{scroll-behavior:auto}}
-.kicker{font-size:17px;color:var(--em);margin-bottom:18px}
+@media(prefers-reduced-motion:reduce){.ring .tk,.ht,.ring.intro,.s.on h2::after{animation:none}.deck{scroll-behavior:auto}}
+.kicker{display:inline-block;font:700 14px/1 Inter,sans-serif;color:#04120b;background:var(--em);padding:8px 20px 8px 12px;margin-bottom:20px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.ht{font-size:clamp(60px,9vw,132px);background-image:linear-gradient(105deg,transparent 42%,rgba(205,255,232,.95) 50%,transparent 58%),linear-gradient(180deg,#fff 0%,#e3ebe7 34%,#7d8b86 50%,#eef5f2 58%,#a5b2ad 100%);background-size:300% 100%,100% 1em;background-repeat:no-repeat,repeat;animation:sweep 7s ease-in-out 1.2s infinite}
+@keyframes sweep{0%{background-position:100% 0,0 0}45%,100%{background-position:0% 0,0 0}}
+.sub{font:400 clamp(22px,2.6vw,34px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#c9d3cf;margin:.25em 0 .7em}
+.ring.intro{animation:rise 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:scale(.82) rotate(-25deg)}}
+.bill{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.bill .date{font:400 clamp(22px,2.2vw,30px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--em);margin-bottom:10px}
+.bill .date span{font:500 15px Inter,sans-serif;text-transform:none;color:var(--mute);margin-left:10px;white-space:nowrap}
+.bill dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;margin:0;font-size:15px}
+.bill dt{color:var(--mute)}
+.bill dd{margin:0}
 .by{margin-top:28px;font-size:15px;color:var(--mute)}
 /* agenda */
 .parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:12px}
 .part{background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:26px}
-.part .big{font-family:Cinzel,serif;font-size:64px;line-height:1;color:var(--em);opacity:.9}
+.part .big{font-family:Anton,Impact,sans-serif;font-size:72px;line-height:1;color:var(--em)}
 /* formula */
 .plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:8px}
 .pl{background:linear-gradient(180deg,var(--plate2),var(--plate));border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -95,7 +111,7 @@ kbd{font:500 13.5px "IBM Plex Mono",monospace;background:var(--plate2);border:1p
 .qrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .msg{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.4em}
 /* closing */
-.end h1{font-size:clamp(44px,7vw,96px)}
+.end h1{font-size:clamp(56px,9vw,128px)}
 .recap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;padding:8px max(2vw,12px);background:linear-gradient(180deg,rgba(6,9,8,0),rgba(6,9,8,.94) 35%)}
@@ -104,7 +120,7 @@ kbd{font:500 13.5px "IBM Plex Mono",monospace;background:var(--plate2);border:1p
 .nav .ct{font:500 14px "IBM Plex Mono",monospace;color:var(--mute);white-space:nowrap;min-width:5.2em;text-align:center}
 .nav button{width:44px;padding:0;display:grid;place-items:center}
 .nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:860px){.two,.hero{grid-template-columns:minmax(0,1fr)}.hero .ring{max-width:340px;margin:0 auto;order:-1}.recap,.parts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.two,.hero{grid-template-columns:minmax(0,1fr)}.hero .ring{max-width:280px;margin:0 auto;order:-1}.recap,.parts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.route{grid-template-columns:minmax(0,1fr);gap:14px}.route::before{left:45px;right:auto;top:10px;bottom:10px;width:2px;height:auto}.stn{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;text-align:left;align-items:center}.stn .n{margin:0}.qr{grid-template-columns:minmax(0,1fr)}.qbox{margin:0 auto}table{font-size:14px}th,td{padding:8px 10px}}
 </style>
 </head>
@@ -134,12 +150,20 @@ kbd{font:500 13.5px "IBM Plex Mono",monospace;background:var(--plate2);border:1p
 <!-- 1 -->
 <section class="s" id="s1" data-t="Tajuk"><div class="in hero">
   <div>
-    <div class="kicker">Bengkel literasi AI untuk guru</div>
-    <h1>Satu minit sebelum <span class="em">siap</span>.</h1>
-    <p class="lead" style="margin-top:22px">Prompt untuk banner, kertas kerja, laporan satu muka, sijil dan lembaran kerja. Kemudian, kehadiran ibu bapa dengan Google Form dan kod QR.</p>
-    <p class="by">Tekan <kbd>→</kbd> atau butang di bawah untuk mula</p>
+    <div class="kicker">Kursus asas kecerdasan buatan</div>
+    <h1 class="ht">Kuasa <span class="em">AI</span></h1>
+    <p class="sub">untuk tugasan &amp; urusan kerja harian</p>
+    <p class="lead">Satu minit sebelum siap: prompt untuk banner, kertas kerja, laporan satu muka, sijil dan lembaran kerja, serta kehadiran ibu bapa dengan kod QR.</p>
+    <div class="bill">
+      <div class="date">7 Disember 2026 <span>9.00 pagi – 1.30 petang</span></div>
+      <dl>
+        <dt>Fasilitator</dt><dd>Cikgu Syazone</dd>
+        <dt>Peserta</dt><dd>243 orang ahli KPPMSM Negeri Pahang</dd>
+        <dt>Tempat</dt><dd>Sektor Sumber &amp; Teknologi Pendidikan (SSTP), JPN Pahang</dd>
+      </dl>
+    </div>
   </div>
-  <svg class="ring" aria-label="Jam doomsday, satu minit sebelum dua belas"><use href="#ring"/></svg>
+  <svg class="ring intro" aria-label="Jam doomsday, satu minit sebelum dua belas"><use href="#ring"/></svg>
 </div></section>
 
 <!-- 2 -->
@@ -427,12 +451,20 @@ Sertakan skema jawapan pada halaman berasingan.</pre></div>
 <!-- 16 -->
 <section class="s end" id="s16" data-t="Penutup"><div class="in">
   <div class="kicker">Misi selesai</div>
-  <h1>Terima kasih.</h1>
+  <h1>Terima <span class="em">kasih</span></h1>
   <div class="recap">
-    <div><h3 class="em">Ingat formula</h3><p class="mute">Peranan, Tugasan, Konteks, Format, Gaya, Had. Salin prompt dalam dek ini, tukar bahagian hijau, dan anda sudah ada lima dokumen dalam satu petang.</p></div>
+    <div><h3 class="em">Ingat formula</h3><p class="mute">Peranan, Tugasan, Konteks, Format, Gaya, Had. Salin prompt dalam dek ini, tukar bahagian hijau, dan lima dokumen boleh siap dalam satu pagi.</p></div>
     <div><h3 class="em">Ingat aliran QR</h3><p class="mute">Borang → tetapan tanpa log masuk → terbit → pautan → QR → Sheets. Uji dengan telefon orang lain sebelum hari program.</p></div>
   </div>
-  <p class="by">Nama sekolah, tarikh dan program dalam dek ini ialah contoh.</p>
+  <div class="bill">
+    <div class="date">Kursus Asas AI <span>7 Disember 2026 · SSTP JPN Pahang</span></div>
+    <dl>
+      <dt>Fasilitator</dt><dd>Cikgu Syazone</dd>
+      <dt>Penyelaras program</dt><dd>Puan Engku Herdawati binti Engku Halin</dd>
+      <dt>Peserta</dt><dd>243 orang ahli KPPMSM Negeri Pahang</dd>
+    </dl>
+  </div>
+  <p class="by">Nama sekolah, tarikh dan program dalam prompt ialah contoh.</p>
 </div></section>
 
 </main>
@@ -469,6 +501,7 @@ Sertakan skema jawapan pada halaman berasingan.</pre></div>
   let cur = 0;
   const show = i => {
     cur = i;
+    slides.forEach((el, k) => el.classList.toggle('on', k === i));
     fl.style.width = ((i + 1) / N * 100) + '%';
     ct.textContent = (i + 1) + ' / ' + N;
     try { history.replaceState(null, '', '#s' + (i + 1)); } catch (e) {}
