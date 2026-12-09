@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alam dan Manusia Tahun 1</title>
+<meta name="claude:search" content="Panduan guru Alam dan Manusia: Pembelajaran Bersepadu Tahun 1 (Kurikulum Persekolahan 2027) dalam bahasa Melayu. Mengandungi Rancangan Pengajaran Tahunan 42 minggu, Rancangan Pengajaran Harian bagi setiap sesi dengan peranan Guru A dan Guru B untuk pengajaran bersama, enam model pengajaran bersama bergambar, semua standard pembelajaran, nota, tahap penguasaan dan glosari. Rupanya seperti takwim dinding kelas berwarna mengikut tema; RPH boleh disalin dan dicetak.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  alat kerja harian guru: ceria seperti bilik darjah Tahun 1, tetapi kemas untuk dicetak dan dihantar
+   IDEA   takwim dinding kelas setahun: 42 petak minggu diwarnakan mengikut enam tema, setiap petak membuka RPH
+   PICTURE grid 42 minggu (7 x 6) yang boleh diklik; rajah susun atur kelas bagi setiap model pengajaran bersama
+   COLOUR putih, dakwat hijau gelap; satu warna bagi setiap tema: oren, biru, merah, hijau daun, emas, ungu
+   TYPE   Baloo 2 untuk tajuk + Nunito untuk teks
+   LAYOUT tajuk dan fakta di atas, takwim penuh lebar di bawah; seterusnya RPT, RPH (kertas borang), model, DSKP; telefon disusun menegak */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1c2621,#e9eee9);--mute:light-dark(#56635b,#a3b0a7);--line:light-dark(#dfe5e0,#2c3530);--panel:light-dark(#f4f7f4,#1a201c);--paper:light-dark(#ffffff,#171c19);
+--t0:#5b6472;--t1:#d35f0b;--t2:#1a7fb8;--t3:#c62f2f;--t4:#23803f;--t5:#a87800;--t6:#6a3fbf;--ga:#d97706;--gb:#0f8f8a;--hi:light-dark(#fff4cf,#3a3212)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.8vw,50px)}
+h2{font-size:clamp(27px,3.2vw,38px);margin-bottom:.35em}
+h3{font-size:21px;margin:1em 0 .35em}
+h4{font-size:18px}
+p{margin:0 0 .75em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:22px}
+.top p{font-size:17px;margin:.55em 0 0}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.fact b{display:block;font:700 24px/1.1 "Baloo 2",system-ui,sans-serif}
+.fact span{font-size:13px;color:var(--mute)}
+.fact.two{border-color:var(--gb);background:color-mix(in srgb,var(--gb) 12%,var(--bg))}
+/* takwim */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk{position:relative;border:0;border-radius:12px;color:#fff;background:var(--c);padding:8px 9px 9px;text-align:left;cursor:pointer;min-height:84px;font:inherit;display:flex;flex-direction:column;gap:2px;transition:transform .15s}
+.wk:hover,.wk:focus-visible{transform:translateY(-2px)}
+.wk b{font:700 20px/1 "Baloo 2",system-ui,sans-serif}
+.wk span{font-size:12.5px;line-height:1.25;opacity:.95}
+.wk.done::after{content:"✓";position:absolute;top:6px;right:9px;font-weight:700}
+.wk.now{outline:4px solid var(--ink);outline-offset:2px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0;padding:0;list-style:none;font-size:14px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+/* nav */
+nav{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font:600 15px/1 "Baloo 2",system-ui,sans-serif;padding:11px 14px;border-radius:99px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+@media(max-width:900px){nav{position:static}}
+/* forms */
+label.f{display:block;font-weight:700;font-size:14px;margin:0 0 4px}
+input,select,textarea{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--mute);border-radius:10px;padding:9px 11px;width:100%;min-height:44px}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:3px solid var(--gb);outline-offset:2px}
+.set{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font:inherit;font-size:14px;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+.btn{font:700 16px/1 "Baloo 2",system-ui,sans-serif;color:#fff;background:var(--gb);border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-height:44px;white-space:nowrap}
+.btn.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+details.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+details.panel summary{cursor:pointer;font:700 18px/1.3 "Baloo 2",system-ui,sans-serif;min-height:32px}
+/* RPT table */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font:700 14px/1.2 "Baloo 2",system-ui,sans-serif;color:var(--mute);background:var(--panel)}
+.rpt td:first-child{white-space:nowrap}
+.rpt .wkno{display:inline-block;min-width:44px;text-align:center;font:700 16px/1 "Baloo 2",system-ui,sans-serif;color:#fff;background:var(--c);border-radius:8px;padding:6px 8px}
+.rpt .tt{font-weight:700}
+.sess{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px dashed var(--line);border-radius:10px;padding:6px 9px;cursor:pointer}
+.sess:hover,.sess:focus-visible{border-style:solid;border-color:var(--ink)}
+.sess code{font-family:inherit;font-weight:700;font-size:13px;color:var(--mute);display:block}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.filt button{font:600 14px/1 "Baloo 2",system-ui,sans-serif;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:9px 13px;cursor:pointer;min-height:40px}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk{width:22px;height:22px;min-height:0;accent-color:var(--gb)}
+.mb{display:inline-block;font:700 12.5px/1 "Baloo 2",system-ui,sans-serif;border:1px solid var(--line);border-radius:6px;padding:4px 6px;margin:1px 2px 1px 0;white-space:nowrap}
+/* RPH */
+.rphbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto;gap:10px;align-items:end;margin-bottom:14px}
+.doc{background:var(--paper);border:1px solid var(--line);border-top:10px solid var(--c);border-radius:16px;padding:clamp(14px,2.4vw,28px);box-shadow:0 1px 0 var(--line)}
+.doc h3{margin:0 0 4px}
+.kv{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);border-top:1px solid var(--line)}
+.kv>div{padding:8px 10px;border-bottom:1px solid var(--line)}
+.kv>div:nth-child(odd){font-weight:700;background:var(--panel)}
+.kv ul,.kv ol{margin:0;padding-left:1.2em}
+.kv li{margin:.15em 0}
+.lead{display:inline-block;padding:2px 8px;border-radius:6px;color:#fff;font-weight:700;font-size:14px}
+.ga{background:var(--ga)}.gb{background:var(--gb)}
+.act th:nth-child(1){width:92px}.act th:nth-child(4),.act th:nth-child(5){width:24%}
+.act td:nth-child(4){border-left:3px solid var(--ga)}.act td:nth-child(5){border-left:3px solid var(--gb)}
+.act .mt{font-size:13px;color:var(--mute);white-space:nowrap}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:6px}
+.mods figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--bg)}
+.mods figcaption{font-size:13px;font-weight:700;margin-top:4px;line-height:1.25}
+.note{background:var(--hi);border-radius:10px;padding:8px 12px;font-size:14.5px}
+/* models */
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mcard{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.mcard svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:10px}
+.mcard p{margin:0;font-size:15px}
+.mcard .r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;font-size:14.5px;align-items:start}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.cl ul{padding-left:1.2em;margin:.3em 0 0}
+.cl li{margin:.3em 0;font-size:15px}
+/* DSKP */
+.tema{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.tema>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 16px;background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.tema>summary::-webkit-details-marker{display:none}
+.tema>summary b{font:700 20px/1.15 "Baloo 2",system-ui,sans-serif}
+.tema>summary .no{flex:none;color:#fff;background:var(--c);border-radius:10px;padding:6px 10px;font:700 18px/1 "Baloo 2",system-ui,sans-serif}
+.tema>summary .ct{margin-left:auto;font-size:14px;color:var(--mute);white-space:nowrap}
+.tbody{padding:14px 16px}
+.sp td:first-child{font-weight:700;white-space:nowrap}
+.sp td:nth-child(2){width:42%}
+.sp .wks{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.sp .wks button{font:700 12.5px/1 "Baloo 2",system-ui,sans-serif;color:#fff;background:var(--c);border:0;border-radius:6px;padding:5px 7px;cursor:pointer}
+.tp{display:grid;gap:6px}
+.tp div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.tp b{font:700 16px/1 "Baloo 2",system-ui,sans-serif;white-space:nowrap}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 22px}
+.gl div{border-bottom:1px solid var(--line);padding:8px 0}
+.gl b{font-family:"Baloo 2",system-ui,sans-serif;font-size:17px}
+.gl p{margin:2px 0 0;font-size:15px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.mgrid,.cl{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:repeat(2,minmax(0,1fr))}.rphbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.cal{gap:4px}.wk{min-height:54px;padding:6px;border-radius:9px}.wk span{display:none}.wk b{font-size:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.mgrid,.cl{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:minmax(0,1fr)}.kv>div:nth-child(odd){padding-bottom:2px;border-bottom:0}table{font-size:14px}th,td{padding:7px 6px}
+.rphbar>.row{grid-column:1/-1}.rphbar .btn{flex:1}
+.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute);font-size:13px}.stack td:empty{display:none}.act td:nth-child(4),.act td:nth-child(5){border-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wk{transition:none}}
+@media print{body{font-size:12px;background:#fff;color:#000}nav,header,footer,.noprint{display:none!important}body.p-rph main>section:not(#rph),body.p-rpt main>section:not(#rpt){display:none}body.p-rph #rph .rphbar,body.p-rpt .filt{display:none}.doc{border:1px solid #999;border-top:6px solid #333}textarea{border:1px solid #999;min-height:60px}.band{padding:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table');c.dataset.l=t&&t.tHead?t.tHead.rows[0].cells[i]?.textContent||'':''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Alam dan Manusia Tahun 1: RPT dan RPH</h1>
+        <p>Rancangan Pengajaran Tahunan 42 minggu dan Rancangan Pengajaran Harian bagi setiap sesi, lengkap dengan peranan <b style="color:var(--ga)">Guru A</b> dan <b style="color:var(--gb)">Guru B</b> kerana PdP Alam dan Manusia dilaksanakan secara pengajaran bersama. Klik mana-mana minggu untuk membuka RPH.</p>
+      </div>
+      <div class="facts">
+        <div class="fact two"><b>2 guru</b><span>serentak dalam kelas</span></div>
+        <div class="fact"><b>42 minggu</b><span>84 sesi RPH</span></div>
+        <div class="fact"><b>4 waktu</b><span>seminggu (2 sesi x 60 minit)</span></div>
+        <div class="fact"><b>6 tema</b><span>8 tajuk</span></div>
+        <div class="fact"><b>83 SP</b><span>standard pembelajaran</span></div>
+        <div class="fact"><b>TP 1–3</b><span>Tahu, Faham, Buat</span></div>
+      </div>
+    </div>
+    <div class="cal" id="cal" aria-label="Takwim 42 minggu"></div>
+    <ul class="leg" id="leg"></ul>
+  </div>
+</header>
+
+<nav aria-label="Bahagian"><div class="scroll">
+  <a href="#tetapan">Tetapan</a><a href="#rpt">RPT 42 minggu</a><a href="#rph">RPH harian</a><a href="#bersama">Pengajaran bersama</a><a href="#dskp">Standard (DSKP)</a><a href="#glosari">Glosari</a>
+</div></nav>
+
+<main>
+<section class="band noprint" id="tetapan" style="padding-bottom:0">
+  <div class="wrap">
+    <details class="panel" id="setp">
+      <summary>Tetapan kelas dan takwim (disimpan dalam peranti ini)</summary>
+      <p class="small muted" style="margin-top:8px">Isi sekali; maklumat ini muncul pada setiap RPH. Tarikh dikira daripada Isnin Minggu 1 dan minggu cuti dilangkau. Laraskan dengan takwim sekolah anda.</p>
+      <div class="set">
+        <div><label class="f" for="sKelas">Kelas</label><input id="sKelas" placeholder="cth. 1 Bestari"></div>
+        <div><label class="f" for="sGa">Nama Guru A</label><input id="sGa" placeholder="Guru A"></div>
+        <div><label class="f" for="sGb">Nama Guru B</label><input id="sGb" placeholder="Guru B"></div>
+        <div><label class="f" for="sMula">Isnin Minggu 1</label><input type="date" id="sMula"></div>
+        <div><label class="f" for="sH1">Hari Sesi 1</label><select id="sH1"></select></div>
+        <div><label class="f" for="sM1">Masa Sesi 1</label><input id="sM1" placeholder="cth. 8.00–9.00 pagi"></div>
+        <div><label class="f" for="sH2">Hari Sesi 2</label><select id="sH2"></select></div>
+        <div><label class="f" for="sM2">Masa Sesi 2</label><input id="sM2" placeholder="cth. 10.30–11.30 pagi"></div>
+      </div>
+      <div style="margin-top:12px;max-width:520px">
+        <label class="f" for="sCuti">Tambah minggu cuti (pilih mana-mana hari dalam minggu itu)</label>
+        <div class="row"><input type="date" id="sCuti" style="flex:1"><button class="btn alt" type="button" id="addCuti">Tambah</button></div>
+        <div class="chips" id="cutiList"></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="rpt">
+  <div class="wrap">
+    <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:6px">
+      <h2 style="margin:0">Rancangan Pengajaran Tahunan</h2>
+      <div class="row noprint"><button class="btn alt" type="button" id="cpRpt">Salin RPT</button><button class="btn alt" type="button" id="prRpt">Cetak RPT</button></div>
+    </div>
+    <p>4 waktu seminggu dibahagi kepada 2 sesi (2 waktu, 60 minit setiap satu). Peruntukan minggu mengikut bilangan SP setiap tema; Minggu 1–2 untuk transisi dan Minggu 42 untuk rumusan PBD. Tandakan minggu yang telah selesai.</p>
+    <div class="filt noprint" id="filt" role="group" aria-label="Tapis tema"></div>
+    <div class="scroll"><table class="rpt stack" id="rptT"><thead><tr><th>Minggu</th><th>Tarikh</th><th>Tema / tajuk</th><th>Sesi 1</th><th>Sesi 2</th><th>Model PdP bersama</th><th>Selesai</th></tr></thead><tbody></tbody></table></div>
+    <p class="small muted" id="cpRptMsg" role="status"></p>
+  </div>
+</section>
+
+<section class="band" id="rph" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Rancangan Pengajaran Harian</h2>
+    <div class="rphbar noprint">
+      <div><label class="f" for="rW">Minggu</label><select id="rW"></select></div>
+      <div><label class="f" for="rS">Sesi</label><select id="rS"><option value="0">Sesi 1</option><option value="1">Sesi 2</option></select></div>
+      <div class="row"><button class="btn alt" type="button" id="prev" aria-label="Sesi sebelum">‹ Sebelum</button><button class="btn alt" type="button" id="next" aria-label="Sesi seterusnya">Seterusnya ›</button></div>
+      <div class="row"><button class="btn" type="button" id="cpRph">Salin RPH</button><button class="btn alt" type="button" id="prRph">Cetak</button></div>
+    </div>
+    <p class="small muted noprint" id="cpMsg" role="status"></p>
+    <article class="doc" id="doc"></article>
+    <p class="small muted noprint" style="margin-top:10px">Aktiviti, BBM dan agihan peranan ialah cadangan berdasarkan SP dan nota dokumen kurikulum; ubah suai mengikut murid anda. Butang Cetak berfungsi apabila fail ini dibuka terus dalam pelayar.</p>
+  </div>
+</section>
+
+<section class="band" id="bersama">
+  <div class="wrap">
+    <h2>Pengajaran bersama: dua guru, satu kelas</h2>
+    <p>Dokumen kurikulum mewajibkan dua orang guru berada dalam bilik darjah sepanjang PdP Alam dan Manusia Tahap I. Kedua-dua guru berkongsi tanggungjawab merancang, melaksana dan mentaksir. Dua atau tiga model digabungkan dalam satu sesi dan peranan boleh bertukar. Dalam RPH di atas, guru utama bergilir setiap sesi (Sesi 1: Guru A, Sesi 2: Guru B).</p>
+    <div class="mgrid" id="mgrid"></div>
+    <div class="cl">
+      <div class="mcard"><h4>Sebelum PdP</h4><ul><li>Luangkan 15 minit seminggu untuk merancang bersama.</li><li>Setuju SP, objektif dan 2–3 model bagi setiap sesi.</li><li>Agih peranan Guru A dan Guru B bagi setiap fasa (rujuk jadual aktiviti RPH).</li><li>Sediakan satu senarai semak TP yang dikongsi.</li><li>Setuju isyarat kawalan kelas yang sama untuk kedua-dua guru.</li></ul></div>
+      <div class="mcard"><h4>Semasa PdP</h4><ul><li>Hanya seorang guru bercakap kepada seluruh kelas pada satu masa.</li><li>Guru kedua sentiasa ada tugas: memerhati, membantu atau mengendalikan kumpulan.</li><li>Bertukar peranan mengikut fasa supaya murid melihat kedua-dua guru sama berautoriti.</li><li>Guna bahasa "kami" dan "cikgu berdua".</li></ul></div>
+      <div class="mcard"><h4>Selepas PdP</h4><ul><li>Refleksi bersama 5 minit: apa berjaya, apa perlu diubah.</li><li>Gabungkan rekod pemerhatian TP dalam satu rekod PBD.</li><li>Rancang pemulihan atau pengayaan (model Alternatif) untuk sesi berikutnya.</li><li>Isi ruang refleksi dalam RPH.</li></ul></div>
+    </div>
+    <p class="small muted" style="margin-top:10px">Senarai semak di atas ialah cadangan amalan; enam model dan keperluan dua guru adalah daripada dokumen kurikulum.</p>
+  </div>
+</section>
+
+<section class="band" id="dskp" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Standard pembelajaran (DSKP)</h2>
+    <div class="row" style="margin-bottom:12px"><div style="flex:1;min-width:220px;max-width:460px"><label class="f" for="q">Cari SP atau nota</label><input type="search" id="q" placeholder="cth. deria, mercu tanda, emosi"></div></div>
+    <p class="small muted">Butang berwarna di sebelah setiap SP menunjukkan minggu ia diajar dalam RPT; klik untuk membuka RPH itu. Standard pembelajaran boleh digabung jalin dalam sesi PdP mengikut kesesuaian.</p>
+    <div id="tema"></div>
+    <div class="cl" style="margin-top:20px">
+      <div class="mcard"><h4>Tahap penguasaan umum (Tahap I)</h4><div class="tp"><div><b>TP3 Buat</b><span>Murid boleh membuat sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.</span></div><div><b>TP2 Faham</b><span>Murid boleh menerangkan sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.</span></div><div><b>TP1 Tahu</b><span>Murid boleh menyatakan sesuatu perkara dengan beradab berasaskan pengetahuan dan kemahiran.</span></div></div></div>
+      <div class="mcard"><h4>Matlamat dan objektif</h4><p>Memupuk kebolehan murid menyelesaikan masalah kehidupan sebenar dengan mengaplikasi pengetahuan, kemahiran dan nilai dari pelbagai disiplin ilmu secara fleksibel.</p><p class="small">Objektif: memahami diri, keluarga, persekitaran dan alam sekitar; memahami kesihatan dan keselamatan diri; membuat keputusan dan menyelesaikan masalah; memupuk sikap positif; menjadi individu berjati diri unggul.</p></div>
+      <div class="mcard"><h4>Strategi dan elemen nilai tambah</h4><p class="small">Didik hibur, penyelesaian masalah, pembelajaran berasaskan projek, koperatif, inkuiri, luar bilik darjah, bertema dan STEM.</p><p class="small">Elemen nilai tambah: Pendidikan Keselamatan Jalan Raya (PKJR), Pendidikan Kewangan dan Pendidikan untuk Pembangunan Mampan (ESD). PBD juga melibatkan projek dan boleh dilaksanakan oleh semua murid termasuk MBPK.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="glosari">
+  <div class="wrap">
+    <h2>Glosari</h2>
+    <div class="gl" id="gl"></div>
+    <p class="small muted" style="margin-top:10px">Maksud perkataan dalam glosari ini adalah bagi penggunaan dalam dokumen kurikulum sahaja.</p>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap"><p>Ringkasan tidak rasmi untuk guru berdasarkan Dokumen Kurikulum Alam dan Manusia: Pembelajaran Bersepadu Tahun 1 (Kurikulum Persekolahan 2027, terbitan 2026). SP, nota, kompetensi dan TP dipetik daripada dokumen; pembahagian 42 minggu, aktiviti RPH dan agihan peranan guru ialah cadangan. Rujuk dokumen rasmi di laman sesawang Bahagian Pembangunan Kurikulum.</p></div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- DSKP ---------- */
+const T=[
+{n:"",t:"Transisi dan rumusan",c:"t0",nilai:"Hormat-menghormati, bertanggungjawab",el:"Program transisi Tahun 1; pentaksiran bilik darjah (PBD)"},
+{n:"1.0",t:"Saya Unik dan Istimewa",c:"t1",tj:[["1.1","Diri Saya dan Keluarga"]],
+kp:"Murid mempelajari tentang bahagian tubuh, deria dan perubahan yang berlaku kepada diri, ciri yang diwarisi daripada keluarga dan cara menunjukkan kasih sayang kepada ahli keluarga. Murid memperkukuh kefahaman tentang diri dan keluarga menerusi aktiviti seni.",
+km:[["Komunikasi","Murid boleh berinteraksi semasa aktiviti soal jawab tentang diri dan keluarga dan bagi memahami soalan, pernyataan, pesanan dan arahan yang mudah."],["Kemahiran Berfikir","Murid boleh mengajukan pelbagai jenis soalan tentang diri dan keluarga melalui pemerhatian dan pengalaman di sekeliling mereka."]],
+sp:[["1.1.1","Menyatakan bahagian tubuh manusia.","Bahagian tubuh seperti mata, telinga, hidung, mulut, lidah, tangan, kaki, zakar dan faraj ditunjukkan menggunakan model atau ilustrasi."],
+["1.1.2","Menyanyikan lagu berkaitan bahagian tubuh manusia dengan sebutan yang betul mengikut tempo.","Latihan nyanyian dimulakan dengan sebutan huruf vokal; latihan menyebut lirik; pemilihan lagu mengikut kreativiti guru."],
+["1.1.3","Memainkan corak irama melodi lagu berkaitan bahagian tubuh manusia menggunakan perkusi badan.","Perkusi badan seperti petik jari, tepuk tangan atau hentak kaki. Dengar dan main semula corak irama melodi lagu."],
+["1.1.4","Mengenal pasti bahagian tubuh manusia yang berkaitan dengan deria.","Hidung (deria bau), lidah (deria rasa), kulit (deria sentuhan), mata (deria penglihatan) dan telinga (deria pendengaran)."],
+["1.1.5","Melukis bahagian tubuh yang berkaitan dengan deria.","Gunakan teknik seperti menekap atau menyambung titik."],
+["1.1.6","Menggunakan pelbagai deria untuk membezakan objek berdasarkan ciri-ciri tertentu.","Ciri-ciri perbezaan objek adalah seperti keadaan permukaan, warna, bau, rasa dan bunyi."],
+["1.1.7","Mengenal pasti perubahan yang berlaku pada diri sejak dilahirkan.","Perubahan pada diri iaitu membesar dari segi pertambahan saiz dan tinggi."],
+["1.1.8","Membandingkan dan membezakan tumbesaran dengan rakan dari segi saiz dan tinggi.","Persamaan dan perbezaan saiz tapak tangan, saiz tapak kaki dan tinggi dengan rakan sekelas. Terapkan nilai hormat terhadap perbezaan sesama manusia dengan mengambil kira sensitiviti murid."],
+["1.1.9","Menyanyikan lagu berkaitan keluarga dengan sebutan dan pic yang betul mengikut tempo.","Latihan nyanyian dimulakan dengan sebutan huruf vokal; latihan menyebut lirik; latihan mengajuk semula pic yang didengar; pemilihan lagu mengikut kreativiti guru."],
+["1.1.10","Melakukan pergerakan berdasarkan lirik lagu.",""],
+["1.1.11","Menyenaraikan ahli keluarga terdekat.","Ahli keluarga terdekat iaitu ibu, bapa, adik, abang, kakak, datuk dan nenek."],
+["1.1.12","Mengenal pasti ciri-ciri yang diwarisi oleh anak daripada ibu, bapa, nenek dan datuk.","Ciri-ciri yang diwarisi seperti warna kulit, warna mata dan jenis rambut."],
+["1.1.13","Menjelas melalui contoh ciri-ciri yang diwarisi oleh anak daripada ibu, bapa, nenek dan datuk.","Pelaksanaan aktiviti perlu mengambil kira sensitiviti murid seperti anak angkat dan anak yatim serta data peribadi murid."],
+["1.1.14","Menyatakan cara menzahirkan perasaan kasih sayang kepada ahli keluarga.","Dizahirkan melalui perlakuan secara lisan dan bukan lisan dengan mengambil kira sensitiviti dan batasan."],
+["1.1.15","Menghasilkan karya sebagai tanda penghargaan kepada ahli keluarga.","Hasil karya seperti kad ucapan, bingkai gambar atau penanda buku mengikut kreativiti murid, dalam bentuk digital atau bukan digital."]],
+tp:["Murid boleh menyatakan tentang diri dan keluarga.","Murid boleh menerangkan tentang diri dan keluarga.","Murid boleh mengaplikasikan pengetahuan dan kemahiran bagi menunjukkan kasih sayang terhadap diri dan keluarga."],
+nilai:"Kasih sayang, hormat-menghormati, bersyukur",el:"Kreativiti (aktiviti seni); sensitiviti latar keluarga murid"},
+{n:"2.0",t:"Saya Sihat, Saya Gembira",c:"t2",tj:[["2.1","Segar dan Ceria"]],
+kp:"Murid mempelajari kepentingan hidangan makan utama, cara menjaga kebersihan diri, postur yang betul serta tidur dan rehat yang cukup. Murid memperkukuh kefahaman tentang kesihatan diri menerusi aktiviti seni.",
+km:[["Perkembangan Diri","Murid boleh melakukan tingkah laku asas yang menggalakkan perkembangan fizikal semasa mempelajari kebersihan diri, kepentingan hidangan makan utama, postur yang betul serta tidur dan rehat yang cukup untuk membantu tumbesaran."],["Tanggungjawab","Murid boleh memahami tanggungjawab pengurusan diri dalam aktiviti harian."]],
+sp:[["2.1.1","Menyatakan cara menjaga kesihatan diri.","Bersenam, mengambil makanan seimbang dan menjaga kebersihan."],
+["2.1.2","Menghubung kait cara menjaga kebersihan diri dan kepentingannya.","Gosok gigi: mengelakkan gigi rosak dan mulut berbau. Potong kuku: mengelakkan jangkitan kuman. Mandi: mengelakkan penyakit kulit."],
+["2.1.3","Menunjuk cara menjaga kebersihan diri.","Demonstrasi seperti cara mencuci tangan yang betul dan menggosok gigi."],
+["2.1.4","Menyanyikan lagu berkaitan penjagaan dan kebersihan diri dengan sebutan dan pic yang betul mengikut tempo.","Latihan nyanyian dimulakan dengan sebutan huruf vokal; latihan menyebut lirik; pemilihan lagu mengikut kreativiti guru."],
+["2.1.5","Melakukan pergerakan berdasarkan lirik lagu.",""],
+["2.1.6","Menghasilkan karya tentang kebersihan diri.","Hasil karya seperti mewarna poster. Templat poster mengikut kreativiti guru."],
+["2.1.7","Menyatakan hidangan makan utama dalam kehidupan harian.","Tiga hidangan makan utama ialah sarapan, makan tengah hari dan makan malam."],
+["2.1.8","Menyatakan kepentingan mengambil hidangan makan utama dalam kehidupan harian.","Hidangan makan utama memberi tenaga dan menyokong kesihatan tubuh sepanjang hari. Melangkau hidangan menyebabkan letih, lesu dan berat badan berlebihan."],
+["2.1.9","Merancang menu harian berdasarkan hidangan makan utama.","Menu sarapan, makan tengah hari atau makan malam; menu makanan mengikut kawasan setempat."],
+["2.1.10","Membentuk dan membina model makanan.","Cadangan alat dan bahan seperti air dry clay serta paper clay mengikut kesesuaian dan mudah diperoleh."],
+["2.1.11","Menyanyikan lagu berkaitan kepentingan makanan dengan sebutan dan pic yang betul mengikut tempo.","Latihan nyanyian dimulakan dengan sebutan huruf vokal; latihan menyebut lirik; pemilihan lagu mengikut kreativiti guru."],
+["2.1.12","Memainkan detik lagu berkaitan kepentingan makanan menggunakan alat perkusi.","Pengenalan kepada alat perkusi dan cara memainkannya. Cadangan alat perkusi seperti rhythm stick, kastanet atau kayu tik tok."],
+["2.1.13","Menunjuk cara postur yang betul dalam melakukan aktiviti harian.","Duduk tegak di meja sambil menulis; berdiri tegak semasa menyanyi lagu Negaraku; membengkokkan lutut semasa mengambil barang yang jatuh."],
+["2.1.14","Menyatakan kepentingan amalan tidur dan rehat yang cukup untuk kesihatan diri.","Tidur dan rehat yang cukup membantu tubuh kekal segar, bertenaga dan membantu emosi kekal positif dan gembira."]],
+tp:["Murid boleh menyatakan tentang kesihatan diri.","Murid boleh menerangkan tentang kesihatan diri.","Murid boleh mengaplikasikan pengetahuan dan kemahiran tentang kesihatan diri untuk menjadi sihat dan gembira."],
+nilai:"Kebersihan fizikal dan mental, bertanggungjawab",el:"Pendidikan kesihatan; pengurusan diri"},
+{n:"3.0",t:"Kekal Selamat",c:"t3",tj:[["3.1","Jaga Diri, Jaga Kita"]],
+kp:"Murid mempelajari tentang situasi selamat dan situasi tidak selamat, kemahiran berkata TIDAK kepada sentuhan tidak selamat dan sentuhan tidak selesa, serta mengenali pasukan keselamatan dan peranannya. Murid memperkukuh kefahaman tentang keselamatan diri menerusi aktiviti seni.",
+km:[["Perkembangan Diri","Murid boleh melakukan tingkah laku asas yang menggalakkan pengurusan kendiri dalam aspek kemahiran berkata TIDAK untuk menjamin keselamatan diri."],["Fasih Digital","Murid boleh bertanggungjawab melindungi maklumat diri dalam persekitaran digital."]],
+sp:[["3.1.1","Menyatakan situasi selamat dan situasi tidak selamat di persekitaran murid.","Situasi selamat ialah keadaan yang tidak membawa risiko atau bahaya kepada diri sendiri atau orang lain. Situasi tidak selamat ialah keadaan yang boleh mendatangkan bahaya, risiko atau ancaman."],
+["3.1.2","Mengenal pasti situasi selamat dan tidak selamat yang boleh berlaku di pelbagai tempat.","Rumah: menonton televisyen bersama ahli keluarga (selamat), bermain dengan benda tajam (tidak selamat). Sekolah: bermain di padang dengan pengawasan guru, berlari di tangga. Luar rumah: melintas jalan menggunakan lintasan pejalan kaki, berjalan seorang diri di tempat gelap atau sunyi."],
+["3.1.3","Mengenal pasti maklumat diri yang tidak boleh didedahkan kepada orang yang tidak dikenali.","Maklumat seperti nombor telefon, alamat rumah dan sebarang kata laluan. Pendedahan kepada orang yang tidak dikenali boleh mengakibatkan risiko keselamatan."],
+["3.1.4","Menyatakan sentuhan tidak selamat dan sentuhan tidak selesa.","Sentuhan tidak selamat menyebabkan mudarat kepada fizikal, mental atau emosi. Sentuhan tidak selesa berkemungkinan selamat tetapi tidak disenangi."],
+["3.1.5","Menyatakan situasi sentuhan tidak selamat dan sentuhan tidak selesa.","Tidak selamat: sentuhan pada organ genital dan dada. Tidak selesa: memeluk bahu, pinggang dan memegang tangan."],
+["3.1.6","Menunjuk cara kemahiran berkata TIDAK kepada sentuhan tidak selamat dan sentuhan tidak selesa.","Berkata TIDAK dengan tegas, lari dan melapor, seperti 'Jangan sentuh saya!' dan 'Jangan pegang saya! Saya tidak suka.' Rakam dan dengar kembali."],
+["3.1.7","Menyatakan tindakan yang boleh diambil ketika menghadapi situasi tidak selamat.","Bertenang, memberitahu orang yang dipercayai atau menjerit meminta pertolongan."],
+["3.1.8","Menyanyikan lagu berkaitan keselamatan dengan sebutan dan pic yang betul mengikut tempo.","Latihan nyanyian dimulakan dengan sebutan huruf vokal; latihan menyebut lirik; pemilihan lagu mengikut kreativiti guru."],
+["3.1.9","Menghasilkan karya berkaitan dengan situasi tidak selamat.","Poster dan buku skrap, dalam bentuk digital atau bukan digital."],
+["3.1.10","Mengenal pasti pasukan keselamatan dan tugas mereka.","Polis: mencegah jenayah dan menjaga keselamatan. Bomba: memadam dan mengawal kebakaran. Tentera: melindungi negara."],
+["3.1.11","Menghasilkan karya berdasarkan gambar pasukan keselamatan.","Lukisan, mewarna poster, montaj atau kolaj, dalam bentuk digital atau bukan digital."],
+["3.1.12","Mempamerkan dan menerangkan hasil karya.","Pameran di dalam kelas, sekolah atau media digital."]],
+tp:["Murid boleh menyatakan tentang keselamatan diri.","Murid boleh menerangkan tentang keselamatan diri.","Murid boleh mengaplikasikan pengetahuan dan kemahiran tentang keselamatan diri untuk kekal selamat."],
+nilai:"Berani, berwaspada, bertanggungjawab",el:"PKJR (melintas jalan); keselamatan digital"},
+{n:"4.0",t:"Indahnya Alam",c:"t4",tj:[["4.1","Inspirasi Alam"]],
+kp:"Murid mempelajari benda hidup dan benda bukan hidup, meneroka keperluan asas benda hidup, kehendak manusia serta bunyi di sekeliling, dan cara mengurus emosi dalam pelbagai situasi. Murid memperkukuh kefahaman menerusi aktiviti seni.",
+km:[["Perkembangan Diri","Murid boleh melakukan tingkah laku asas yang menggalakkan pengurusan emosi dalam pelbagai situasi."],["Pembelajaran Sepanjang Hayat","Murid boleh mengembangkan potensi diri melalui penerokaan bunyi dan emosi."]],
+sp:[["4.1.1","Mengenal pasti benda hidup dan benda bukan hidup.","Benda hidup seperti manusia, haiwan dan tumbuhan. Benda bukan hidup seperti kipas, belon dan meja."],
+["4.1.2","Membandingkan dan membezakan ciri benda hidup dan benda bukan hidup.","Benda hidup bernafas, perlukan air dan makanan, bergerak, membiak, membesar dan akan mati; benda bukan hidup tidak bernafas, tidak perlukan air dan makanan, tidak bergerak, tidak membiak dan tidak membesar dengan sendiri."],
+["4.1.3","Mengenal pasti keperluan asas manusia, haiwan dan tumbuhan.","Manusia dan haiwan: air, udara, makanan dan tempat perlindungan. Tumbuhan: air, udara dan cahaya matahari."],
+["4.1.4","Menyanyikan lagu berkaitan manusia, tumbuhan dan haiwan dengan sebutan dan pic yang betul mengikut tempo.","Latihan nyanyian dimulakan dengan sebutan huruf vokal; latihan menyebut lirik; pemilihan lagu mengikut kreativiti guru."],
+["4.1.5","Menghubung kait keperluan asas manusia, haiwan dan tumbuhan dengan kepentingannya.","Udara untuk bernafas, makanan untuk tenaga, air untuk menghilangkan dahaga, tempat perlindungan untuk melindungi diri. Tumbuhan: air, udara dan cahaya matahari untuk membuat makanan; udara juga untuk bernafas."],
+["4.1.6","Menerangkan keperluan makanan, air dan udara yang bersih kepada manusia.","Kaitkan dengan sebab dan akibat, contohnya makanan yang tercemar menyebabkan keracunan makanan."],
+["4.1.7","Mengenal pasti kehendak dalam kehidupan.","Kehendak manusia seperti mainan dan telefon pintar."],
+["4.1.8","Menyatakan perbezaan antara keperluan asas dan kehendak.","Keperluan asas mesti ada untuk terus hidup manakala kehendak tidak semestinya dipenuhi."],
+["4.1.9","Menerangkan bunyi yang didengar di sekeliling.","Bunyi suara manusia, haiwan dan kenderaan. Bunyi boleh bergerak dari pelbagai arah."],
+["4.1.10","Mengenal pasti cara bunyi dihasilkan.","Tiupan, ketukan, petikan, gesekan dan tepukan menggunakan anggota badan serta bahan di sekeliling. Rakam dan dengar kembali bunyi yang dihasilkan."],
+["4.1.11","Menghasilkan pelbagai bunyi menggunakan suara.","Ajuk bunyi haiwan dan kenderaan; ajuk bunyi berdasarkan situasi seperti stesen kereta api, tepi pantai dan sukan sekolah."],
+["4.1.12","Meneroka gabungan bunyi daripada bahan bukan alat muzik.","Bahan seperti kotak, tin kosong, tin berisi pasir, buluh dan baldi."],
+["4.1.13","Menyatakan bunyi yang berfaedah dan bunyi yang memudaratkan dalam pelbagai situasi.","Berfaedah: siren dan jeritan (kecemasan), loceng sekolah (waktu rehat dan pulang). Memudaratkan: bunyi bising (mengganggu ketenangan, tekanan emosi), bunyi terlalu kuat (merosakkan deria pendengaran)."],
+["4.1.14","Memerihalkan emosi kendiri yang dialami dalam kehidupan harian.","Gembira, sedih, malu, takut, cemas dan marah."],
+["4.1.15","Mengenal pasti emosi yang dialami berdasarkan situasi.","Situasi seperti menerima hadiah, ahli keluarga sakit, menonton cerita seram. Emosi boleh berbeza bagi individu berbeza dalam situasi sama, dan boleh dikaitkan dengan kehendak yang tidak dapat dipenuhi."],
+["4.1.16","Menjelaskan cara mengurus emosi dalam pelbagai situasi.","Bekal makanan hilang (sedih): beritahu guru. Menerima hadiah (gembira): ucap terima kasih. Bunyi loceng kebakaran (cemas): tarik nafas dan ikut arahan guru."],
+["4.1.17","Menghasilkan lakaran bagi menunjukkan emosi yang dialami.","Lukisan bebas menggunakan pensel, pensel warna, krayon dan cat air."],
+["4.1.18","Menyanyikan lagu berkaitan emosi dengan sebutan dan pic yang betul mengikut tempo.","Latihan nyanyian dimulakan dengan sebutan huruf vokal; latihan menyebut lirik; pemilihan lagu yang bersesuaian."]],
+tp:["Murid boleh menyatakan emosi berdasarkan situasi.","Murid boleh menerangkan emosi berdasarkan situasi.","Murid boleh mengaplikasikan pengetahuan dan kemahiran bagi mengurus emosi dalam pelbagai situasi untuk menghargai keindahan alam."],
+nilai:"Menghargai alam, bersyukur, berjimat cermat",el:"Pendidikan Kewangan (keperluan dan kehendak); ESD"},
+{n:"5.0",t:"Jendela Dunia",c:"t5",tj:[["5.1","Kraf Cahaya"],["5.2","Mercu Tanda"]],
+kp:"Murid mempelajari tentang sumber cahaya dan kepentingannya, serta mercu tanda di Malaysia dan luar negara. Murid memperkukuh kefahaman tentang cahaya dan mercu tanda menerusi aktiviti seni.",
+km:[["Literasi Pelbagai","Murid boleh mengetahui dan memahami konteks tempatan dan luar negara melalui kraf dan mercu tanda daripada latar belakang budaya yang pelbagai."],["Fasih Digital","Murid boleh mengembangkan potensi diri menggunakan teknik pemikiran komputasional dalam pembinaan model mercu tanda."]],
+sp:[["5.1.1","Menyatakan sumber cahaya yang terdapat di sekeliling.","Matahari, lilin, api dan lampu suluh."],
+["5.1.2","Menyatakan kepentingan cahaya.","Cahaya penting untuk melihat."],
+["5.1.3","Membanding beza aktiviti yang dijalankan dalam keadaan terang dan gelap.","Membaca, berjalan dan menaiki tangga dalam keadaan terang lebih mudah berbanding dalam keadaan gelap."],
+["5.1.4","Menyatakan kesan cahaya peranti digital kepada kesihatan mata.","Keletihan mata, mata kurang selesa, kerosakan mata, sakit kepala dan gangguan tidur."],
+["5.1.5","Menyanyikan lagu berkaitan cahaya dengan sebutan dan pic yang betul mengikut tempo.","Latihan nyanyian dimulakan dengan sebutan huruf vokal; latihan menyebut lirik; pemilihan lagu mengikut kreativiti guru."],
+["5.1.6","Melakukan pergerakan berdasarkan muzik yang didengar.","Pergerakan mengikut kreativiti."],
+["5.1.7","Meneroka pelbagai kraf yang menggunakan sumber cahaya di Malaysia dan luar negara.","Wayang kulit, tanglung dan pelita."],
+["5.1.8","Menghasilkan kraf berkaitan sumber cahaya.","Kraf seperti tanglung atau wayang kulit."],
+["5.2.1","Mengenal pasti mercu tanda setempat.","Mengikut konteks setempat seperti menara jam, jambatan gantung, tugu, tasik dan gunung."],
+["5.2.2","Mengenal pasti mercu tanda Malaysia.","Menara Berkembar Petronas, Jambatan Pulau Pinang dan Gunung Kinabalu."],
+["5.2.3","Mengenal pasti mercu tanda di luar negara.","Piramid Giza, Menara Eiffel, Tembok Besar Cina dan Gunung Fuji."],
+["5.2.4","Menyanyikan lagu berkaitan mercu tanda di Malaysia dengan sebutan dan pic yang betul mengikut tempo.","Latihan nyanyian dimulakan dengan sebutan huruf vokal; latihan menyebut lirik; lagu dengan lirik yang memupuk perasaan cintakan negara."],
+["5.2.5","Melukis rupa mercu tanda di Malaysia.","Teknik menekap, lukisan grid atau menyambung titik."],
+["5.2.6","Membina model mercu tanda Malaysia.","Gunakan set binaan atau bahan kitar semula."],
+["5.2.7","Menyatakan langkah penghasilan model mercu tanda yang dibina.","Persediaan untuk pembentangan dalam pameran."],
+["5.2.8","Mempamerkan dan menerangkan model mercu tanda yang dibina.","Pameran di dalam kelas, sekolah atau media digital."]],
+tp:["Murid boleh menyatakan tentang cahaya dan mercu tanda.","Murid boleh menerangkan tentang cahaya dan mercu tanda.","Murid boleh mengaplikasikan pengetahuan dan kemahiran tentang cahaya dan mercu tanda untuk menunjukkan kefahaman tentang kepelbagaian budaya."],
+nilai:"Cinta akan negara, menghormati budaya, kreatif",el:"Kepelbagaian budaya; pemikiran komputasional; kitar semula (ESD)"},
+{n:"6.0",t:"Adiwira Cilik",c:"t6",tj:[["6.1","Pemikir Adiwira"],["6.2","Pentas Adiwira"]],
+kp:"Aplikasi pengetahuan, kemahiran dan nilai dari Tema 1.0 hingga 5.0. Murid menyelesaikan masalah berkaitan diri, keluarga, persekitaran dan alam sekitar ke arah pembentukan adiwira cilik yang memiliki jati diri unggul melalui pelaksanaan projek.",
+km:[["Perkembangan Diri","Melakukan aktiviti penyelesaian masalah yang menggalakkan pengurusan sosial, berkomunikasi dan bekerjasama dalam kumpulan kecil."],["Komunikasi","Berinteraksi untuk menyampaikan idea dalam menyelesaikan masalah."],["Tanggungjawab","Berkongsi dan bekerjasama dengan rakan dalam menyelesaikan masalah."],["Fasih Digital","Mengenal pasti masalah berdasarkan teknik pemikiran komputasional."],["Literasi Pelbagai","Menerima dan memberi respons kepada kepelbagaian maklumat untuk menyelesaikan masalah."],["Kemahiran Berfikir","Mengajukan pelbagai jenis soalan untuk menyelesaikan masalah."],["Pembelajaran Sepanjang Hayat","Meningkatkan kemahiran mendengar dan memahami maklumat untuk menyelesaikan masalah."]],
+sp:[["6.1.1","Mengenal pasti masalah berkaitan diri, keluarga, persekitaran atau alam sekitar.","Imbas kembali kandungan Tema 1.0 hingga Tema 5.0; masalah dikenal pasti daripada tema-tema tersebut."],
+["6.1.2","Menyatakan cara penyelesaian masalah yang dikenal pasti.","Idea dijana dengan mengaplikasi pengetahuan dan kemahiran yang telah dipelajari."],
+["6.1.3","Merancang penyelesaian kepada masalah yang dikenal pasti.","Tentukan langkah untuk menyelesaikan masalah."],
+["6.1.4","Menghasilkan produk untuk masalah yang dikenal pasti.","Produk dalam bentuk fizikal, digital atau karya seni."],
+["6.2.1","Mengenal pasti aktiviti untuk pembentangan produk yang dihasilkan.","Pameran, demonstrasi, persembahan seni atau yang bersesuaian."],
+["6.2.2","Memilih aktiviti yang akan dilaksanakan untuk pembentangan produk yang dihasilkan.","Dipilih berdasarkan minat, kekuatan atau sumber yang ada."],
+["6.2.3","Merancang aktiviti untuk persiapan pembentangan produk yang dihasilkan.","Agihan tugas, penyediaan bahan, latihan atau penggunaan teknologi."],
+["6.2.4","Melaksanakan pembentangan yang telah dirancang.","Pembentangan disesuaikan berdasarkan jenis aktiviti."]],
+tp:["Murid boleh menyatakan masalah yang perlu diselesaikan.","Murid boleh menerangkan cara menyelesaikan masalah yang dikenal pasti.","Murid boleh mengaplikasikan pengetahuan dan kemahiran dengan penghasilan produk dalam penyelesaian masalah sebagai seorang adiwira cilik."],
+nilai:"Kerjasama, berdikari, bertanggungjawab",el:"Pembelajaran berasaskan projek; ESD; pemikiran komputasional"}];
+const SP={};T.forEach((t,i)=>(t.sp||[]).forEach(s=>SP[s[0]]={k:s[0],t:s[1],n:s[2],ti:i}));
+
+/* ---------- model pengajaran bersama ---------- */
+const MD={
+SM:{n:"Seorang Mengajar, Seorang Memerhati",d:"Seorang guru mengajar seluruh kelas; seorang lagi memerhati murid secara fokus dan merekod data penglibatan dan TP.",b:"Pentaksiran PBD, mengenal pasti murid yang perlukan bantuan.",l:"Mengajar dan memimpin aktiviti di hadapan kelas.",o:"Memerhati dan merekod TP murid dalam senarai semak."},
+SB:{n:"Seorang Mengajar, Seorang Membantu",d:"Seorang guru mengajar; seorang lagi bergerak dalam kelas membantu murid secara individu.",b:"Aktiviti hands-on, kerja seni, murid MBPK atau murid yang lemah.",l:"Mengajar dan memimpin aktiviti.",o:"Bergerak antara murid, membimbing yang memerlukan (termasuk MBPK)."},
+ST:{n:"Pengajaran Stesen",d:"Kandungan dibahagi kepada tiga stesen. Setiap guru mengendalikan satu stesen, stesen ketiga dibuat kendiri, dan kumpulan bergilir.",b:"Kandungan yang boleh dipecah, penerokaan, ulang kaji.",l:"Mengendalikan Stesen 1.",o:"Mengendalikan Stesen 2 (Stesen 3 kendiri; kumpulan bergilir setiap 5–7 minit)."},
+SL:{n:"Pengajaran Selari",d:"Kelas dibahagi dua; kedua-dua guru mengajar kandungan yang sama serentak kepada kumpulan masing-masing.",b:"Latihan, perbincangan dan nyanyian supaya setiap murid lebih banyak peluang bercakap.",l:"Membimbing Kumpulan 1.",o:"Membimbing Kumpulan 2 dengan aktiviti yang sama."},
+AL:{n:"Pengajaran Alternatif",d:"Seorang guru dengan kumpulan besar; seorang lagi dengan kumpulan kecil untuk pemulihan, pengayaan atau pentaksiran semula.",b:"Murid yang belum mencapai TP atau perlukan pengayaan.",l:"Membimbing kumpulan besar.",o:"Membimbing kumpulan kecil (pemulihan atau pengayaan)."},
+BP:{n:"Pengajaran Berpasukan",d:"Kedua-dua guru menyampaikan bersama di hadapan kelas, bergilir dan saling melengkapi.",b:"Pengenalan konsep, demonstrasi berdua, main peranan.",l:"Menyampaikan dan menunjuk cara.",o:"Menyampaikan bersama, melengkapi penerangan dan bermain peranan."}};
+const MK=["SM","SB","ST","SL","AL","BP"];
+const svgModel=k=>{
+  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="5.5" fill="var(--mute)" opacity=".55"/>`;
+  const tch=(x,y,w)=>`<circle cx="${x}" cy="${y}" r="11" fill="var(--g${w})"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">${w.toUpperCase()}</text>`;
+  const grid=()=>{let s="";for(let r=0;r<3;r++)for(let c=0;c<6;c++)s+=dot(48+c*26,56+r*24);return s};
+  const clus=(cx,cy,n,rad)=>{let s="";for(let i=0;i<n;i++){const a=i/n*Math.PI*2;s+=dot(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad)}return s};
+  let b=`<rect x="70" y="8" width="100" height="7" rx="3" fill="var(--ink)" opacity=".7"/>`;
+  if(k==="SM")b+=grid()+tch(120,32,"a")+tch(214,92,"b")+`<rect x="226" y="84" width="9" height="13" rx="2" fill="none" stroke="var(--gb)" stroke-width="2"/>`;
+  if(k==="SB")b+=grid()+tch(120,32,"a")+`<path d="M60 70 C90 46 150 104 190 70" fill="none" stroke="var(--gb)" stroke-width="2.5" stroke-dasharray="5 5"/>`+tch(176,78,"b");
+  if(k==="ST")b+=clus(52,80,6,20)+clus(126,80,6,20)+clus(200,80,6,20)+tch(52,80,"a")+tch(126,80,"b")+`<text x="200" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">3</text><path d="M78 112 q48 14 96 0" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/>`;
+  if(k==="SL")b+=clus(70,78,9,26)+clus(176,78,9,26)+tch(70,78,"a")+tch(176,78,"b")+`<path d="M123 30v90" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 5"/>`;
+  if(k==="AL")b+=clus(88,78,13,34)+clus(196,82,5,17)+tch(88,78,"a")+tch(196,82,"b");
+  if(k==="BP")b+=grid()+tch(102,32,"a")+tch(138,32,"b");
+  return `<svg viewBox="0 0 246 126" role="img" aria-label="${MD[k].n}"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs><rect x="2" y="2" width="242" height="122" rx="10" fill="none" stroke="var(--line)" stroke-width="2"/>${b}</svg>`;
+};
+
+/* ---------- 42 minggu x 2 sesi ---------- */
+const W=[
+[{s:"",t:"Kenali guru-guru dan rakan",i:"Kedua-dua guru memperkenalkan diri berdua menggunakan boneka tangan; murid menyambut dengan tepukan berirama.",a:[["BP","Permainan Bola Nama: murid sebut nama dan makanan kegemaran sambil membaling bola lembut. Guru A dan Guru B menunjukkan contoh dahulu."],["SL","Kelas dibahagi dua. Setiap kumpulan membuat dan menghias tanda nama."],["SB","Lagu Selamat Pagi Cikgu dengan pergerakan; murid menampal tanda nama pada carta kelas."]],p:"Murid duduk dalam bulatan dan menyebut satu perkara yang mereka suka tentang sekolah.",b:"Bola lembut, kad nama, krayon, boneka tangan"},
+ {s:"",t:"Rutin kelas dan pengenalan enam tema",i:"Tunjuk 6 gambar besar (tubuh, makanan sihat, lampu isyarat, pokok, Menara Berkembar, adiwira); murid teka apa yang akan dipelajari.",a:[["BP","Guru berdua menunjukkan rutin kelas melalui main peranan: masuk kelas, isyarat senyap, beratur, minta izin ke tandas."],["ST","Stesen 1: kenal tempat simpan beg dan buku. Stesen 2: latih isyarat tangan dan tepukan senyap. Stesen 3: mewarna lencana Saya Murid Tahun 1."],["SM","Murid berlatih rutin secara bergilir; guru pemerhati merekod murid yang perlukan bimbingan lanjut."]],p:"Rumusan rutin dengan lagu ringkas; lencana dipakai.",b:"Gambar enam tema, carta rutin, lencana kertas, krayon"}],
+[{s:"",t:"Aktiviti kesediaan belajar",i:"Nyanyian Kalau Rasa Gembira dengan tepukan dan hentakan kaki.",a:[["ST","Stesen 1: menyurih garisan dan corak (motor halus). Stesen 2: menyusun kad urutan bergambar. Stesen 3: menggunting dan menampal bentuk."],["SM","Guru pemerhati merekod kesediaan murid (pegangan pensel, ikut arahan, interaksi) dalam borang pemerhatian."],["AL","Kumpulan kecil yang perlukan sokongan dibimbing semula; kumpulan besar mewarna gambar keluarga."]],p:"Murid menunjukkan hasil kerja kepada rakan sebelah dan memberi pujian.",b:"Lembaran surih, kad urutan, gunting keselamatan, gam, borang pemerhatian"},
+ {s:"",t:"Jelajah sekolah",i:"Tunjuk pelan ringkas sekolah bergambar; murid kenal simbol tandas, kantin dan bilik guru.",a:[["BP","Guru berdua menerangkan peraturan berjalan dalam barisan dan tempat berkumpul semasa kecemasan."],["SB","Jelajah sekolah dalam barisan.","Memimpin barisan di hadapan dan menerangkan setiap tempat.","Mengawasi di belakang barisan; memastikan tiada murid tertinggal."],["SL","Kembali ke kelas: dua kumpulan menampal gambar tempat pada pelan sekolah besar."]],p:"Soal jawab: Di mana kita berkumpul jika loceng kecemasan berbunyi?",b:"Pelan sekolah bergambar, pelekat, carta"}],
+[{s:"1.1.1",t:"Bahagian tubuh manusia",i:"Permainan Cikgu Kata: sentuh kepala, bahu, lutut, kaki.",a:[["BP","Guru berdua menunjukkan bahagian tubuh pada model atau ilustrasi: seorang menyebut, seorang menunjuk, kemudian bertukar."],["SL","Dua kumpulan melabel bahagian tubuh pada carta badan besar menggunakan istilah yang betul seperti dalam nota DSKP."],["SM","Murid menyatakan bahagian tubuh secara lisan sambil menunjuk; guru pemerhati merekod TP1."]],p:"Murid menyanyi dan menunjuk bahagian tubuh mengikut sebutan guru.",b:"Model atau ilustrasi tubuh manusia, kad label, carta badan"},
+ {s:"1.1.2 1.1.3",t:"Lagu dan perkusi badan",i:"Latihan vokal: sebut a-e-i-o-u dengan pic tinggi dan rendah.",a:[["BP","Memperkenalkan lagu tentang bahagian tubuh: seorang guru menyanyi, seorang menunjuk pergerakan; latih lirik baris demi baris."],["SL","Dua kumpulan berlatih menyanyi dengan sebutan yang betul mengikut tempo."],["SB","Murid memainkan corak irama melodi dengan petik jari, tepuk tangan dan hentak kaki; dengar dan main semula."]],p:"Persembahan ringkas antara kumpulan; tepukan penghargaan.",b:"Lirik bercarta, pemain audio"}],
+[{s:"1.1.4",t:"Bahagian tubuh dan deria",i:"Kotak misteri: murid pejam mata dan teka objek dengan sentuhan.",a:[["BP","Menerangkan lima deria: hidung (bau), lidah (rasa), kulit (sentuhan), mata (penglihatan), telinga (pendengaran)."],["ST","Stesen 1: padankan gambar organ dengan deria. Stesen 2: kad imbasan deria. Stesen 3: lembaran Deria Saya."],["SM","Soal jawab lisan: murid mengenal pasti bahagian tubuh berkaitan deria; guru pemerhati merekod."]],p:"Lagu lima deria; murid tunjuk organ deria mengikut lirik.",b:"Kotak misteri, kad gambar organ deria, lembaran kerja"},
+ {s:"1.1.5",t:"Melukis bahagian tubuh berkaitan deria",i:"Tunjuk contoh lukisan tangan, mata dan telinga yang dihasilkan dengan menekap.",a:[["BP","Demonstrasi teknik menekap tangan dan teknik menyambung titik."],["SB","Murid melukis bahagian tubuh berkaitan deria dengan teknik pilihan; guru kedua membimbing murid yang lemah motor halus."],["AL","Kumpulan kecil menggunakan templat titik besar; kumpulan besar menambah warna dan label deria."]],p:"Galeri berjalan: murid melihat hasil rakan dan menyebut deria yang dilukis.",b:"Kertas lukisan, templat titik, pensel warna"}],
+[{s:"1.1.6",t:"Deria membezakan objek",i:"Bunyikan loceng dan wisel di belakang skrin; murid teka bunyi.",a:[["BP","Menerangkan ciri objek: keadaan permukaan, warna, bau, rasa dan bunyi."],["ST","Stesen 1: sentuh (kasar atau licin). Stesen 2: bau dan rasa (makanan selamat; semak alahan murid dahulu). Stesen 3: dengar bunyi dalam bekas tertutup."],["SM","Murid merekod deria yang digunakan pada kad stesen; guru pemerhati merekod TP."]],p:"Murid berkongsi: Saya guna deria ... untuk ...",b:"Bahan pelbagai tekstur, makanan selamat, bekas bunyi, kad stesen"},
+ {s:"1.1.7",t:"Perubahan diri sejak dilahirkan",i:"Tunjuk baju bayi dan baju murid Tahun 1; murid bandingkan saiz.",a:[["BP","Bercerita tentang perubahan diri: membesar dari segi saiz dan tinggi, dengan gambar ilustrasi bayi hingga kanak-kanak."],["SL","Dua kumpulan menyusun kad urutan tumbesaran (bayi, bertatih, prasekolah, Tahun 1)."],["SB","Murid menyatakan perubahan pada diri sendiri; guru kedua membantu murid yang kurang yakin."]],p:"Rumusan: Saya semakin besar dan tinggi.",b:"Baju bayi, kad urutan tumbesaran"}],
+[{s:"1.1.8",t:"Bandingkan tumbesaran dengan rakan",i:"Murid meletakkan tapak tangan bersebelahan dengan rakan dan memerhati.",a:[["ST","Stesen 1: surih dan bandingkan tapak tangan. Stesen 2: surih dan bandingkan tapak kaki. Stesen 3: ukur tinggi pada carta tinggi kelas."],["SB","Murid melengkapkan jadual ringkas lebih besar, lebih kecil atau sama; guru kedua membantu."],["BP","Perbincangan nilai hormat: setiap orang membesar berbeza; tiada ejekan tentang saiz atau tinggi."]],p:"Murid menyatakan satu persamaan dan satu perbezaan dengan rakan.",b:"Kertas surih, carta tinggi, lembaran jadual"},
+ {s:"1.1.9 1.1.10",t:"Lagu tentang keluarga",i:"Latihan vokal dan mengajuk pic yang didengar (tinggi, rendah, sederhana).",a:[["BP","Memperkenalkan lagu tentang keluarga; latih lirik dengan sebutan dan pic yang betul."],["SL","Dua kumpulan berlatih menyanyi mengikut tempo."],["SB","Murid melakukan pergerakan berdasarkan lirik (memeluk, melambai, bersalam)."]],p:"Persembahan nyanyian dan pergerakan seluruh kelas.",b:"Lirik bercarta, audio lagu"}],
+[{s:"1.1.11",t:"Ahli keluarga terdekat",i:"Guru A dan Guru B berkongsi gambar atau lukisan keluarga sendiri.",a:[["BP","Memperkenalkan ahli keluarga terdekat: ibu, bapa, adik, abang, kakak, datuk dan nenek."],["SL","Dua kumpulan bermain kad padanan nama ahli keluarga dengan gambar."],["AL","Kumpulan kecil menyenaraikan dengan bantuan gambar; kumpulan besar melukis dan menyenaraikan ahli keluarga sendiri."]],p:"Murid menyenaraikan ahli keluarga secara lisan. Ambil kira sensitiviti murid (anak yatim, anak angkat).",b:"Kad gambar ahli keluarga, kertas lukisan"},
+ {s:"1.1.12",t:"Ciri yang diwarisi",i:"Tunjuk gambar ibu kucing dan anak-anaknya yang berwarna bulu sama.",a:[["BP","Menerangkan ciri diwarisi: warna kulit, warna mata dan jenis rambut, menggunakan ilustrasi keluarga (bukan gambar murid)."],["ST","Stesen 1: padankan anak dengan ibu bapa (ilustrasi). Stesen 2: kenal pasti jenis rambut. Stesen 3: mewarna watak keluarga."],["SM","Murid mengenal pasti ciri yang diwarisi; guru pemerhati merekod."]],p:"Soal jawab: Apakah ciri yang sama antara anak dan ibu bapa dalam gambar ini?",b:"Kad ilustrasi keluarga, lembaran mewarna"}],
+[{s:"1.1.13",t:"Menjelaskan ciri yang diwarisi",i:"Teka-teki: Siapakah anak kepada keluarga ini? (ilustrasi).",a:[["BP","Memberi contoh ayat: Anak ini mempunyai rambut kerinting seperti ibunya."],["SL","Dua kumpulan menjelaskan ciri diwarisi berdasarkan kad ilustrasi keluarga."],["SB","Murid membentangkan satu contoh; guru kedua membimbing murid membina ayat."]],p:"Rumusan bersama. Data peribadi murid tidak digunakan.",b:"Kad ilustrasi keluarga, kad ayat"},
+ {s:"1.1.14",t:"Menzahirkan kasih sayang kepada keluarga",i:"Cerita bergambar Hadiah untuk Nenek.",a:[["BP","Menunjukkan cara lisan (ucap terima kasih, sayang) dan bukan lisan (menolong, bersalam) melalui main peranan berdua."],["SL","Dua kumpulan main peranan situasi di rumah: menolong ibu, menyambut bapa pulang."],["SM","Murid menyatakan cara mereka menunjukkan kasih sayang; guru pemerhati merekod."]],p:"Murid menyebut satu perbuatan baik yang akan dilakukan di rumah hari ini.",b:"Buku cerita bergambar, kad situasi"}],
+[{s:"1.1.15",t:"Karya penghargaan kepada keluarga",i:"Tunjuk contoh kad ucapan, bingkai gambar dan penanda buku.",a:[["BP","Demonstrasi langkah membuat kad ucapan atau penanda buku."],["SB","Murid menghasilkan karya mengikut kreativiti (digital atau bukan digital); guru kedua membantu menggunting dan melekat."],["AL","Kumpulan kecil menggunakan templat siap; kumpulan besar mereka bentuk sendiri."]],p:"Murid menulis atau melukis ucapan ringkas pada karya untuk dibawa pulang.",b:"Kad manila, kertas warna, gam, pelekat"},
+ {s:"1.1.14 1.1.15",t:"Pameran dan PBD Tema 1",i:"Nyanyikan semula lagu keluarga.",a:[["SL","Dua kumpulan mempamer karya dan menerangkan untuk siapa karya itu dibuat."],["SM","Guru pemerhati melaksanakan PBD Tema 1 menggunakan senarai semak TP1 hingga TP3."],["AL","Murid yang belum mencapai TP diberi pengukuhan; murid lain membuat pengayaan buku kecil Keluarga Saya."]],p:"Rumusan tema Saya Unik dan Istimewa. Rekod TP dalam pelaporan PBD.",b:"Senarai semak TP Tema 1, karya murid"}],
+[{s:"2.1.1",t:"Cara menjaga kesihatan diri",i:"Senaman regangan 2 minit diketuai guru kedua.",a:[["BP","Menerangkan tiga cara: bersenam, mengambil makanan seimbang dan menjaga kebersihan."],["ST","Stesen 1: sisih gambar amalan sihat dan tidak sihat. Stesen 2: senaman ringkas. Stesen 3: mewarna pinggan makanan seimbang."],["SM","Murid menyatakan cara menjaga kesihatan diri; guru pemerhati merekod."]],p:"Ikrar ringkas Saya Sihat.",b:"Kad gambar amalan, lembaran pinggan seimbang"},
+ {s:"2.1.2",t:"Kebersihan diri dan kepentingannya",i:"Tunjuk berus gigi, pengetip kuku dan sabun; murid teka kegunaannya.",a:[["BP","Menghubung kait: gosok gigi (elak gigi rosak dan mulut berbau), potong kuku (elak jangkitan kuman), mandi (elak penyakit kulit)."],["SL","Dua kumpulan memadankan kad amalan kebersihan dengan kepentingannya."],["SB","Murid menerangkan satu padanan kepada kelas; guru kedua membantu."]],p:"Soal jawab pantas: Kenapa kita perlu ...?",b:"Alat kebersihan, kad padanan"}],
+[{s:"2.1.3",t:"Tunjuk cara menjaga kebersihan diri",i:"Tunjuk kuman (serbuk kilat) pada tangan guru dan bagaimana ia berpindah.",a:[["BP","Demonstrasi berdua langkah mencuci tangan yang betul dan menggosok gigi pada model gigi."],["SL","Dua kumpulan mempraktikkan langkah mencuci tangan di sinki secara bergilir."],["SM","Murid menunjuk cara menggosok gigi dengan model; guru pemerhati merekod TP3."]],p:"Lagu langkah mencuci tangan.",b:"Sabun, model gigi, berus gigi, carta langkah cuci tangan"},
+ {s:"2.1.4 2.1.5",t:"Lagu penjagaan dan kebersihan diri",i:"Latihan vokal a-e-i-o-u.",a:[["BP","Memperkenalkan lagu tentang kebersihan diri; latih lirik."],["SL","Dua kumpulan berlatih menyanyi dengan sebutan dan pic yang betul mengikut tempo."],["SB","Murid mencipta pergerakan berdasarkan lirik (menggosok gigi, mandi, mencuci tangan)."]],p:"Persembahan nyanyian dan pergerakan.",b:"Lirik bercarta, audio"}],
+[{s:"2.1.6",t:"Poster kebersihan diri",i:"Tunjuk dua contoh poster; murid pilih yang lebih menarik dan beri sebab.",a:[["BP","Menerangkan templat poster dan pilihan warna."],["SB","Murid mewarna poster kebersihan diri; guru kedua membimbing teknik mewarna."],["AL","Kumpulan kecil mewarna templat ringkas; kumpulan besar menambah tajuk dan lukisan sendiri."]],p:"Poster ditampal di sudut kesihatan kelas.",b:"Templat poster, krayon, pensel warna"},
+ {s:"2.1.7",t:"Hidangan makan utama",i:"Tanya: Apa yang kamu makan pagi tadi?",a:[["BP","Menerangkan tiga hidangan makan utama: sarapan, makan tengah hari dan makan malam, menggunakan jam gambar."],["SL","Dua kumpulan menyusun gambar makanan mengikut waktu hidangan."],["SM","Murid menyatakan hidangan makan utama; guru pemerhati merekod."]],p:"Sajak ringkas tentang waktu makan.",b:"Jam gambar, kad gambar makanan"}],
+[{s:"2.1.8",t:"Kepentingan hidangan makan utama",i:"Cerita: Ali tidak bersarapan, lalu letih dan lesu di kelas.",a:[["BP","Menerangkan: hidangan utama memberi tenaga dan menyokong kesihatan; melangkau hidangan menyebabkan letih, lesu dan berat badan berlebihan."],["SL","Dua kumpulan membincangkan kad situasi: Apa akan berlaku jika ...?"],["SB","Murid menyatakan kepentingan sarapan; guru kedua membantu membina ayat."]],p:"Rumusan: Jangan lupa sarapan.",b:"Buku cerita atau slaid, kad situasi"},
+ {s:"2.1.9",t:"Merancang menu harian",i:"Tunjuk menu kantin sekolah.",a:[["BP","Menunjukkan contoh menu sarapan, makan tengah hari dan makan malam daripada makanan setempat."],["ST","Stesen 1: rancang menu sarapan. Stesen 2: menu makan tengah hari. Stesen 3: menu makan malam (tampal gambar)."],["SM","Murid membentang menu; guru pemerhati merekod TP3."]],p:"Pameran menu kumpulan.",b:"Gambar makanan setempat, kertas A3, gam"}],
+[{s:"2.1.10",t:"Model makanan",i:"Tunjuk model makanan contoh daripada tanah liat.",a:[["BP","Demonstrasi membentuk (menggulung, memicit, meleper) dengan air dry clay atau paper clay."],["SB","Murid membentuk dan membina model makanan; guru kedua membantu murid yang memerlukan."],["SL","Dua kumpulan menyusun model menjadi satu hidangan lengkap."]],p:"Murid menamakan model makanan dan hidangannya.",b:"Air dry clay atau paper clay, papan alas, alat pembentuk"},
+ {s:"2.1.11 2.1.12",t:"Lagu makanan dan detik lagu",i:"Pengenalan alat perkusi: rhythm stick, kastanet, kayu tik tok.",a:[["BP","Menyanyikan lagu tentang kepentingan makanan dan menunjukkan cara memainkan alat perkusi."],["SL","Dua kumpulan berlatih menyanyi dengan sebutan dan pic yang betul."],["SB","Murid memainkan detik lagu dengan alat perkusi; guru kedua membimbing ketepatan detik."]],p:"Persembahan nyanyian bersama perkusi.",b:"Rhythm stick, kastanet, kayu tik tok, lirik"}],
+[{s:"2.1.13",t:"Postur yang betul",i:"Guru kedua sengaja duduk membongkok; murid membetulkannya.",a:[["BP","Demonstrasi: duduk tegak semasa menulis, berdiri tegak semasa Negaraku, bengkok lutut semasa mengambil barang yang jatuh."],["ST","Stesen 1: duduk menulis. Stesen 2: berdiri tegak. Stesen 3: mengangkat beg dengan betul."],["SM","Murid menunjuk cara postur yang betul; guru pemerhati merekod TP3."]],p:"Permainan Patung Postur: guru sebut situasi, murid beku dalam postur yang betul.",b:"Kerusi, meja, beg, gambar postur"},
+ {s:"2.1.14",t:"Tidur dan rehat yang cukup",i:"Bunyikan jam loceng; tanya waktu tidur murid.",a:[["BP","Menerangkan: tidur dan rehat yang cukup membantu tubuh segar, bertenaga dan emosi positif."],["SL","Dua kumpulan menyusun rutin malam bergambar (mandi, gosok gigi, baca buku, tidur)."],["AL","Kumpulan kecil membina ayat bergambar; kumpulan besar melukis Rutin Tidur Saya."]],p:"Murid menyatakan kepentingan tidur yang cukup.",b:"Jam loceng, kad rutin bergambar"}],
+[{s:"2.1.1 2.1.3 2.1.13",t:"Karnival Sihat Ceria",i:"Senaman ringkas berpandukan lagu.",a:[["ST","Stesen 1: cuci tangan. Stesen 2: postur. Stesen 3: pinggan sihat. Kumpulan bergilir."],["SB","Guru kedua membantu murid di stesen yang sukar."],["SM","Guru pemerhati merekod amalan murid dalam senarai semak."]],p:"Murid berkongsi amalan sihat kegemaran.",b:"Bahan stesen, senarai semak"},
+ {s:"2.1.6 2.1.9 2.1.14",t:"PBD Tema 2",i:"Kuiz gambar pantas.",a:[["SM","Pentaksiran lisan dan hasil kerja (poster, menu) dengan senarai semak TP1 hingga TP3."],["AL","Pengukuhan untuk murid yang belum mencapai TP; pengayaan buku kecil Sihat Saya."],["BP","Rumusan tema oleh kedua-dua guru."]],p:"Rekod TP dalam pelaporan PBD.",b:"Senarai semak TP Tema 2"}],
+[{s:"3.1.1",t:"Situasi selamat dan tidak selamat",i:"Tunjuk gambar kanak-kanak memanjat tingkap dan kanak-kanak membaca buku; murid pilih yang selamat.",a:[["BP","Menerangkan maksud situasi selamat (tiada risiko) dan tidak selamat (boleh mendatangkan bahaya)."],["SL","Dua kumpulan menyisih kad situasi kepada Selamat dan Tidak Selamat dengan isyarat ibu jari."],["SM","Murid menyatakan situasi selamat dan tidak selamat; guru pemerhati merekod."]],p:"Slogan Selamat Selalu.",b:"Kad situasi, kad ibu jari"},
+ {s:"3.1.2",t:"Situasi selamat di pelbagai tempat",i:"Tunjuk tiga latar: rumah, sekolah, luar rumah.",a:[["BP","Memberi contoh di rumah, sekolah dan luar rumah seperti dalam nota DSKP."],["ST","Stesen 1: rumah. Stesen 2: sekolah. Stesen 3: luar rumah. Murid tampal kad situasi pada latar."],["SM","Murid mengenal pasti situasi; guru pemerhati merekod. Kaitkan PKJR: melintas di lintasan pejalan kaki."]],p:"Soal jawab: tempat paling selamat untuk bermain.",b:"Tiga poster latar, kad situasi"}],
+[{s:"3.1.3",t:"Maklumat diri yang tidak boleh didedahkan",i:"Boneka orang asing bertanya alamat rumah; murid diam dan cari orang dewasa.",a:[["BP","Main peranan berdua: orang tidak dikenali meminta nombor telefon, alamat dan kata laluan; murid belajar untuk tidak memberi."],["SL","Dua kumpulan menyisih kad maklumat kepada Boleh Dikongsi dan Rahsia."],["SB","Murid menyatakan maklumat yang tidak boleh didedahkan, termasuk dalam talian; guru kedua membimbing."]],p:"Rumusan: Rahsia saya, keselamatan saya.",b:"Boneka, kad maklumat, gambar telefon dan tablet"},
+ {s:"3.1.4",t:"Sentuhan tidak selamat dan tidak selesa",i:"Cerita bergambar tentang kanak-kanak yang berasa tidak selesa.",a:[["BP","Menerangkan dengan tenang maksud sentuhan tidak selamat dan sentuhan tidak selesa."],["SM","Murid menyatakan maksud kedua-dua sentuhan; guru pemerhati memerhati reaksi murid secara sensitif."],["AL","Murid yang kelihatan resah dibimbing dalam kumpulan kecil; kumpulan besar mewarna gambar Tubuh Saya Milik Saya."]],p:"Tekankan: beritahu orang dewasa yang dipercayai. Laporkan sebarang kebimbangan kepada guru bimbingan.",b:"Buku cerita bergambar, lembaran mewarna"}],
+[{s:"3.1.5",t:"Situasi sentuhan tidak selamat dan tidak selesa",i:"Ulang kaji peraturan kawasan pakaian dalam.",a:[["BP","Menyatakan contoh situasi seperti dalam nota DSKP menggunakan ilustrasi."],["SL","Dua kumpulan menyisih kad situasi ilustrasi dengan bimbingan guru masing-masing."],["SM","Murid menyatakan situasi; guru pemerhati merekod."]],p:"Murid menyebut nama orang dewasa yang dipercayai.",b:"Kad situasi ilustrasi, carta badan"},
+ {s:"3.1.6",t:"Kemahiran berkata TIDAK",i:"Guru membandingkan suara tegas dengan suara perlahan.",a:[["BP","Demonstrasi berdua: berkata TIDAK dengan tegas, lari dan lapor, contohnya Jangan sentuh saya!"],["SL","Dua kumpulan berlatih menyebut ayat tegas; rakam dan dengar kembali."],["SM","Murid menunjuk cara berkata TIDAK; guru pemerhati merekod TP3."]],p:"Ulang tiga langkah: Kata TIDAK, Lari, Lapor.",b:"Telefon atau tablet untuk rakaman, carta tiga langkah"}],
+[{s:"3.1.7",t:"Tindakan dalam situasi tidak selamat",i:"Mainkan bunyi siren; tanya: Apa yang kamu buat?",a:[["BP","Menerangkan tindakan: bertenang, memberitahu orang yang dipercayai atau menjerit meminta pertolongan."],["ST","Stesen 1: tersesat di pasar raya. Stesen 2: orang asing mengajak. Stesen 3: tangga licin. Murid pilih tindakan."],["SM","Murid menyatakan tindakan; guru pemerhati merekod."]],p:"Murid menyebut Saya akan ... bagi satu situasi.",b:"Kad situasi, audio siren"},
+ {s:"3.1.8",t:"Lagu keselamatan",i:"Latihan vokal dan lirik.",a:[["BP","Memperkenalkan lagu tentang keselamatan diri."],["SL","Dua kumpulan berlatih menyanyi dengan sebutan dan pic yang betul mengikut tempo."],["SB","Murid menambah pergerakan dan isyarat tangan; guru kedua membantu."]],p:"Persembahan seluruh kelas.",b:"Lirik bercarta, audio"}],
+[{s:"3.1.9",t:"Karya situasi tidak selamat",i:"Tunjuk contoh poster dan buku skrap keselamatan.",a:[["BP","Menerangkan pilihan karya: poster atau buku skrap, digital atau bukan digital."],["SB","Murid menghasilkan karya berkaitan situasi tidak selamat; guru kedua membantu."],["AL","Kumpulan kecil menggunakan gambar keratan; kumpulan besar melukis sendiri."]],p:"Murid menamakan situasi dalam karya masing-masing.",b:"Kertas lukisan, gambar keratan, gam, tablet (pilihan)"},
+ {s:"3.1.10",t:"Pasukan keselamatan",i:"Tunjuk topi polis, topi bomba dan gambar tentera.",a:[["BP","Menerangkan tugas polis, bomba dan tentera."],["SL","Dua kumpulan memadankan pasukan dengan tugas dan kenderaannya."],["SM","Murid mengenal pasti pasukan dan tugas; guru pemerhati merekod. Perkenalkan nombor kecemasan 999."]],p:"Main peranan ringkas memanggil 999.",b:"Topi, gambar pasukan, kad padanan"}],
+[{s:"3.1.11",t:"Karya pasukan keselamatan",i:"Tunjuk contoh montaj dan kolaj.",a:[["BP","Demonstrasi teknik kolaj dan montaj."],["SB","Murid menghasilkan karya (lukisan, mewarna poster, montaj atau kolaj); guru kedua membantu."],["SL","Dua kumpulan menyiapkan karya dan menulis label pasukan."]],p:"Karya disimpan untuk pameran.",b:"Gambar keratan, kertas warna, gam"},
+ {s:"3.1.12",t:"Pameran karya dan PBD Tema 3",i:"Susun karya di dinding kelas.",a:[["SL","Dua kumpulan mempamer dan menerangkan karya kepada kumpulan lain."],["SM","PBD Tema 3 menggunakan senarai semak TP1 hingga TP3."],["AL","Pengukuhan untuk murid yang belum mencapai TP; pengayaan buku mini keselamatan."]],p:"Rekod TP dalam pelaporan PBD.",b:"Karya murid, senarai semak TP Tema 3"}],
+[{s:"4.1.1",t:"Benda hidup dan benda bukan hidup",i:"Tunjuk pokok kecil dan kipas mainan; tanya perbezaannya.",a:[["BP","Menerangkan contoh benda hidup (manusia, haiwan, tumbuhan) dan bukan hidup (kipas, belon, meja)."],["SB","Jelajah sekitar kelas atau taman sekolah untuk mengenal pasti benda hidup dan bukan hidup.","Memimpin jelajah dan bertanya soalan.","Mengawasi keselamatan dan membantu murid merekod."],["SL","Dua kumpulan menyisih kad gambar."]],p:"Permainan Hidup atau Tidak?",b:"Pokok kecil, kipas mainan, kad gambar"},
+ {s:"4.1.2",t:"Ciri benda hidup dan bukan hidup",i:"Tiup belon; tanya: Adakah belon bernafas?",a:[["BP","Membanding beza: bernafas, perlukan air dan makanan, bergerak, membiak, membesar dan mati."],["ST","Stesen 1: bernafas dan bergerak. Stesen 2: membesar (gambar anak pokok ke pokok). Stesen 3: jadual tanda."],["SM","Murid membandingkan dan membezakan; guru pemerhati merekod TP2."]],p:"Rumusan menggunakan peta buih berganda.",b:"Belon, gambar tumbesaran, lembaran jadual"}],
+[{s:"4.1.3",t:"Keperluan asas",i:"Tunjuk pokok layu dan pokok segar.",a:[["BP","Menerangkan keperluan asas manusia, haiwan dan tumbuhan."],["SL","Dua kumpulan menampal gambar keperluan asas pada carta manusia, haiwan dan tumbuhan."],["SM","Murid mengenal pasti keperluan asas; guru pemerhati merekod."]],p:"Mulakan projek menanam kacang hijau untuk pemerhatian.",b:"Pokok, carta, kacang hijau, kapas, bekas"},
+ {s:"4.1.4",t:"Lagu manusia, tumbuhan dan haiwan",i:"Latihan vokal dan lirik.",a:[["BP","Memperkenalkan lagu berkaitan manusia, tumbuhan dan haiwan."],["SL","Dua kumpulan berlatih menyanyi dengan sebutan dan pic yang betul mengikut tempo."],["SB","Murid menambah aksi haiwan dan tumbuhan; guru kedua membimbing."]],p:"Persembahan; semak anak pokok kacang hijau.",b:"Lirik, audio, kacang hijau"}],
+[{s:"4.1.5",t:"Keperluan asas dan kepentingannya",i:"Pemerhatian kacang hijau: yang disiram berbanding tidak.",a:[["BP","Menghubung kait keperluan asas dengan kepentingannya seperti dalam nota DSKP."],["SL","Dua kumpulan memadankan keperluan dengan kepentingannya."],["SB","Murid menerangkan satu hubung kait; guru kedua membantu."]],p:"Rumusan dengan carta sebab dan akibat.",b:"Kacang hijau, kad padanan"},
+ {s:"4.1.6",t:"Makanan, air dan udara yang bersih",i:"Tunjuk dua gelas air: jernih dan keruh.",a:[["BP","Menerangkan sebab dan akibat, contohnya makanan tercemar menyebabkan keracunan makanan."],["ST","Stesen 1: air bersih dan kotor. Stesen 2: makanan bertutup dan terdedah. Stesen 3: udara bersih dan berasap."],["SM","Murid menerangkan keperluan makanan, air dan udara bersih; guru pemerhati merekod TP2."]],p:"Murid menyebut satu cara memastikan makanan bersih.",b:"Gelas air, gambar makanan, kad situasi"}],
+[{s:"4.1.7",t:"Kehendak dalam kehidupan",i:"Tunjuk mainan dan telefon pintar mainan.",a:[["BP","Menerangkan kehendak manusia seperti mainan dan telefon pintar."],["SL","Dua kumpulan menyenaraikan kehendak menggunakan gambar katalog."],["SM","Murid mengenal pasti kehendak; guru pemerhati merekod."]],p:"Kaitkan dengan Pendidikan Kewangan: berbelanja dengan bijak.",b:"Mainan, katalog, gunting, gam"},
+ {s:"4.1.8",t:"Keperluan asas berbanding kehendak",i:"Permainan Beg Pengembaraan: pilih 3 barang untuk dibawa.",a:[["BP","Menerangkan: keperluan asas mesti ada untuk hidup; kehendak tidak semestinya dipenuhi."],["SL","Dua kumpulan menyisih kad barang kepada Keperluan dan Kehendak dengan wang mainan terhad."],["SB","Murid menyatakan perbezaan; guru kedua membimbing."]],p:"Rumusan: utamakan keperluan (Pendidikan Kewangan).",b:"Kad barang, wang mainan"}],
+[{s:"4.1.9",t:"Bunyi di sekeliling",i:"Murid pejam mata selama 1 minit dan mendengar.",a:[["SB","Jelajah bunyi di sekitar sekolah.","Memimpin jelajah dan menunjuk sumber bunyi.","Mengawasi keselamatan dan membantu murid merekod bunyi."],["BP","Perbincangan: bunyi suara manusia, haiwan, kenderaan; bunyi boleh datang dari pelbagai arah."],["SL","Dua kumpulan menerangkan bunyi yang didengar dan arahnya."]],p:"Murid meniru satu bunyi; rakan meneka sumbernya.",b:"Lembaran rekod bunyi, papan klip"},
+ {s:"4.1.10",t:"Cara bunyi dihasilkan",i:"Guru meniup wisel, mengetuk meja, memetik gelang getah.",a:[["BP","Menunjuk cara: tiupan, ketukan, petikan, gesekan dan tepukan."],["ST","Stesen 1: tiup (botol). Stesen 2: ketuk (tin). Stesen 3: petik dan gesek (kotak bergelang getah). Rakam dan dengar kembali."],["SM","Murid mengenal pasti cara bunyi dihasilkan; guru pemerhati merekod."]],p:"Rumusan jadual cara bunyi.",b:"Botol, tin, gelang getah, kotak, tablet untuk rakaman"}],
+[{s:"4.1.11",t:"Pelbagai bunyi menggunakan suara",i:"Teka bunyi haiwan yang diajuk guru.",a:[["BP","Mengajuk bunyi haiwan dan kenderaan secara bergilir."],["SL","Dua kumpulan mengajuk bunyi berdasarkan situasi: stesen kereta api, tepi pantai, sukan sekolah."],["SB","Kumpulan membina cerita bunyi ringkas; guru kedua membantu."]],p:"Persembahan cerita bunyi.",b:"Kad situasi bergambar"},
+ {s:"4.1.12",t:"Gabungan bunyi daripada bahan bukan alat muzik",i:"Tunjuk kotak, tin kosong, tin berisi pasir, buluh dan baldi.",a:[["BP","Menunjukkan bunyi setiap bahan dan cara menggabungkannya."],["ST","Stesen 1: tin dan pasir. Stesen 2: buluh. Stesen 3: baldi dan kotak. Murid meneroka bunyi."],["SL","Dua kumpulan membina ensembel bunyi dan mempersembahkannya."]],p:"Murid menyatakan gabungan bunyi kegemaran.",b:"Kotak, tin, pasir, buluh, baldi"}],
+[{s:"4.1.13",t:"Bunyi berfaedah dan memudaratkan",i:"Mainkan bunyi loceng sekolah dan bunyi bising jalan raya.",a:[["BP","Menyatakan contoh bunyi berfaedah dan memudaratkan seperti dalam nota DSKP."],["SL","Dua kumpulan menyisih kad bunyi."],["SM","Murid menyatakan bunyi berfaedah dan memudaratkan; guru pemerhati merekod."]],p:"Amalan: tutup telinga apabila bunyi terlalu kuat.",b:"Audio bunyi, kad bunyi"},
+ {s:"4.1.14 4.1.15",t:"Emosi kendiri dan situasi",i:"Tunjuk kad wajah: gembira, sedih, malu, takut, cemas, marah.",a:[["BP","Main peranan berdua menunjukkan pelbagai emosi."],["SL","Dua kumpulan memerihalkan emosi berdasarkan situasi: menerima hadiah, ahli keluarga sakit, menonton cerita seram."],["SM","Murid memerihalkan emosi kendiri; guru pemerhati merekod dan peka terhadap murid yang perlukan sokongan."]],p:"Murid menampal wajah emosi pada carta Perasaan Saya Hari Ini.",b:"Kad wajah emosi, kad situasi, carta emosi"}],
+[{s:"4.1.16 4.1.18",t:"Mengurus emosi dan lagu emosi",i:"Latihan tarik nafas dalam bersama (kira 1 hingga 4).",a:[["BP","Menjelaskan cara mengurus emosi bagi tiga situasi dalam nota DSKP."],["SL","Dua kumpulan main peranan situasi dan cara mengurus emosi."],["SB","Nyanyian lagu berkaitan emosi dengan sebutan dan pic yang betul mengikut tempo."]],p:"Perkenalkan sudut tenang kelas.",b:"Kad situasi, lirik, sudut tenang"},
+ {s:"4.1.17",t:"Lakaran emosi dan PBD Tema 4",i:"Muzik lembut dimainkan.",a:[["SB","Murid menghasilkan lakaran bebas menunjukkan emosi dengan pensel, pensel warna, krayon atau cat air."],["SM","PBD Tema 4 menggunakan senarai semak TP1 hingga TP3."],["AL","Pengukuhan untuk murid yang belum mencapai TP; pengayaan menulis satu ayat tentang lakaran."]],p:"Rekod TP dalam pelaporan PBD.",b:"Kertas lukisan, krayon, cat air, senarai semak TP Tema 4"}],
+[{s:"5.1.1 5.1.2",t:"Sumber dan kepentingan cahaya",i:"Padamkan lampu kelas seketika; tanya perasaan murid.",a:[["BP","Menunjuk sumber cahaya: matahari, lilin, api, lampu suluh; cahaya penting untuk melihat."],["SL","Dua kumpulan menyisih gambar sumber cahaya dan bukan sumber cahaya."],["SM","Murid menyatakan sumber dan kepentingan cahaya; guru pemerhati merekod."]],p:"Permainan lampu suluh Cari Objek.",b:"Lampu suluh, gambar sumber cahaya"},
+ {s:"5.1.3",t:"Aktiviti dalam keadaan terang dan gelap",i:"Murid cuba membaca di dalam kotak gelap.",a:[["BP","Membanding beza membaca, berjalan dan menaiki tangga dalam keadaan terang dan gelap."],["ST","Stesen 1: membaca dalam kotak gelap dan terang. Stesen 2: mencari objek. Stesen 3: jadual Mudah atau Sukar."],["SM","Murid membanding beza; guru pemerhati merekod TP2."]],p:"Rumusan: cahaya memudahkan aktiviti.",b:"Kotak gelap, lampu suluh, lembaran jadual"}],
+[{s:"5.1.4",t:"Cahaya peranti digital dan mata",i:"Tanya berapa lama murid melihat skrin semalam.",a:[["BP","Menyatakan kesan: keletihan mata, mata kurang selesa, kerosakan mata, sakit kepala dan gangguan tidur."],["SL","Dua kumpulan membina Peraturan Skrin Keluarga Saya (had masa, jarak, rehat mata)."],["SB","Senaman mata ringkas; guru kedua membimbing."]],p:"Murid menyatakan satu kesan cahaya skrin kepada mata.",b:"Gambar peranti, carta peraturan"},
+ {s:"5.1.5 5.1.6",t:"Lagu cahaya dan pergerakan",i:"Latihan vokal.",a:[["BP","Memperkenalkan lagu berkaitan cahaya; latih lirik."],["SL","Dua kumpulan berlatih dengan sebutan dan pic yang betul mengikut tempo."],["SB","Murid melakukan pergerakan kreatif berdasarkan muzik (lilin bergoyang, matahari terbit)."]],p:"Persembahan.",b:"Lirik, audio"}],
+[{s:"5.1.7",t:"Kraf cahaya Malaysia dan luar negara",i:"Tunjuk wayang kulit di belakang skrin dengan lampu.",a:[["BP","Memperkenalkan kraf wayang kulit, tanglung dan pelita daripada pelbagai budaya."],["ST","Stesen 1: wayang kulit (main bayang). Stesen 2: tanglung. Stesen 3: pelita. Murid meneroka dan berbincang."],["SM","Guru pemerhati merekod penerokaan murid."]],p:"Murid menyatakan kraf kegemaran dan negara asalnya.",b:"Patung wayang kulit, tanglung, pelita (tanpa api), skrin, lampu"},
+ {s:"5.1.8",t:"Menghasilkan kraf cahaya",i:"Tunjuk tanglung kertas yang siap.",a:[["BP","Demonstrasi langkah membuat tanglung kertas atau patung wayang kulit kadbod."],["SB","Murid menghasilkan kraf; guru kedua membantu menggunting dan melekat."],["AL","Kumpulan kecil menggunakan templat siap dipotong; kumpulan besar menghias secara kreatif."]],p:"Persembahan bayang menggunakan kraf.",b:"Kertas warna, kadbod, lidi, gam, lampu suluh"}],
+[{s:"5.2.1",t:"Mercu tanda setempat",i:"Tunjuk gambar mercu tanda di kawasan sekolah (menara jam, jambatan, tugu, tasik, gunung).",a:[["BP","Menerangkan maksud mercu tanda dan contoh setempat."],["SL","Dua kumpulan memadankan gambar mercu tanda setempat dengan namanya."],["SM","Murid mengenal pasti mercu tanda setempat; guru pemerhati merekod."]],p:"Murid berkongsi mercu tanda yang pernah dilawati.",b:"Gambar mercu tanda setempat, peta mudah"},
+ {s:"5.2.2 5.2.3",t:"Mercu tanda Malaysia dan luar negara",i:"Teka gambar mercu tanda yang separuh ditutup.",a:[["BP","Memperkenalkan mercu tanda Malaysia dan luar negara seperti dalam nota DSKP."],["SL","Dua kumpulan menyisih kepada Malaysia dan Luar Negara pada peta dunia."],["SM","Murid mengenal pasti mercu tanda; guru pemerhati merekod."]],p:"Pasport mini: cop setiap mercu tanda yang dikenali.",b:"Gambar mercu tanda, peta dunia, pasport mini"}],
+[{s:"5.2.4 5.2.5",t:"Lagu dan lukisan mercu tanda Malaysia",i:"Latihan vokal; pilih lagu yang memupuk cinta akan negara.",a:[["BP","Menyanyikan lagu berkaitan mercu tanda Malaysia; latih lirik."],["SB","Murid melukis rupa mercu tanda Malaysia dengan teknik menekap, lukisan grid atau menyambung titik; guru kedua membantu."],["AL","Kumpulan kecil menggunakan templat titik; kumpulan besar lukisan grid."]],p:"Persembahan nyanyian bersama lukisan.",b:"Lirik, templat titik dan grid, pensel"},
+ {s:"5.2.6",t:"Membina model mercu tanda Malaysia",i:"Tunjuk set binaan dan bahan kitar semula.",a:[["BP","Menunjukkan cara memecahkan tugasan kepada langkah kecil (pemikiran komputasional): tapak, badan, puncak."],["SL","Dua kumpulan membina model dengan set binaan atau bahan kitar semula."],["SB","Guru kedua membantu kumpulan yang tersekat dan bertanya: Apa langkah seterusnya?"]],p:"Model disimpan untuk pameran.",b:"Set binaan, kotak, gulungan kertas, gam, pita pelekat"}],
+[{s:"5.2.7",t:"Langkah penghasilan model",i:"Murid menyusun gambar langkah membina yang bercampur.",a:[["BP","Memodelkan cara menyatakan langkah: Pertama ..., kemudian ..., akhir sekali ..."],["SL","Dua kumpulan menyediakan kad langkah untuk pembentangan pameran."],["SB","Murid berlatih menyatakan langkah; guru kedua membimbing."]],p:"Latihan pembentangan ringkas.",b:"Kad langkah, gambar proses"},
+ {s:"5.2.8",t:"Pameran model dan PBD Tema 5",i:"Susun model di meja pameran.",a:[["SL","Dua kumpulan mempamer dan menerangkan model kepada pelawat (kelas lain atau guru)."],["SM","PBD Tema 5 menggunakan senarai semak TP1 hingga TP3."],["AL","Pengukuhan untuk murid yang belum mencapai TP; pengayaan poskad mercu tanda."]],p:"Rekod TP dalam pelaporan PBD.",b:"Model murid, senarai semak TP Tema 5"}],
+[{s:"6.1.1",t:"Mengenal pasti masalah",i:"Tunjuk gambar masalah sebenar: sampah di kelas, murid tidak bersarapan, kelas bising.",a:[["BP","Imbas kembali Tema 1.0 hingga 5.0 menggunakan carta ringkas."],["SL","Dua kumpulan memilih satu masalah berkaitan diri, keluarga, persekitaran atau alam sekitar."],["SM","Murid mengenal pasti masalah; guru pemerhati merekod TP1."]],p:"Setiap kumpulan menamakan Misi Adiwira mereka.",b:"Gambar masalah, carta imbas kembali"},
+ {s:"6.1.2",t:"Cara penyelesaian masalah",i:"Cerita adiwira cilik yang menyelesaikan masalah kelas.",a:[["BP","Memodelkan sumbang saran: Apa yang kita sudah belajar boleh membantu?"],["SL","Dua kumpulan menjana idea penyelesaian dengan peta minda bergambar."],["SB","Murid menyatakan cara penyelesaian; guru kedua membimbing."]],p:"Undi idea terbaik bagi setiap kumpulan.",b:"Kertas mahjung, pen penanda"}],
+[{s:"6.1.3",t:"Merancang penyelesaian",i:"Tunjuk resipi sebagai contoh langkah yang tersusun.",a:[["BP","Menunjukkan cara menentukan langkah, bahan dan agihan tugas."],["SL","Dua kumpulan menulis atau melukis pelan langkah."],["SB","Guru kedua memastikan setiap murid ada tugas."]],p:"Kumpulan membentang pelan dalam satu minit.",b:"Templat pelan projek"},
+ {s:"6.1.4",t:"Menghasilkan produk (bahagian 1)",i:"Semak senarai bahan setiap kumpulan.",a:[["SL","Dua kumpulan mula menghasilkan produk (fizikal, digital atau karya seni)."],["SB","Guru kedua bergerak membantu dan bertanya tentang kemajuan."],["SM","Guru pemerhati merekod kerjasama dan tanggungjawab."]],p:"Simpan produk dengan selamat.",b:"Bahan projek mengikut pelan kumpulan"}],
+[{s:"6.1.4",t:"Menghasilkan produk (bahagian 2)",i:"Imbas pelan kumpulan.",a:[["SL","Kumpulan menyiapkan produk."],["AL","Kumpulan yang tersekat dibimbing dalam kumpulan kecil; kumpulan lain menghias dan menguji produk."],["SM","Guru pemerhati merekod TP3."]],p:"Kumpulan menyatakan masalah dan produk penyelesaiannya.",b:"Bahan projek"},
+ {s:"6.2.1",t:"Aktiviti pembentangan produk",i:"Tunjuk gambar pameran, demonstrasi dan persembahan seni.",a:[["BP","Menerangkan jenis aktiviti: pameran, demonstrasi, persembahan seni."],["SL","Dua kumpulan mengenal pasti aktiviti yang sesuai untuk produk mereka."],["SM","Guru pemerhati merekod."]],p:"Senarai pilihan aktiviti ditampal.",b:"Gambar contoh pembentangan"}],
+[{s:"6.2.2",t:"Memilih aktiviti pembentangan",i:"Undian ibu jari.",a:[["BP","Menerangkan pemilihan berdasarkan minat, kekuatan atau sumber."],["SL","Dua kumpulan memilih aktiviti dan memberi sebab."],["SB","Guru kedua membantu kumpulan membuat keputusan secara adil."]],p:"Setiap kumpulan mengumumkan pilihan.",b:"Kad undian"},
+ {s:"6.2.3",t:"Merancang persiapan pembentangan",i:"Senarai semak persiapan bergambar.",a:[["BP","Menunjukkan agihan tugas, penyediaan bahan, latihan dan penggunaan teknologi."],["SL","Dua kumpulan mengisi carta tugas."],["SB","Latihan awal; guru kedua memberi maklum balas."]],p:"Jadual latihan dipersetujui.",b:"Carta tugas, bahan pembentangan"}],
+[{s:"6.2.4",t:"Latihan pembentangan",i:"Pemanasan suara dan postur berdiri tegak.",a:[["SL","Dua kumpulan berlatih pembentangan dengan guru masing-masing."],["SB","Guru kedua membimbing suara, postur dan giliran bercakap."],["BP","Latihan penuh di hadapan kelas; maklum balas dua bintang satu harapan."]],p:"Persiapan akhir untuk Pentas Adiwira.",b:"Produk, prop"},
+ {s:"6.2.4",t:"Pentas Adiwira",i:"Jemput pelawat (kelas lain, guru, ibu bapa jika sesuai).",a:[["BP","Kedua-dua guru menjadi pengacara bersama."],["SM","Kumpulan melaksanakan pembentangan; guru pemerhati melaksanakan PBD Tema 6."],["SB","Guru kedua mengurus pertukaran kumpulan dan peralatan."]],p:"Penyampaian sijil Adiwira Cilik.",b:"Sijil, senarai semak TP Tema 6"}],
+[{s:"",t:"Pengukuhan dan rumusan TP",i:"Kuiz gambar meliputi enam tema.",a:[["ST","Stesen ulang kaji: Stesen 1 Tema 1 dan 2, Stesen 2 Tema 3 dan 4, Stesen 3 Tema 5 dan 6."],["AL","Murid yang belum mencapai TP dalam mana-mana tema ditaksir semula dalam kumpulan kecil."],["SM","Guru pemerhati melengkapkan rekod PBD akhir tahun."]],p:"Guru A dan Guru B menyemak dan bersetuju dengan TP akhir setiap murid.",b:"Kad ulang kaji, rekod PBD"},
+ {s:"",t:"Portfolio dan refleksi tahunan",i:"Tayangan gambar aktiviti sepanjang tahun.",a:[["BP","Guru berdua mengimbau perjalanan setahun bersama murid."],["SL","Dua kumpulan menyusun portfolio karya untuk dibawa pulang."],["SB","Murid melukis Perkara paling saya suka dalam Alam dan Manusia."]],p:"Ucapan penghargaan; portfolio dibawa pulang.",b:"Fail portfolio, gambar aktiviti"}]];
+
+const temaOf=w=>{const s=W[w][0].s||W[w][1].s;return s?+s[0]:0};
+const codes=s=>s.s?s.s.split(" "):[];
+const tpOf=k=>{const v=SP[k].t.split(" ")[0];return /^(Menyatakan|Mengenal|Menyenaraikan)/.test(v)?1:/^(Menerangkan|Menjelas|Menghubung|Membandingkan|Membanding|Memerihalkan)/.test(v)?2:3};
+const HARI=["Isnin","Selasa","Rabu","Khamis","Jumaat"];
+const BLN=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+
+/* ---------- storage ---------- */
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const S=Object.assign({kelas:"",ga:"",gb:"",mula:"",h1:0,h2:2,m1:"",m2:"",cuti:[]},ld("am1-set",{}));
+const DONE=ld("am1-done",{});const REF=ld("am1-ref",{});
+
+/* ---------- tarikh ---------- */
+const parseD=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const monday=d=>{const x=new Date(d);const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);x.setHours(0,0,0,0);return x};
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmt=d=>d.getDate()+" "+BLN[d.getMonth()];
+let MON=[];
+const calcDates=()=>{MON=[];const m=parseD(S.mula);if(!m)return;let d=monday(m);const cut=new Set(S.cuti);let guard=0;while(MON.length<42&&guard<120){if(!cut.has(key(d)))MON.push(new Date(d));d.setDate(d.getDate()+7);guard++}};
+const sessDate=(w,k)=>{if(!MON[w])return null;const d=new Date(MON[w]);d.setDate(d.getDate()+(+(k?S.h2:S.h1)));return d};
+const nowWeek=()=>{if(!MON.length)return -1;const t=monday(new Date()).getTime();return MON.findIndex(d=>d.getTime()===t)};
+
+/* ---------- takwim ---------- */
+const drawCal=()=>{const nw=nowWeek();
+ $("cal").innerHTML=W.map((wk,w)=>{const ti=temaOf(w);return `<button type="button" class="wk${DONE[w]?" done":""}${w===nw?" now":""}" style="--c:var(--${T[ti].c})" data-w="${w}" aria-label="Minggu ${w+1}: ${esc(wk[0].t)}"><b>M${w+1}</b><span>${esc(wk[0].t)}</span></button>`}).join("");
+ $("leg").innerHTML=T.map(t=>`<li><i style="background:var(--${t.c})"></i>${t.n?t.n+" ":""}${t.t}</li>`).join("")+(nw>=0?`<li><b>Bingkai hitam:</b> minggu ini (M${nw+1})</li>`:"");};
+$("cal").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b)openRph(+b.dataset.w,0)});
+
+/* ---------- RPT ---------- */
+let filter=-1;
+$("filt").innerHTML=`<button type="button" data-f="-1" aria-pressed="true">Semua</button>`+T.map((t,i)=>`<button type="button" data-f="${i}" aria-pressed="false">${t.n?"Tema "+t.n:t.t}</button>`).join("");
+$("filt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=+b.dataset.f;$("filt").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawRpt()});
+const tajukOf=w=>{const ti=temaOf(w);if(!ti)return w<2?"Minggu transisi Tahun 1":"Rumusan dan pelaporan PBD";const c=codes(W[w][0])[0]||codes(W[w][1])[0];const tj=T[ti].tj.find(x=>c.startsWith(x[0]));return tj[0]+" "+tj[1]};
+const modelsOf=w=>[...new Set(W[w].flatMap(s=>s.a.map(a=>a[0])))];
+const drawRpt=()=>{$("rptT").tBodies[0].innerHTML=W.map((wk,w)=>{const ti=temaOf(w);if(filter>=0&&ti!==filter)return"";const d=MON[w];
+ return `<tr><td><span class="wkno" style="--c:var(--${T[ti].c})">M${w+1}</span></td><td>${d?fmt(d)+" – "+fmt(new Date(d.getTime()+4*864e5)):'<span class="muted">—</span>'}</td><td><span class="tt">${ti?"Tema "+T[ti].n+" "+T[ti].t:T[0].t}</span><br><span class="small">${esc(tajukOf(w))}</span></td>${wk.map((s,k)=>`<td><button type="button" class="sess" data-w="${w}" data-k="${k}"><code>${s.s||"Tiada SP khusus"}</code>${esc(s.t)}</button></td>`).join("")}<td>${modelsOf(w).map(m=>`<span class="mb" title="${MD[m].n}">${m}</span>`).join("")}</td><td><input type="checkbox" class="chk" data-done="${w}" ${DONE[w]?"checked":""} aria-label="Minggu ${w+1} selesai"></td></tr>`}).join("")};
+$("rptT").addEventListener("click",e=>{const b=e.target.closest(".sess");if(b)openRph(+b.dataset.w,+b.dataset.k)});
+$("rptT").addEventListener("change",e=>{const c=e.target.closest("[data-done]");if(!c)return;DONE[c.dataset.done]=c.checked;sv("am1-done",DONE);drawCal()});
+
+/* ---------- RPH ---------- */
+let cw=0,ck=0;
+$("rW").innerHTML=W.map((wk,w)=>`<option value="${w}">Minggu ${w+1}: ${esc(tajukOf(w))}</option>`).join("");
+const TIME=[["Set induksi","5 minit"],["Langkah 1","15 minit"],["Langkah 2","20 minit"],["Langkah 3","12 minit"],["Penutup","8 minit"]];
+const build=()=>{const s=W[cw][ck],ti=temaOf(cw),t=T[ti],cs=codes(s),aLead=((cw*2+ck)%2===0);
+ const nmA=S.ga||"Guru A",nmB=S.gb||"Guru B";const lead=aLead?nmA:nmB;
+ const role=(m,ov)=>{const l=ov?ov[0]:MD[m].l,o=ov?ov[1]:MD[m].o;return aLead?[l,o]:[o,l]};
+ const rows=[[TIME[0],"—",s.i,...(aLead?["Melaksanakan set induksi.","Menyediakan BBM dan mengurus murid ke posisi."]:["Menyediakan BBM dan mengurus murid ke posisi.","Melaksanakan set induksi."])]];
+ s.a.forEach((a,j)=>rows.push([TIME[j+1],a[0],a[1],...role(a[0],a[2]?[a[2],a[3]]:null)]));
+ rows.push([TIME[4],"—",s.p,...(aLead?["Merumus pembelajaran bersama murid.","Menyemak rekod TP dan memberi pengukuhan positif."]:["Menyemak rekod TP dan memberi pengukuhan positif.","Merumus pembelajaran bersama murid."])]);
+ const tpMax=cs.length?Math.max(...cs.map(tpOf)):0;const ms=[...new Set(s.a.map(a=>a[0]))];
+ const kaedah=["Lisan dan soal jawab"];if(ms.includes("SM"))kaedah.push("pemerhatian berstruktur oleh guru pemerhati (senarai semak)");if(/karya|poster|lukis|model|kraf|produk|lakaran/i.test(s.a.map(a=>a[1]).join(" ")+s.t))kaedah.push("hasil kerja");
+ const d=sessDate(cw,ck);const tgl=d?HARI[d.getDay()-1]+", "+d.getDate()+" "+BLN[d.getMonth()]+" "+d.getFullYear():"";
+ return {s,ti,t,cs,rows,tpMax,ms,kaedah,tgl,nmA,nmB,lead,aLead};};
+const drawRph=()=>{const R=build(),{s,t,cs}=R;$("rW").value=cw;$("rS").value=ck;
+ const doc=$("doc");doc.style.setProperty("--c",`var(--${t.c})`);
+ const rk=cw+"-"+ck;const rf=REF[rk]||{};
+ doc.innerHTML=`<h3>RPH Alam dan Manusia: Pembelajaran Bersepadu, Tahun 1</h3><p class="small muted">Minggu ${cw+1} · Sesi ${ck+1} · 2 waktu (60 minit) · Guru utama sesi ini: <span class="lead ${R.aLead?"ga":"gb"}">${esc(R.lead)}</span></p>
+ <div class="kv">
+  <div>Kelas</div><div>1 ${esc(S.kelas)}</div>
+  <div>Hari / tarikh</div><div>${R.tgl||'<span class="muted">Isi Isnin Minggu 1 dalam Tetapan untuk tarikh automatik</span>'}</div>
+  <div>Masa</div><div>${esc((ck?S.m2:S.m1)||"")}</div>
+  <div>Guru</div><div><span class="lead ga">A</span> ${esc(R.nmA)} &nbsp; <span class="lead gb">B</span> ${esc(R.nmB)}</div>
+  <div>Tema</div><div>${R.ti?"Tema "+t.n+" "+t.t:t.t}</div>
+  <div>Tajuk</div><div>${esc(tajukOf(cw))}: ${esc(s.t)}</div>
+  <div>Standard pembelajaran</div><div>${cs.length?`<ul>${cs.map(c=>`<li><b>${c}</b> ${esc(SP[c].t)}</li>`).join("")}</ul>`:"Tiada SP khusus (transisi / rumusan)."}</div>
+  <div>Objektif</div><div>${cs.length?`Pada akhir PdP, murid dapat:<ol>${cs.map(c=>`<li>${esc(SP[c].t.charAt(0).toLowerCase()+SP[c].t.slice(1))}</li>`).join("")}</ol>`:esc(s.t)+"."}</div>
+  <div>Kriteria kejayaan</div><div>${cs.length?`<ul>${cs.map(c=>`<li>Saya boleh ${esc(SP[c].t.charAt(0).toLowerCase()+SP[c].t.slice(1))}</li>`).join("")}</ul>`:"Murid melibatkan diri dalam semua aktiviti."}</div>
+  <div>Kompetensi</div><div>${t.km?t.km.map(k=>k[0]).join(", "):"Komunikasi, Tanggungjawab"}</div>
+  <div>Model pengajaran bersama</div><div>${R.ms.map(m=>`<span class="mb">${m}</span> ${MD[m].n}`).join("<br>")}<div class="mods">${R.ms.map(m=>`<figure>${svgModel(m)}<figcaption>${MD[m].n}</figcaption></figure>`).join("")}</div></div>
+ </div>
+ <h4 style="margin:18px 0 6px">Aktiviti dan peranan dua guru</h4>
+ <div class="scroll"><table class="act stack"><thead><tr><th>Fasa</th><th>Model</th><th>Aktiviti</th><th>Guru A${S.ga?": "+esc(S.ga):""}</th><th>Guru B${S.gb?": "+esc(S.gb):""}</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td><b>${r[0][0]}</b><br><span class="mt">${r[0][1]}</span></td><td>${r[1]==="—"?"—":`<span class="mb" title="${MD[r[1]].n}">${r[1]}</span>`}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("")}</tbody></table></div>
+ <div class="kv" style="margin-top:14px">
+  <div>Bahan bantu mengajar</div><div>${esc(s.b)}</div>
+  <div>Pentaksiran</div><div>${R.kaedah.join("; ")}.${R.tpMax?`<br><b>TP sasaran: TP${R.tpMax}</b> · ${esc(t.tp[R.tpMax-1])}`:""}</div>
+  <div>Nilai</div><div>${esc(t.nilai)}</div>
+  <div>Elemen nilai tambah</div><div>${esc(t.el)}</div>
+  ${cs.some(c=>SP[c].n)?`<div>Nota DSKP</div><div class="note">${cs.filter(c=>SP[c].n).map(c=>`<b>${c}:</b> ${esc(SP[c].n)}`).join("<br>")}</div>`:""}
+  <div>Kehadiran</div><div class="row"><input id="fHad" style="max-width:90px" inputmode="numeric" value="${esc(rf.h||"")}" aria-label="Murid hadir"> / <input id="fJum" style="max-width:90px" inputmode="numeric" value="${esc(rf.j||"")}" aria-label="Jumlah murid"> murid hadir</div>
+  <div>Refleksi</div><div><textarea id="fRef" aria-label="Refleksi" placeholder="cth. 24/26 murid mencapai objektif; 2 murid perlukan bimbingan lanjut (model Alternatif sesi berikutnya).">${esc(rf.r||"")}</textarea></div>
+ </div>`;
+ const saveRef=()=>{REF[rk]={h:$("fHad").value,j:$("fJum").value,r:$("fRef").value};sv("am1-ref",REF)};
+ ["fHad","fJum","fRef"].forEach(id=>$(id).addEventListener("input",saveRef));};
+const openRph=(w,k)=>{cw=w;ck=k;drawRph();$("rph").scrollIntoView()};
+$("rW").addEventListener("change",()=>{cw=+$("rW").value;drawRph()});
+$("rS").addEventListener("change",()=>{ck=+$("rS").value;drawRph()});
+$("prev").addEventListener("click",()=>{let i=cw*2+ck-1;if(i<0)i=83;cw=i>>1;ck=i%2;drawRph()});
+$("next").addEventListener("click",()=>{let i=(cw*2+ck+1)%84;cw=i>>1;ck=i%2;drawRph()});
+const rphText=()=>{const R=build(),{s,t,cs}=R,rf=REF[cw+"-"+ck]||{};
+ return ["RANCANGAN PENGAJARAN HARIAN","Alam dan Manusia: Pembelajaran Bersepadu, Tahun 1","Minggu "+(cw+1)+" Sesi "+(ck+1)+" (2 waktu, 60 minit)","Kelas: 1 "+S.kelas,"Hari/tarikh: "+R.tgl,"Masa: "+((ck?S.m2:S.m1)||""),"Guru A: "+R.nmA+"   Guru B: "+R.nmB+"   (Guru utama: "+R.lead+")",
+ "Tema: "+(R.ti?"Tema "+t.n+" "+t.t:t.t),"Tajuk: "+tajukOf(cw)+": "+s.t,
+ "Standard pembelajaran:",...(cs.length?cs.map(c=>"  "+c+" "+SP[c].t):["  Tiada SP khusus"]),
+ "Objektif: Pada akhir PdP, murid dapat:",...cs.map((c,i)=>"  "+(i+1)+". "+SP[c].t.charAt(0).toLowerCase()+SP[c].t.slice(1)),
+ "Kriteria kejayaan:",...cs.map(c=>"  Saya boleh "+SP[c].t.charAt(0).toLowerCase()+SP[c].t.slice(1)),
+ "Model pengajaran bersama: "+R.ms.map(m=>MD[m].n).join("; "),"",
+ "AKTIVITI",...R.rows.flatMap(r=>[r[0][0]+" ("+r[0][1]+")"+(r[1]!=="—"?" [ "+MD[r[1]].n+" ]":"")+": "+r[2],"  Guru A: "+r[3],"  Guru B: "+r[4]]),"",
+ "BBM: "+s.b,"Pentaksiran: "+R.kaedah.join("; ")+(R.tpMax?". TP sasaran: TP"+R.tpMax+" ("+t.tp[R.tpMax-1]+")":""),"Nilai: "+t.nilai,"Elemen nilai tambah: "+t.el,
+ "Kehadiran: "+(rf.h||"__")+"/"+(rf.j||"__"),"Refleksi: "+(rf.r||"")].join("\n")};
+const copy=async(txt,el)=>{try{await navigator.clipboard.writeText(txt);el.textContent="Disalin. Tampal dalam Word, Google Docs atau e-RPH."}catch(e){el.textContent="Penyalinan disekat oleh pelayar; pilih teks dan salin secara manual."}setTimeout(()=>el.textContent="",4000)};
+$("cpRph").addEventListener("click",()=>copy(rphText(),$("cpMsg")));
+$("cpRpt").addEventListener("click",()=>copy(["RANCANGAN PENGAJARAN TAHUNAN ALAM DAN MANUSIA TAHUN 1 (42 minggu, 4 waktu seminggu)",...W.map((wk,w)=>{const ti=temaOf(w),d=MON[w];return "M"+(w+1)+(d?" ("+fmt(d)+")":"")+" | "+(ti?"Tema "+T[ti].n+" "+T[ti].t:T[0].t)+" | "+tajukOf(w)+" | Sesi 1: "+(wk[0].s||"-")+" "+wk[0].t+" | Sesi 2: "+(wk[1].s||"-")+" "+wk[1].t+" | Model: "+modelsOf(w).join(", ")})].join("\n"),$("cpRptMsg")));
+const doPrint=c=>{document.body.classList.add(c);try{window.print()}catch(e){}setTimeout(()=>document.body.classList.remove(c),800)};
+$("prRph").addEventListener("click",()=>doPrint("p-rph"));
+$("prRpt").addEventListener("click",()=>doPrint("p-rpt"));
+
+/* ---------- model cards ---------- */
+$("mgrid").innerHTML=MK.map(k=>`<div class="mcard">${svgModel(k)}<h4><span class="mb">${k}</span> ${MD[k].n}</h4><p>${MD[k].d}</p><div class="r"><b>Bila</b><span>${MD[k].b}</span><span class="lead ga">Utama</span><span>${MD[k].l}</span><span class="lead gb">Kedua</span><span>${MD[k].o}</span></div></div>`).join("");
+
+/* ---------- DSKP ---------- */
+const USE={};W.forEach((wk,w)=>wk.forEach((s,k)=>codes(s).forEach(c=>(USE[c]=USE[c]||[]).push([w,k]))));
+const drawTema=()=>{const q=$("q").value.trim().toLowerCase();
+ $("tema").innerHTML=T.slice(1).map((t,i)=>{const sp=t.sp.filter(s=>!q||(s.join(" ")).toLowerCase().includes(q));if(q&&!sp.length)return"";
+ return `<details class="tema" style="--c:var(--${t.c})" ${q?"open":""}><summary><span class="no">${t.n}</span><b>${t.t}</b><span class="ct">${t.tj.map(x=>x[0]+" "+x[1]).join(" · ")} · ${t.sp.length} SP</span></summary><div class="tbody">
+ <p><b>Kandungan pembelajaran.</b> ${t.kp}</p><p><b>Kompetensi.</b> ${t.km.map(k=>`<b>${k[0]}:</b> ${k[1]}`).join(" ")}</p>
+ <div class="scroll"><table class="sp stack"><thead><tr><th>Kod</th><th>Standard pembelajaran</th><th>Nota</th></tr></thead><tbody>${sp.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}<div class="wks">${(USE[s[0]]||[]).map(u=>`<button type="button" data-w="${u[0]}" data-k="${u[1]}">M${u[0]+1} S${u[1]+1}</button>`).join("")}</div></td><td>${s[2]||"—"}</td></tr>`).join("")}</tbody></table></div>
+ <h4 style="margin:14px 0 6px">Standard prestasi</h4><div class="tp">${[2,1,0].map(j=>`<div><b>TP${j+1}</b><span>${t.tp[j]}</span></div>`).join("")}</div></div></details>`}).join("")||'<p class="muted">Tiada SP sepadan dengan carian.</p>'};
+$("q").addEventListener("input",drawTema);
+$("tema").addEventListener("click",e=>{const b=e.target.closest(".wks button");if(b)openRph(+b.dataset.w,+b.dataset.k)});
+
+/* ---------- glosari ---------- */
+const GL=[["adiwira","individu yang berdaya saing, kreatif, inovatif dan bertanggungjawab dalam memanfaatkan ilmu serta kemahiran menyelesaikan masalah untuk kebaikan diri, keluarga dan alam sekitar"],["aktiviti seni","aktiviti seni visual dan muzik"],["detik lagu","tekanan atau bit berkala yang berulang dalam sesuatu muzik seperti detik pada jam"],["irama","pergerakan bunyi muzikal yang terhasil daripada gabungan bunyi panjang dan pendek"],["karya","hasil kesenian seperti rekaan, reka cipta, buatan, kreativiti, lukisan, kraf, catan, arca, kolaj, montaj dan lain-lain"],["karya seni","hasil ciptaan yang mengandungi nilai estetik, emosi dan makna dalam pelbagai bentuk seperti lukisan, model, muzik, tarian, drama, fesyen, sastera dan video pendek"],["kata laluan","kod atau perkataan rahsia gabungan huruf, nombor atau simbol yang digunakan sebagai kunci keselamatan untuk mengakses akaun digital, peranti atau maklumat peribadi secara selamat"],["kolaj","gambar yang dihasilkan daripada cantuman cebisan kertas, kain, gambar foto dan sebagainya yang berwarna-warni dan dilekatkan pada sesuatu permukaan"],["kraf","aktiviti atau seni penghasilan barangan atau objek melalui kemahiran tangan menggunakan bahan seperti kayu, logam, tanah liat, kain atau bahan semula jadi lain"],["media digital","bahan atau kandungan yang disimpan, dihantar atau dipaparkan melalui peranti elektronik seperti komputer, telefon pintar atau internet"],["melodi","pergerakan bunyi muzikal yang terhasil dari gabungan bunyi tinggi dan rendah dengan bunyi panjang dan pendek"],["membina model","satu bentuk atau struktur tiga dimensi (3D) yang mewakili sesuatu objek, konsep atau idea"],["mercu tanda","objek, bangunan atau tempat yang menjadi simbol atau tanda pengenalan bagi sesuatu kawasan"],["montaj","menampal dan melekatkan potongan gambar-gambar tertentu di atas sesuatu permukaan berdasarkan tema"],["pemikiran komputasional","satu proses penyelesaian masalah dengan berfikir secara logik dan sistematik"],["perkusi","alat muzik yang dipalu, diketuk atau digoncang untuk menghasilkan bunyi seperti kompang, kerincing, kastanet dan tamborin"],["pic","bunyi tinggi, rendah dan sederhana"],["postur","posisi atau sikap tubuh seseorang terutamanya semasa duduk, berdiri dan sebagainya serta menonjolkan imej yang positif"],["produk","hasil yang dibuat oleh murid untuk menyelesaikan masalah dalam projek, berupa pelan, lakaran, model, video, aplikasi atau persembahan"],["rupa","hasil pertemuan hujung garisan dengan permulaannya; garisan luar sesuatu benda, rata, dua dimensi, tanpa jisim, ton warna dan jalinan"],["tempo","kelajuan sesuatu karya muzik iaitu tempo cepat atau lambat"]];
+$("gl").innerHTML=GL.map(g=>`<div><b>${g[0]}</b><p>${g[1]}</p></div>`).join("");
+
+/* ---------- tetapan ---------- */
+const hariOpt=HARI.map((h,i)=>`<option value="${i}">${h}</option>`).join("");$("sH1").innerHTML=hariOpt;$("sH2").innerHTML=hariOpt;
+const F={sKelas:"kelas",sGa:"ga",sGb:"gb",sMula:"mula",sH1:"h1",sH2:"h2",sM1:"m1",sM2:"m2"};
+Object.entries(F).forEach(([id,k])=>{$(id).value=S[k];$(id).addEventListener("input",()=>{S[k]=$(id).value;sv("am1-set",S);refresh()})});
+const drawCuti=()=>{$("cutiList").innerHTML=S.cuti.slice().sort().map(c=>{const d=parseD(c);return `<button type="button" data-c="${c}" aria-label="Buang minggu cuti ${fmt(d)}">Cuti: minggu ${fmt(d)} ✕</button>`}).join("")};
+$("addCuti").addEventListener("click",()=>{const d=parseD($("sCuti").value);if(!d)return;const k=key(monday(d));if(!S.cuti.includes(k))S.cuti.push(k);sv("am1-set",S);$("sCuti").value="";refresh()});
+$("cutiList").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;S.cuti=S.cuti.filter(c=>c!==b.dataset.c);sv("am1-set",S);refresh()});
+const refresh=()=>{calcDates();drawCal();drawRpt();drawCuti();drawRph()};
+
+calcDates();const nw=nowWeek();if(nw>=0)cw=nw;
+drawCal();drawRpt();drawCuti();drawTema();drawRph();
+}
+</script>
+</body>
+</html>
