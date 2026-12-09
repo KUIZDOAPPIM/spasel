@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Year 1 Guide</title>
+<meta name="claude:search" content="A teacher's companion for the Year 1 primary English curriculum (2027 school curriculum, CEFR Pre-A1). It lays out the four skills, Language Arts and Language Awareness with every learning standard, performance level, note and glossary term, plus classroom activity ideas. Teachers can hear phonics sample words, tick off phonics groups and build a copyable lesson plan header. It looks like a bright classroom wall chart with coloured skill columns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday teaching tool: warm, bright, classroom-ready, but tidy enough to plan from
+   IDEA   the classroom wall chart of the curriculum: Figure 2's coloured skill columns crossing the three themes
+   PICTURE the lesson-organisation chart drawn large and clickable, with a drawn icon for every skill
+   COLOUR white ground, deep ink; the document's own skill colours: amber, violet, mint, coral, cyan, olive
+   TYPE   Fredoka for headings + Andika (a literacy typeface with school-style letters) for text
+   LAYOUT title and key facts across the top, chart full width beneath; then one section per skill, text beside standards; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161c);--ink:light-dark(#1b1d26,#eceef4);--mute:light-dark(#5a5f70,#a4a9b8);--line:light-dark(#e3e5ec,#2d313c);--panel:light-dark(#f6f7fa,#1c1f27);
+--li:#f5b731;--sp:#8e3bd1;--re:#14c98d;--wr:#ec8577;--la:#14b8dc;--aw:#b0a45e;--onli:#2b1d00;--onsp:#fff;--onre:#002b1c;--onwr:#2e0c07;--onla:#002a33;--onaw:#262000;--hi:light-dark(#fff3c4,#3a3110)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Andika,"Comic Neue",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Baloo 2",system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:.4em}
+h3{font-size:21px;margin:1.1em 0 .4em}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+/* header */
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:26px}
+.top p{font-size:18px;margin:.6em 0 0}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.fact b{display:block;font:600 26px/1.1 Fredoka,system-ui,sans-serif}
+.fact span{font-size:14px;color:var(--mute)}
+/* lesson organisation chart */
+.chart{display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(4,minmax(0,1fr));grid-template-rows:auto auto repeat(3,minmax(92px,auto));gap:8px;font-family:Fredoka,system-ui,sans-serif}
+.bar{grid-column:1/-1;border-radius:12px;padding:10px 16px;font-weight:600;text-align:center;text-decoration:none;font-size:18px;transition:transform .2s}
+.bar.aw{background:var(--aw);color:var(--onaw)}
+.bar.la{background:var(--la);color:var(--onla)}
+.theme{grid-column:1;background:light-dark(#f5f2e6,#24231d);border-radius:12px;padding:12px 16px;display:flex;align-items:center;font-weight:600;font-size:clamp(16px,1.8vw,22px);line-height:1.15}
+.col{grid-row:3/6;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 4px;text-decoration:none;transition:transform .2s}
+.col svg{width:clamp(34px,4vw,56px);height:auto}
+.col .nm{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:600;font-size:clamp(22px,3.4vw,46px);letter-spacing:.02em}
+.col .no{font-size:15px;opacity:.85}
+.col:hover,.bar:hover{transform:translateY(-3px)}
+.c-li{background:var(--li);color:var(--onli)}.c-sp{background:var(--sp);color:var(--onsp)}.c-re{background:var(--re);color:var(--onre)}.c-wr{background:var(--wr);color:var(--onwr)}
+.cap{margin-top:10px;font-size:14px;color:var(--mute)}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font:500 15px/1 Fredoka,system-ui,sans-serif;padding:10px 14px;border-radius:99px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+nav i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+@media(max-width:900px){nav{position:static}}
+/* generic blocks */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ol,ul{padding-left:1.3em;margin:.3em 0 .8em}
+li{margin:.25em 0}
+.cefr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:4px;height:210px;margin:10px 0 6px}
+.cefr div{border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--la) 28%,var(--panel));display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:6px;font-size:12px;line-height:1.1;text-align:center;font-family:Fredoka,system-ui,sans-serif}
+.cefr div.y1{background:var(--li);color:var(--onli);font-weight:600}
+.cefr-x{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:13px;text-align:center;color:var(--mute);font-family:Fredoka,system-ui,sans-serif}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.themes .panel h3{margin-top:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:.4em 0 1em;padding:0;list-style:none}
+.pills li{margin:0;padding:6px 12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.pl{display:grid;gap:8px;margin:.4em 0 1em}
+.pl div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line)}
+.pl b{font:600 18px/1 Fredoka,system-ui,sans-serif;white-space:nowrap}
+/* skill sections */
+.skill{border-top:10px solid var(--c)}
+.skill .grid2>div:first-child{align-self:start}
+@media(min-width:900px){.skill .grid2>div:first-child{position:sticky;top:76px}}
+.skill .head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.skill .head svg{width:58px;height:58px;flex:none;padding:10px;border-radius:16px;background:var(--c);color:var(--on)}
+.skill .head h2{margin:0}
+.ls{border:1px solid var(--line);border-radius:16px;margin:0 0 14px;overflow:hidden}
+.ls h4{margin:0;padding:12px 16px;background:color-mix(in srgb,var(--c) 22%,var(--bg));font:600 18px/1.25 Fredoka,system-ui,sans-serif}
+.ls h4 span{white-space:nowrap;margin-right:8px}
+.std{padding:12px 16px;border-top:1px solid var(--line)}
+.std:first-of-type{border-top:0}
+.std .code{font:600 15px/1 Fredoka,system-ui,sans-serif;background:var(--c);color:var(--on);border-radius:8px;padding:4px 8px;margin-right:8px;white-space:nowrap;display:inline-block}
+.std .none{font-style:italic;color:var(--mute)}
+.note{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.note b{color:var(--ink)}
+.idea{margin:8px 0 0;font-size:15px;padding:8px 12px;border-radius:10px;background:var(--hi)}
+.idea b{font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+.pl.sk div:nth-child(1){background:color-mix(in srgb,var(--c) 30%,var(--bg))}
+.pl.sk div:nth-child(2){background:color-mix(in srgb,var(--c) 18%,var(--bg))}
+.pl.sk div:nth-child(3){background:color-mix(in srgb,var(--c) 8%,var(--bg))}
+/* language awareness */
+.gram{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.gram div{border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.gram b{display:block;font:600 17px/1.25 Fredoka,system-ui,sans-serif;margin-bottom:4px}
+.gram span{font-size:15px}
+.qa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.qa dt{font-weight:700}
+.qa dd{margin:0}
+/* phonics */
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-bottom:18px}
+.ph button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 6px;cursor:pointer;text-align:center;min-height:44px}
+.ph button:hover,.ph button:focus-visible{border-color:var(--ink)}
+.ph .ipa{display:block;font:600 22px/1.2 "Andika",serif}
+.ph .w{font-size:16px}
+.ph .n{display:block;font-size:13px;color:var(--mute)}
+.groups{display:grid;gap:10px}
+.grp{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.grp.done{background:color-mix(in srgb,var(--re) 16%,var(--bg))}
+.grp label{display:flex;align-items:center;gap:8px;font:600 18px/1 Fredoka,system-ui,sans-serif;cursor:pointer;min-height:44px}
+.grp input{width:22px;height:22px;accent-color:var(--re)}
+.gs{display:flex;flex-wrap:wrap;gap:6px}
+.gs span{padding:4px 9px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:15px;white-space:nowrap}
+.gs span b{font-size:17px}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.words button{font:inherit;font-size:16px;color:inherit;background:none;border:1px dashed var(--mute);border-radius:8px;padding:6px 10px;cursor:pointer;min-height:40px}
+.words button:hover,.words button:focus-visible{border-style:solid;border-color:var(--ink)}
+.prog{height:12px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--re);width:0;transition:width .4s}
+/* glossary */
+input[type=search],select,input[type=text]{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--mute);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+:focus-visible{outline:3px solid var(--la);outline-offset:2px}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}
+.gl div{border-bottom:1px solid var(--line);padding:8px 0}
+.gl b{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:17px}
+.gl p{margin:2px 0 0;font-size:15px}
+/* planner */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.plan label.f{display:block;font-weight:700;margin:12px 0 4px}
+.chk{display:grid;gap:6px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.chk label{display:flex;gap:8px;align-items:flex-start;font-size:15px;cursor:pointer}
+.chk input{margin-top:4px;width:18px;height:18px;flex:none}
+pre{white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font:15px/1.55 Andika,system-ui,sans-serif;margin:0 0 10px;min-height:280px}
+.btn{font:600 16px/1 Fredoka,system-ui,sans-serif;color:var(--onli);background:var(--li);border:0;border-radius:12px;padding:12px 20px;cursor:pointer;min-height:44px}
+.btn:active{transform:translateY(1px)}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:860px){.top,.grid2,.plan{grid-template-columns:minmax(0,1fr)}.themes{grid-template-columns:minmax(0,1fr)}.grp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.chart{grid-template-columns:minmax(92px,1.2fr) repeat(4,minmax(0,1fr));gap:5px}.theme{padding:10px;font-size:15px}.col{padding:10px 2px}.cefr{height:170px}.cefr div{font-size:10px}.cefr-x{font-size:11px}.facts b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.col,.bar,.prog i{transition:none}}
+@media print{nav,.btn,.words,#planner,.searchbox{display:none}.skill{break-before:page}body{font-size:13px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ear" viewBox="0 0 48 48"><path d="M14 20a10 10 0 0 1 20 0c0 7-7 9-7 15a6 6 0 0 1-11 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M20 21a4 4 0 0 1 8 0c0 3-3 4-3 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M38 14c2 3 3 6 3 9M41 9c3 4 4 9 4 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 48 48"><path d="M8 10h32a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H22l-9 8v-8H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="16" cy="22" r="2.6" fill="currentColor"/><circle cx="24" cy="22" r="2.6" fill="currentColor"/><circle cx="32" cy="22" r="2.6" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-19-3v28c7-1 14-1 19 3 5-4 12-4 19-3V9c-7-1-14-1-19 3z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 12v28M10 17c3-.5 6-.3 9 .8M10 24c3-.5 6-.3 9 .8M29 17.8c3-1.1 6-1.3 9-.8M29 24.8c3-1.1 6-1.3 9-.8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 48 48"><path d="M32 6l10 10-24 24H8V30z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M26 12l10 10M8 30l10 10" stroke="currentColor" stroke-width="4"/><path d="M4 45h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 48 48"><path d="M24 5l5.6 12 13 1.4-9.7 8.8 2.8 12.8L24 33.4 12.3 40l2.8-12.8-9.7-8.8 13-1.4z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-aa" viewBox="0 0 48 48"><path d="M5 38L15 10l10 28M8.5 29h13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="31" r="7" fill="none" stroke="currentColor" stroke-width="4"/><path d="M42 23v15" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>English Year 1 teacher's guide</h1>
+        <p>Every learning standard, performance level and note from the Year 1 English curriculum document (2027 School Curriculum), set out for quick planning, with classroom ideas, click-to-hear phonics and a lesson plan helper.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Pre-A1</b><span>CEFR target for Year 1</span></div>
+        <div class="fact"><b>4 + 2</b><span>skills + components</span></div>
+        <div class="fact"><b>3 themes</b><span>Self, Stories, Knowledge</span></div>
+        <div class="fact"><b>PL 1–3</b><span>Know, Understand, Do</span></div>
+      </div>
+    </div>
+    <div class="chart" role="navigation" aria-label="Lesson organisation: tap a skill to open it">
+      <a class="bar aw" href="#awareness">Language Awareness</a>
+      <a class="bar la" href="#arts">Language Arts</a>
+      <div class="theme" style="grid-row:3">The World of Self, Family and Friends</div>
+      <div class="theme" style="grid-row:4">The World of Stories</div>
+      <div class="theme" style="grid-row:5">The World of Knowledge</div>
+      <a class="col c-li" style="grid-column:2" href="#listening"><svg><use href="#i-ear"/></svg><span class="nm">Listening</span><span class="no">1.0</span></a>
+      <a class="col c-sp" style="grid-column:3" href="#speaking"><svg><use href="#i-talk"/></svg><span class="nm">Speaking</span><span class="no">2.0</span></a>
+      <a class="col c-re" style="grid-column:4" href="#reading"><svg><use href="#i-book"/></svg><span class="nm">Reading</span><span class="no">3.0</span></a>
+      <a class="col c-wr" style="grid-column:5" href="#writing"><svg><use href="#i-pencil"/></svg><span class="nm">Writing</span><span class="no">4.0</span></a>
+    </div>
+    <p class="cap">Lesson organisation (Figure 2 of the document): the four skills run through all three themes, with Language Arts and Language Awareness integrated across every lesson. Tap a skill to jump to it.</p>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#overview">Overview</a>
+  <a href="#listening"><i style="background:var(--li)"></i>Listening</a>
+  <a href="#speaking"><i style="background:var(--sp)"></i>Speaking</a>
+  <a href="#reading"><i style="background:var(--re)"></i>Reading</a>
+  <a href="#writing"><i style="background:var(--wr)"></i>Writing</a>
+  <a href="#arts"><i style="background:var(--la)"></i>Language Arts</a>
+  <a href="#awareness"><i style="background:var(--aw)"></i>Language Awareness</a>
+  <a href="#phonics">Phonics</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#planner">Lesson planner</a>
+</div></nav>
+
+<main>
+<section class="band" id="overview">
+  <div class="wrap">
+    <h2>What Year 1 pupils should be able to do</h2>
+    <div class="grid2">
+      <div>
+        <p><b>Aim (primary school).</b> To equip pupils with basic language skills to enable them to communicate effectively and politely in a variety of contexts that are appropriate to pupils' level of development.</p>
+        <h3>Specific objectives for Year 1</h3>
+        <ol>
+          <li><b>Listening:</b> recognise target language phonemes, recognise words, names and numbers in short, simple recordings, understand short, simple instructions for actions, understand short, very simple questions and statements, and use a listening strategy to deduce the meaning of a word they hear;</li>
+          <li><b>Speaking:</b> describe themselves using simple words and short phrases, understand and use formulaic expressions to greet, express thanks, apologise and take leave, ask and answer simple questions about themselves and daily routines, and use a speaking strategy to indicate they do not understand;</li>
+          <li><b>Reading:</b> recognise the shapes of the letters in the alphabet, recognise and sound out initial, medial and final sounds in a word, blend and segment phonemes, find information in posters, flyers and notices, understand the simplest informational material with illustrations, understand the day, time and location in invitations, and use reading strategies to deduce the meaning of a word and use a simple picture dictionary; and</li>
+          <li><b>Writing:</b> acquire prewriting and early writing skills, use capital letters in personal and place names, spell familiar high-frequency words, use very basic vocabulary and structures in one-clause sentences to write simple messages, and convey basic personal information in short phrases and sentences.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="panel">
+          <h3 style="margin-top:0">Curriculum target levels (CEFR)</h3>
+          <p class="small muted" style="margin:0">Minimum targets, Year 1 to Form 5. Year 1 starts at Pre-A1.</p>
+          <div class="cefr" id="cefr"></div>
+          <div class="cefr-x" id="cefrx"></div>
+          <p class="small" style="margin:.8em 0 0">Primary Years 1–6 run from Pre-A1 to A2 Mid; secondary from the Remove Class (A2 Mid) and Forms 1–5 (Revised A2 to B1 High). The curriculum is built on communicative competence and aligned with the Common European Framework of Reference for Languages.</p>
+        </div>
+        <h3>General performance levels (Stage I)</h3>
+        <div class="pl">
+          <div><b>PL3 Do</b><span>Pupils can carry out tasks based on knowledge and skills, with virtues.</span></div>
+          <div><b>PL2 Understand</b><span>Pupils can explain based on knowledge and skills, with virtues.</span></div>
+          <div><b>PL1 Know</b><span>Pupils can state based on knowledge and skills, with virtues.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>The three themes</h3>
+    <div class="themes">
+      <div class="panel"><h3>The World of Self, Family and Friends</h3><p>Builds awareness of how pupils relate to themselves, their surroundings, family, loved ones and friends. Raises awareness of self-care, and care and concern for family, friends and the community around them.</p></div>
+      <div class="panel"><h3>The World of Stories</h3><p>Local fables, folk tales, legends and myths, and tales from the region and faraway lands. Exposes pupils to vocabulary, sentence structures and creative writing, and imparts moral values and understanding of other cultures and beliefs.</p></div>
+      <div class="panel"><h3>The World of Knowledge</h3><p>General knowledge about the world, simple scientific and mathematical knowledge, and current issues appropriate for primary school pupils.</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:24px">
+      <div>
+        <h3>Focus and planning</h3>
+        <p>Begin with basic literacy to build a strong foundation: phonics helps pupils read, and good penmanship helps them produce clear, legible handwriting. Plan lessons from the Learning Standards, with the relevant context and the expected competences in mind, and integrate Language Arts and Language Awareness.</p>
+        <p>Plan action-oriented tasks that depict real-life situations, and use the English panel's Professional Learning Communities (PLC) to plan together, share expertise and improve teaching strategies.</p>
+        <h3>Topics that run through every skill</h3>
+        <ul class="pills"><li>Good health and well-being</li><li>Life below water</li><li>Life on land</li><li>Basic financial literacy</li><li>Road safety</li><li>Character building</li></ul>
+      </div>
+      <div>
+        <h3>Recommended methods</h3>
+        <ul class="pills"><li>Fun learning</li><li>Problem-solving</li><li>Project-based learning</li><li>Cooperative learning</li><li>Inquiry-based approach</li><li>Out-of-class learning</li><li>Thematic teaching</li><li>STEM-based approach</li></ul>
+        <h3>Value-added elements</h3>
+        <ul>
+          <li><b>Road Safety Education:</b> a culture of safety, courtesy, prudence, caution and vigilance on the road.</li>
+          <li><b>Financial Education:</b> wise personal money management, moral values and responsibility.</li>
+          <li><b>Education for Sustainable Development:</b> environmental sustainability, social equity and a resilient economy, through projects and community activities.</li>
+        </ul>
+        <p class="small muted">Each skill section shows the Learning Content, Competences, Learning Standards with Notes, and Performance Standards, as in the document.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="skills"></div>
+
+<section class="band skill" id="arts" style="--c:var(--la);--on:var(--onla)">
+  <div class="wrap">
+    <div class="head"><svg><use href="#i-star"/></svg><h2>Language Arts</h2></div>
+    <div class="grid2">
+      <div>
+        <h3 style="margin-top:0">Learning content</h3>
+        <p>Pupils identify people and things in illustrated narratives, understand, react to and engage with simple illustrated narratives, and take part in language-based activities. This component lets pupils integrate and apply what they have learnt in the other skills through fun-filled, activity-based and meaningful experiences.</p>
+        <div class="idea"><b>Classroom ideas.</b> Read a big book and pause on each page: "Who is this?" Use thumbs up / thumbs down or smiley cards for like and dislike. Sing action songs such as "Head, Shoulders, Knees and Toes" or "If You're Happy and You Know It", leading the gestures.</div>
+      </div>
+      <div class="ls">
+        <h4>What pupils do</h4>
+        <div class="std"><span class="code">1</span>Name people and things in an illustrated story with minimal texts.</div>
+        <div class="std"><span class="code">2</span>Express reactions to a story with illustrations and minimal text using non-verbal responses and/or one word verbal responses.</div>
+        <div class="std"><span class="code">3</span>Express like or dislike of a story or narrative using non-verbal responses and/or one word verbal responses.</div>
+        <div class="std"><span class="code">4</span>Respond to short, simple illustrated narratives about everyday activities.</div>
+        <div class="std"><span class="code">5</span>Perform simple action songs, chants, raps or rhymes with teacher-led gestures.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band skill" id="awareness" style="--c:var(--aw);--on:var(--onaw)">
+  <div class="wrap">
+    <div class="head"><svg><use href="#i-aa"/></svg><h2>Language Awareness</h2></div>
+    <p>Pupils develop an understanding of basic grammar structures and vocabulary, so they can understand meaning in texts, communicate and express simple information, and take part in basic conversation.</p>
+    <div class="grid2">
+      <div class="gram" id="gram"></div>
+      <div class="panel">
+        <h3 style="margin-top:0">11. Questions and responses</h3>
+        <dl class="qa">
+          <dt>What</dt><dd>What's your name? I'm …<br>What's this? This is …</dd>
+          <dt>Who</dt><dd>Who's your friend?<br>Who's your teacher?</dd>
+          <dt>Where</dt><dd>Where do you live?<br>Where is your bag?</dd>
+          <dt>When</dt><dd>When is your birthday?<br>When is the school holiday?</dd>
+          <dt>Why</dt><dd>Why are you feeling happy?<br>Why do you like it?</dd>
+          <dt>How</dt><dd>How old are you?<br>How are you?</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="phonics">
+  <div class="wrap">
+    <h2>Phonics and phonemes</h2>
+    <p>Tap any card or word to hear it read aloud (your device's voice; the sample word, not the isolated sound). Tick each phonics group when your class has covered it: ticks are saved on this device only.</p>
+    <h3>Appendix B · Phonics table, taught in order (Reading 3.1.1–3.1.4)</h3>
+    <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+    <p class="small muted" id="progtxt"></p>
+    <div class="groups" id="groups"></div>
+    <p class="small muted" style="margin-top:8px">Practice words for blending and segmenting are suggestions, not part of the document.</p>
+    <h3>Appendix A · High-frequency target language phonemes (Listening 1.1.1)</h3>
+    <h3 style="font-size:18px;margin-top:.6em">24 consonant phonemes</h3>
+    <div class="ph" id="cons"></div>
+    <h3 style="font-size:18px">20 vowel phonemes</h3>
+    <div class="ph" id="vows"></div>
+    <p class="small muted">/ə/ in "corner" is the schwa: an unstressed vowel close to a mid-central, neutral sound, like a quick, relaxed "uh".</p>
+  </div>
+</section>
+
+<section class="band" id="glossary" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Glossary</h2>
+    <div class="searchbox" style="max-width:420px"><label for="q" class="small muted">Search a term or word in its explanation</label><input type="search" id="q" placeholder="e.g. phrases, deduce, monologue" autocomplete="off"></div>
+    <div class="gl" id="gl"></div>
+    <p class="muted" id="glnone" hidden>No term matches that search.</p>
+  </div>
+</section>
+
+<section class="band" id="planner">
+  <div class="wrap">
+    <h2>Lesson plan helper</h2>
+    <p>Pick the focus skill, theme and standards; the lesson header builds itself for your record book. Copy it and paste it anywhere.</p>
+    <div class="plan">
+      <div>
+        <label class="f" for="pSkill">Focus skill</label>
+        <select id="pSkill"></select>
+        <label class="f" for="pTheme">Theme</label>
+        <select id="pTheme"><option>The World of Self, Family and Friends</option><option>The World of Stories</option><option>The World of Knowledge</option></select>
+        <label class="f" for="pTopic">Topic or unit</label>
+        <input type="text" id="pTopic" value="My Family">
+        <div class="f" style="font-weight:700;margin:12px 0 4px">Learning standards</div>
+        <div class="chk" id="pStd"></div>
+        <label class="f" for="pComp">Complementary skill</label>
+        <select id="pComp"></select>
+        <label class="f" for="pEl">Cross-curricular element</label>
+        <select id="pEl"><option>Character building</option><option>Good health and well-being</option><option>Life below water</option><option>Life on land</option><option>Basic financial literacy</option><option>Road safety</option></select>
+      </div>
+      <div style="position:sticky;top:80px">
+        <pre id="out" aria-live="polite"></pre>
+        <button class="btn" id="copy" type="button">Copy lesson header</button>
+        <span class="small muted" id="copied" role="status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Unofficial teacher's summary of the Year 1 English Language curriculum document for national primary schools (Kurikulum Persekolahan 2027, published 2026). Curriculum text is quoted from the document; classroom ideas and practice words are suggestions added for this page. Refer to the official document on the curriculum division's website for the authoritative version.</p>
+  </div>
+</footer>
+
+<script>
+{
+const SK=[
+{id:"listening",n:"1.0",name:"Listening",c:"li",icon:"i-ear",
+content:"Listening skills at this level involve pupils recognising phonemes, words, names and numbers, understanding short, simple instructions for actions as well as short, very simple questions and statements along with deducing meaning of words. Upon acquiring these listening skills, pupils are able to listen to different types of audio texts to understand instructions and simple questions as well as respond to different information and modes of communication.",
+comp:[["Communication","Pupils understand simple questions and instructions on familiar topics."],["Multiliteracies","Pupils receive and give responses to different information and modes of communication."]],
+ls:[["1.1","Recognise target language sounds",[["1.1.1","Recognise a limited range of high-frequency target language phonemes.","'A limited range of high-frequency target language phonemes' refers to a small set of the most common sounds (phonemes). Refer to Appendix A.","Sound hunt: say a phoneme slowly; pupils hold up the picture card that starts with it (/b/ bat, /s/ sun)."]]],
+["1.2","Understand meaning in a variety of contexts",[["1.2.1","Recognise words, names and numbers that they already know in short, simple recordings, delivered very slowly and clearly.","","Number bingo: play a slow recording of numbers 1–10 while pupils cover the numbers they hear."],
+["1.2.2","Understand short, simple instructions for actions, delivered slowly and clearly, and accompanied by visuals or gestures, to be repeated if necessary.","","Simon says with gestures: \"Stand up.\" \"Touch your nose.\" \"Open your book.\""],
+["1.2.3","Understand short, very simple questions and statements delivered slowly and clearly, and accompanied by visuals or gestures, to be repeated if necessary.","","Yes/No cards: hold up a picture and ask \"Is this a cat?\" Pupils raise the right card."]]],
+["1.3","Use appropriate listening strategies",[["1.3.1","Deduce the meaning of a word they hear, accompanied by a picture or an icon.","","Point to it: say a new word (umbrella, turtle) and pupils point to the matching icon on the board."]]]],
+pl:["Pupils can recognise and recall sounds and utterances.","Pupils can understand information in instructions, statements and questions.","Pupils can understand and respond to instructions, statements and questions."]},
+{id:"speaking",n:"2.0",name:"Speaking",c:"sp",icon:"i-talk",
+content:"Speaking skills at this level involve pupils describing themselves, understanding and using basic, formulaic expressions and engaging in short, simple conversations about themselves and daily routines. They can ask for clarification using simple words or gestures. Upon acquiring these speaking skills, pupils are able to engage politely and respectfully in conversations, and express their emotions appropriately according to different situations.",
+comp:[["Communication","Pupils take part in a conversation politely and respectfully."],["Self-Development","Pupils express emotions appropriately based on situations."]],
+ls:[["2.1","Describe experiences in monologue",[["2.1.1","Describe themselves using simple words and short phrases provided they can prepare in advance.","e.g. name, age, family members","All about me hand: trace a hand and write one fact on each finger (name, age, brother, sister, pet), then present it."]]],
+["2.2","Engage in conversation and informal discussion",[["2.2.1","Understand and use basic, formulaic expressions to greet, express thanks, apologise and take leave.","e.g. 'Yes', 'No', 'Please', 'Thank you', 'No, thank you', 'Sorry', 'Goodbye'","Canteen role-play: buyer and seller practise \"Please\", \"Thank you\", \"Sorry\" and \"Goodbye\"."],
+["2.2.2","Ask and answer simple questions about themselves and daily routines, using short, formulaic expressions and relying on gestures to reinforce the information.","","Question chain: \"How old are you?\" \"I'm seven.\" The answerer asks the next pupil, miming as they speak."]]],
+["2.3","Address audiences",[["2.3.1","","2.3.1 will be taught in subsequent years.",""]]],
+["2.4","Use appropriate speaking strategies",[["2.4.1","Indicate with simple words or gestures that they do not understand.","","Help cards on every table: \"Sorry?\", \"Again, please.\" and a hand-on-head gesture for \"I don't understand.\""]]]],
+pl:["Pupils can recall and produce words and formulaic expressions.","Pupils can understand words used to describe themselves and understand formulaic expressions to greet, express thanks, apologise and take leave.","Pupils can ask and answer simple questions about themselves and daily routines using formulaic expressions and gestures."]},
+{id:"reading",n:"3.0",name:"Reading",c:"re",icon:"i-book",
+content:"Reading skills at this level involve pupils recognising shapes of letters, recognising and sounding out sounds, as well as blending and segmenting phonemes. They can find and understand information in informational materials and correspondence. They can also deduce the meaning of words from an accompanying picture and use a picture dictionary to find, list and categorise words. Upon acquiring these reading skills, pupils are able to read different types of simple print and digital texts as well as to develop an interest in reading.",
+comp:[["Multiliteracies","Pupils read different types of simple print and digital texts."],["Lifelong Learning","Pupils develop an interest in reading."]],
+ls:[["3.1","Recognise words by using knowledge of the sounds of letters",[["3.1.1","Recognise the shapes of the letters in the alphabet.","3.1.1 up to 3.1.4 are taught in a sequential manner. Refer to Appendix B.","Feely bag: pupils feel a wooden or card letter inside a bag and guess it before pulling it out."],
+["3.1.2","Recognise and sound out with support initial, medial and final sounds in a word.","","Clap the place: say \"cat\"; pupils clap high for the first sound, middle for the middle, low for the last."],
+["3.1.3","Blend phonemes (CVC, CCVC).","C stands for Consonant, V stands for Vowel.","Robot talk: say \"c-a-t\" in a robot voice; pupils blend and shout \"cat!\" Move on to CCVC: \"f-r-o-g\"."],
+["3.1.4","Segment phonemes (CVC, CCVC).","","Sound boxes: pupils push one counter into a box for each sound they hear in \"sun\" or \"stop\"."]]],
+["3.2","Reading for orientation and for information, and reading correspondence",[["3.2.1","Find information about places, times and prices on posters, flyers and notices.","","Canteen price poster: \"How much is the bun?\" Pupils find the price, place and time on the poster."],
+["3.2.2","Understand the simplest informational material with illustrations.","e.g. a restaurant menu illustrated with photos or an illustrated story","Picture menu: pupils choose a meal from an illustrated menu and point to what they want."],
+["3.2.3","Understand from a letter, card or email the event to which they are being invited and the information given about day, time and location.","","Birthday invitation: pupils circle the day, time and place on a sample party card."]]],
+["3.3","Use appropriate reading strategies",[["3.3.1","Deduce the meaning of a word from an accompanying picture or icon.","","Picture clues: cover a word in a big book and let pupils use the picture to guess it."],
+["3.3.2","Use a simple picture dictionary to find, list and categorise words.","","Word sort: find five animals and five foods in the picture dictionary and list them in two columns."]]]],
+pl:["Pupils can recognise letters, read words and phrases.","Pupils can understand the meaning of words in phrases and sentences and find information from texts.","Pupils can extract information from different types of texts."]},
+{id:"writing",n:"4.0",name:"Writing",c:"wr",icon:"i-pencil",
+content:"Writing at this level involves pupils developing prewriting and early writing skills, basic mechanics of writing and conveying basic personal information. Upon acquiring these writing skills, pupils are able to demonstrate fine motor control, write basic personal information and simple messages in print and digital media.",
+comp:[["Self-Development","Pupils demonstrate fine motor control."],["Communication","Pupils write basic personal information and simple messages."],["Multiliteracies","Pupils write short, simple phrases and sentences in print and digital media."]],
+ls:[["4.1","Form letters and words in neat legible print",[["4.1.1","Prewriting skill: Demonstrate fine motor control with appropriate posture and pencil hold grip while drawing lines and patterns.","Prewriting activities are for preliterate pupils.","Pattern trails: trace zigzags, waves and loops in sand, then on paper, checking a tripod grip and a straight back."],
+["4.1.2","Early writing skills: (i) Form upper and lower case letters using regular shape and size. (ii) Write letters and words in a straight line from left to right with regular spaces between words. (iii) Copy letters and familiar high-frequency words correctly.","Early writing activities are for all pupils.","Four-line books and a finger space: pupils copy \"I can see a cat.\" leaving one finger between words."]]],
+["4.2","Demonstrate orthographic control, the use of vocabulary and language forms, and text organisation",[["4.2.1","Use capital letters in personal and place names.","","Capital detective: pupils circle the names and places that need a capital: \"ali lives in kuantan.\""],
+["4.2.2","Spell familiar high-frequency words.","","Look, say, cover, write, check with words such as the, is, you, and, my."],
+["4.2.3","Use very basic vocabulary and structures in one-clause sentences to write simple messages.","","Sticky-note messages: \"I like cats.\" \"Thank you, Mum.\""]]],
+["4.3","Produce creative texts, essays and correspondence",[["4.3.1","","4.3.1 and 4.3.2 will be taught in subsequent years.",""],["4.3.2","","",""],
+["4.3.3","Convey basic personal information in short phrases and sentences.","Use a dictionary as an assisting tool if needed.","Me card: \"My name is Mei. I am seven. I like blue.\""]]]],
+pl:["Pupils can copy letters, words and phrases legibly.","Pupils can write simple words and phrases using capital letters.","Pupils can write simple messages and basic personal information in short phrases and sentences."]}];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("skills").innerHTML=SK.map(s=>`
+<section class="band skill" id="${s.id}" style="--c:var(--${s.c});--on:var(--on${s.c})">
+ <div class="wrap">
+  <div class="head"><svg><use href="#${s.icon}"/></svg><h2>${s.n} ${s.name}</h2></div>
+  <div class="grid2">
+   <div>
+    <h3 style="margin-top:0">Learning content</h3>
+    <p>${esc(s.content)} Activities cover good health and well-being, life below water, life on land, basic financial literacy and road safety, with character building where appropriate.</p>
+    <h3>Competences</h3>
+    <ul>${s.comp.map(c=>`<li><b>${c[0]}.</b> ${esc(c[1])}</li>`).join("")}</ul>
+    <h3>Performance standards</h3>
+    <div class="pl sk">${[2,1,0].map(i=>`<div><b>PL${i+1}</b><span>${esc(s.pl[i])}</span></div>`).join("")}</div>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Learning standards</h3>
+    ${s.ls.map(g=>`<div class="ls"><h4><span>${g[0]}</span>${esc(g[1])}</h4>${g[2].map(t=>`<div class="std"><span class="code">${t[0]}</span>${t[1]?esc(t[1]):'<span class="none">No learning standard this year.</span>'}${t[2]?`<p class="note"><b>Note:</b> ${esc(t[2])}</p>`:""}${t[3]?`<p class="idea"><b>Try:</b> ${esc(t[3])}</p>`:""}</div>`).join("")}</div>`).join("")}
+    <p class="small muted">"Try" ideas are classroom suggestions added for this page.</p>
+   </div>
+  </div>
+ </div>
+</section>`).join("");
+
+/* CEFR ladder */
+const LV=[["1","Pre-A1"],["2","A1 Low"],["3","A1 Mid"],["4","A1 High"],["5","A2 Low"],["6","A2 Mid"],["RC","A2 Mid"],["F1","Rev. A2"],["F2","A2 High"],["F3","B1 Low"],["F4","B1 Mid"],["F5","B1 High"]];
+const rank={"Pre-A1":1,"A1 Low":2,"A1 Mid":3,"A1 High":4,"A2 Low":5,"A2 Mid":6,"Rev. A2":7,"A2 High":8,"B1 Low":9,"B1 Mid":10,"B1 High":11};
+document.getElementById("cefr").innerHTML=LV.map((l,i)=>`<div class="${i?"":"y1"}" style="height:${16+rank[l[1]]*7.6}%">${l[1].replace(" ","<br>")}</div>`).join("");
+document.getElementById("cefrx").innerHTML=LV.map(l=>`<span>${l[0]==="RC"?"Rem.":l[0].startsWith("F")?l[0]:"Y"+l[0]}</span>`).join("");
+
+/* Language awareness */
+const GR=[["1. Verb to be","'is', 'are', 'am' in statements, questions and negatives"],["2. Present simple statements and negatives","I like cats. I don't like frogs."],["3. Imperatives in positive forms","Open your book, please."],["4. Subject pronouns","I, you, he, she, it, we, they"],["5. Object pronouns","me, you, him, her, it, us, them"],["6. Possessive adjectives","my, his, her, your, their, our, its"],["7. Prepositions of place","in, on, under"],["8. Adjectives","colours, shapes, sizes"],["9. Articles","a, an, the"],["10. Nouns","countable, uncountable"]];
+document.getElementById("gram").innerHTML=GR.map(g=>`<div><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join("");
+
+/* speech */
+const canSay="speechSynthesis" in window;
+const say=w=>{if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=.75;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)});
+
+/* Appendix A */
+const CO=[["b","bat"],["k","cat"],["d","dog"],["f","fan"],["g","go"],["h","hen"],["dʒ","jet"],["l","leg"],["m","map"],["n","net"],["p","pen"],["r","rat"],["s","sun"],["t","tap"],["v","van"],["w","wig"],["j","yes"],["z","zip"],["ʃ","shop"],["tʃ","chip"],["θ","thin"],["ð","then"],["ŋ","ring"],["ʒ","vision"]];
+const VO=[["æ","ant"],["e","egg"],["ɪ","in"],["ɒ","on"],["ʌ","up"],["eɪ","rain"],["iː","feet"],["aɪ","night"],["əʊ","boat"],["uː","boot"],["ʊ","look"],["aʊ","cow"],["ɔɪ","coin"],["ɑː","farm"],["ɔː","for"],["ɜː","hurt"],["eə","fair"],["ɪə","dear"],["ʊə","sure"],["ə","corner"]];
+const card=(p,i)=>`<button type="button" data-say="${p[1]}" aria-label="/${p[0]}/ as in ${p[1]}, play"><span class="n">${i+1}</span><span class="ipa">/${p[0]}/</span><span class="w">${p[1]}</span></button>`;
+document.getElementById("cons").innerHTML=CO.map(card).join("");
+document.getElementById("vows").innerHTML=VO.map(card).join("");
+
+/* Appendix B */
+const PG=[["a",[["s","s"],["æ","a"],["t","t"],["p","p"]],"sat, pat, tap, at, sap, pats"],
+["b",[["ɪ","i"],["n","n"],["m","m"],["d","d"]],"pin, sit, man, dad, nap, mid"],
+["c",[["g","g"],["ɒ","o"],["k","c"],["k","k"]],"dog, cat, kit, got, pot, kid"],
+["d",[["k","ck"],["e","e"],["ʌ","u"],["r","r"]],"duck, red, sun, run, neck, rug"],
+["e",[["h","h"],["b","b"],["f","f, ff"],["l","l, ll"],["s","ss"]],"hat, bed, fan, bell, kiss, off"],
+["f",[["dʒ","j"],["v","v"],["w","w"],["ks / gz","x"]],"jam, van, web, box, wet, fox"],
+["g",[["j","y"],["z","z, zz"],["kw","qu"]],"yes, zip, buzz, quiz, yum, quick"],
+["h",[["tʃ","ch"],["ʃ","sh"],["θ / ð","th"],["ŋ","ng"]],"chip, ship, thin, this, ring, fish"],
+["i",[["eɪ","ai"],["iː","ee"],["aɪ","igh"],["əʊ","oa"],["ʊ / uː","oo"]],"rain, feet, night, boat, book, moon"],
+["j",[["ɑː","ar"],["ɔː","or"],["ɜː","ur"],["aʊ","ow"],["ɔɪ","oi"]],"farm, fork, hurt, cow, coin, car"]];
+let done={};try{done=JSON.parse(localStorage.getItem("y1-phonics")||"{}")}catch(e){}
+const G=document.getElementById("groups");
+G.innerHTML=PG.map(g=>`<div class="grp" data-g="${g[0]}"><label><input type="checkbox" id="pg-${g[0]}">Group ${g[0]}</label><div class="gs">${g[1].map(x=>`<span><b>${x[1]}</b> /${x[0]}/</span>`).join("")}</div><div class="words">${g[2].split(", ").map(w=>`<button type="button" data-say="${w}">${w}</button>`).join("")}</div></div>`).join("");
+const prog=()=>{const n=PG.filter(g=>done[g[0]]).length;document.getElementById("progbar").style.width=(n/PG.length*100)+"%";document.getElementById("progtxt").textContent=n+" of "+PG.length+" groups taught"+(n<PG.length?". Next: group "+PG.find(g=>!done[g[0]])[0]+".":". All groups covered.");
+ G.querySelectorAll(".grp").forEach(r=>{const k=r.dataset.g;r.classList.toggle("done",!!done[k]);r.querySelector("input").checked=!!done[k]})};
+G.addEventListener("change",e=>{const r=e.target.closest(".grp");done[r.dataset.g]=e.target.checked;try{localStorage.setItem("y1-phonics",JSON.stringify(done))}catch(x){}prog()});
+prog();
+
+/* glossary */
+const GL=[["accompanied by visuals or gestures","Using pictures or diagrams and body movements."],["audiences","An individual or a group of people who listen to or watch someone speak, perform, or present. In the classroom, the audience can be the teacher, classmates or other listeners during a speaking activity."],["audio texts","Spoken or recorded materials that pupils listen to for the purpose of developing their listening comprehension skills."],["basic personal information","Simple, factual details about oneself that pupils can write and communicate clearly."],["correspondence","Written communication between people, often through letters or emails."],["deduce","To find out something by using clues or facts the pupil already knows."],["familiar topics","Topics that pupils already know, e.g. talking about your family, daily routines, toys."],["formulaic expressions","Familiar phrases or sentences used in regular situations that have a fixed pattern and are often memorised, e.g. 'Nice to meet you', 'See you tomorrow!', 'Thank you'."],["high-frequency words","Most commonly used words that appear frequently in written texts, often essential for early reading skills, e.g. 'the', 'is', 'you', which pupils learn to recognise and spell correctly."],["icon","A simple visual symbol that represents a word, action, or idea to help pupils understand meaning."],["informational material","Simple print or digital texts such as posters, signs, labels, timetables, menus, or short messages that give basic facts or instructions."],["modes of communication","How pupils use language to understand and express meaning."],["monologue","A short, simple speech by one person, where pupils describe themselves, their experiences or familiar topics without expecting a response."],["orthographic control","The ability to spell words correctly, use proper writing conventions, and apply basic punctuation when writing."],["short phrases","A small group of words that go together to express a simple idea, but not a complete sentence. Short phrases often include common greetings, instructions or expressions used in everyday situations."],["short, simple instructions for actions","Straightforward directions or steps that pupils can easily follow to complete a task, with simple sentence structures and familiar vocabulary, e.g. 'Write your name.', 'Open your book.', 'Pass me the pencil.'"],["simple messages","Short, easy-to-understand ideas or information."],["simple phrases","A few words that make sense together but don't form a full sentence, e.g. a brown cat, my best friend."],["simple recordings","Short, slow, and clearly spoken audio clips that use basic words, familiar names, and easy numbers to help pupils understand everyday language in real-life situations."],["simple words","Easy-to-understand, basic vocabulary that pupils are familiar with, e.g. cat, happy, run."],["slowly and clearly","Speaking at a slow pace and using simple language."],["utterances","Things that people say; spoken words or sentences produced by someone."],["very basic vocabulary","Simple, everyday words that pupils often use and understand, e.g. names of people, common objects, places, actions and feelings."],["very simple questions and statements","Short, clear and straightforward sentences that use familiar words and basic grammar, which pupils can easily recognise and understand."],["very slowly and clearly","Speaking at a slower pace and using simple language with clear pronunciation."]];
+const gl=document.getElementById("gl"),q=document.getElementById("q");
+const drawGl=()=>{const t=q.value.trim().toLowerCase();const r=GL.filter(g=>!t||(g[0]+" "+g[1]).toLowerCase().includes(t));gl.innerHTML=r.map(g=>`<div><b>${esc(g[0])}</b><p>${esc(g[1])}</p></div>`).join("");document.getElementById("glnone").hidden=r.length>0};
+q.addEventListener("input",drawGl);drawGl();
+
+/* planner */
+const $=id=>document.getElementById(id);
+const opts=SK.map((s,i)=>`<option value="${i}">${s.n} ${s.name}</option>`).join("");
+$("pSkill").innerHTML=opts;$("pComp").innerHTML=opts;$("pComp").value="1";
+const stds=i=>SK[i].ls.flatMap(g=>g[2].filter(t=>t[1]).map(t=>[t[0],t[1]]));
+const fillStd=()=>{$("pStd").innerHTML=stds(+$("pSkill").value).map((t,j)=>`<label><input type="checkbox" value="${t[0]}" ${j===0?"checked":""}><span><b>${t[0]}</b> ${esc(t[1])}</span></label>`).join("")};
+const build=()=>{const si=+$("pSkill").value,ci=+$("pComp").value,s=SK[si],c=SK[ci];
+ const pick=[...$("pStd").querySelectorAll("input:checked")].map(x=>stds(si).find(t=>t[0]===x.value));
+ const cs=stds(ci)[0];
+ $("out").textContent=["ENGLISH LANGUAGE · YEAR 1","Theme: "+$("pTheme").value,"Topic: "+($("pTopic").value.trim()||"…"),"Focus skill: "+s.name,
+ "Content standard(s): "+[...new Set(pick.map(t=>t[0].split(".").slice(0,2).join(".")))].map(k=>k+" "+s.ls.find(g=>g[0]===k)[1]).join("; "),
+ "Learning standard(s):",...pick.map(t=>"  "+t[0]+" "+t[1]),
+ "Complementary skill: "+c.name+(ci===si?"":" ("+cs[0]+" "+cs[1]+")"),
+ "Cross-curricular element: "+$("pEl").value,
+ "Performance standard (target PL3): "+s.pl[2],
+ "Success criteria: By the end of the lesson, pupils will be able to …"].join("\n")};
+fillStd();build();
+$("pSkill").addEventListener("change",()=>{fillStd();build()});
+["pTheme","pTopic","pComp","pEl","pStd"].forEach(id=>{$(id).addEventListener("input",build);$(id).addEventListener("change",build)});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("out").textContent);$("copied").textContent=" Copied."}catch(e){$("copied").textContent=" Copy blocked: select the text and copy it by hand."}setTimeout(()=>$("copied").textContent="",3000)});
+}
+</script>
+</body>
+</html>
