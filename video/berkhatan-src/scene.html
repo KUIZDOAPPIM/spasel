@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Panduan Lengkap Berkhatan – adegan video</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* ===========================================================
+   PANDUAN LENGKAP BERKHATAN – video pendidikan ~2 minit
+   Setiap bingkai dilukis oleh render(t) (t dalam saat).
+   =========================================================== */
+const W = 1920, H = 1080;
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const DURATION = 131;
+
+/* ---------- warna ---------- */
+const C = {
+  navy: '#071B29', navy2: '#0C3045', teal: '#1FB5A8', teal2: '#7FE0D6',
+  gold: '#F2B84B', white: '#F5F8FA', mute: '#A9C2CF', red: '#E5484D',
+  amber: '#F5A524', green: '#2BB673', lilac: '#B79CF0', card: 'rgba(255,255,255,0.06)',
+  cardLine: 'rgba(255,255,255,0.12)'
+};
+
+/* ---------- utiliti ---------- */
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - clamp(k), 3);
+const eInOut = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const ap = (t, s, d = .5) => eOut((t - s) / d);           // muncul
+let BASE = 1;
+const A = a => { ctx.globalAlpha = clamp(BASE * a); };
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+function rr(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function fillRR(x, y, w, h, r, fill, alpha = 1, stroke, lw = 2) {
+  rr(x, y, w, h, r); A(alpha); ctx.fillStyle = fill; ctx.fill();
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+function font(size, weight = 500, fam = 'Inter') { ctx.font = `${weight} ${size}px "${fam}"`; }
+function T(str, x, y, o = {}) {
+  const { size = 32, weight = 500, color = C.white, align = 'left', base = 'alphabetic', alpha = 1, ls = 0, fam = 'Inter' } = o;
+  font(size, weight, fam); ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = base;
+  ctx.letterSpacing = ls + 'px'; A(alpha); ctx.fillText(str, x, y); ctx.letterSpacing = '0px';
+}
+function wrap(str, maxW, size, weight = 500) {
+  font(size, weight); const words = str.split(' '); const lines = []; let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test;
+  }
+  if (cur) lines.push(cur); return lines;
+}
+function P(str, x, y, maxW, o = {}) {
+  const size = o.size || 30, lh = o.lh || size * 1.32;
+  const lines = wrap(str, maxW, size, o.weight || 500);
+  lines.forEach((l, i) => T(l, x, y + i * lh, o));
+  return lines.length * lh;
+}
+function E(ch, x, y, size, alpha = 1) {
+  ctx.font = `${size}px "Noto Color Emoji"`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  A(alpha); ctx.fillStyle = '#fff'; ctx.fillText(ch, x, y);
+}
+function check(x, y, s, k, color = C.teal) {           // tanda semak beranimasi
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); const p1 = [-10, 0], p2 = [-3, 8], p3 = [12, -9];
+  const a = clamp(k * 2), b = clamp(k * 2 - 1);
+  ctx.moveTo(...p1); ctx.lineTo(lerp(p1[0], p2[0], a), lerp(p1[1], p2[1], a));
+  if (b > 0) ctx.lineTo(lerp(p2[0], p3[0], b), lerp(p2[1], p3[1], b));
+  ctx.stroke(); ctx.restore();
+}
+function warnTri(x, y, s, color = C.red, alpha = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); A(alpha);
+  ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(32, 26); ctx.lineTo(-32, 26); ctx.closePath();
+  ctx.fillStyle = color; ctx.lineJoin = 'round'; ctx.strokeStyle = color; ctx.lineWidth = 8; ctx.stroke(); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillRect(-3.5, -12, 7, 22); ctx.beginPath(); ctx.arc(0, 18, 4.2, 0, 7); ctx.fill();
+  ctx.restore();
+}
+
+/* ---------- latar belakang ---------- */
+function background(t) {
+  BASE = 1; A(1);
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, C.navy); g.addColorStop(1, C.navy2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const r = ctx.createRadialGradient(1500, 120, 0, 1500, 120, 1100);
+  r.addColorStop(0, 'rgba(31,181,168,0.20)'); r.addColorStop(1, 'rgba(31,181,168,0)');
+  ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+  const r2 = ctx.createRadialGradient(200, 1000, 0, 200, 1000, 900);
+  r2.addColorStop(0, 'rgba(242,184,75,0.08)'); r2.addColorStop(1, 'rgba(242,184,75,0)');
+  ctx.fillStyle = r2; ctx.fillRect(0, 0, W, H);
+  // grid halus
+  ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.lineWidth = 1;
+  for (let x = 0; x < W; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  // bokeh
+  for (let i = 0; i < 26; i++) {
+    const x = (rnd(i) * W + t * (8 + rnd(i + 9) * 14)) % (W + 200) - 100;
+    const y = rnd(i + 3) * H + Math.sin(t * .3 + i) * 20;
+    const rad = 6 + rnd(i + 5) * 26;
+    A(0.04 + rnd(i + 7) * 0.06); ctx.fillStyle = i % 3 ? C.teal2 : C.gold;
+    ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill();
+  }
+  A(1);
+}
+function vignette(a = .55) {
+  const v = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${a})`);
+  A(1); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+}
+function header(num, title, lt, sub) {
+  const k = ap(lt, .1, .6);
+  T('BABAK ' + String(num).padStart(2, '0'), 140, 112, { size: 22, weight: 700, color: C.teal, ls: 4, alpha: k });
+  T(title, 140 + (1 - k) * -30, 172, { size: 54, weight: 800, alpha: k });
+  A(k); ctx.fillStyle = C.gold; ctx.fillRect(140, 194, 120 * eOut((lt - .3) / .8), 5);
+  if (sub) T(sub, 140, 236, { size: 24, weight: 500, color: C.mute, alpha: ap(lt, .5) });
+}
+function brand(t) {
+  if (t < 8.3 || t > 118) return;
+  const k = clamp(Math.min((t - 8.3) / .6, (118 - t) / .4));
+  BASE = 1; font(18, 700); ctx.letterSpacing = '3px';
+  const label = 'PANDUAN LENGKAP BERKHATAN'; const w = ctx.measureText(label).width + 56;
+  ctx.letterSpacing = '0px';
+  fillRR(W - 120 - w, 84, w, 42, 21, 'rgba(255,255,255,0.07)', k, 'rgba(255,255,255,0.14)');
+  A(k); ctx.fillStyle = C.teal; ctx.beginPath(); ctx.arc(W - 120 - w + 24, 105, 6, 0, 7); ctx.fill();
+  T(label, W - 120 - w + 40, 112, { size: 18, weight: 700, ls: 3, color: C.white, alpha: k * .9 });
+}
+
+/* ---------- watak keluarga (gaya ilustrasi rata) ---------- */
+const SKIN = '#E2A877', SKIN_D = '#C98B5C', HAIR = '#2A1E18';
+function person(x, baseY, s, o) {
+  const { kind = 'boy', mood = 'smile', shirt = '#5DA9E9', pants = '#2F4858', blink = 0, tilt = 0 } = o;
+  ctx.save(); ctx.translate(x, baseY); ctx.scale(s, s);
+  // bayang
+  A(.18); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(0, 6, 110, 18, 0, 0, 7); ctx.fill(); A(1);
+  if (kind === 'mother') {
+    // baju kurung labuh
+    ctx.fillStyle = shirt; ctx.beginPath();
+    ctx.moveTo(-88, -440); ctx.lineTo(88, -440); ctx.lineTo(120, -10); ctx.lineTo(-120, -10); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.fillRect(-120, -200, 240, 190);
+  } else {
+    ctx.fillStyle = pants; rr(-52, -235, 46, 235, 20); ctx.fill(); rr(6, -235, 46, 235, 20); ctx.fill();
+    ctx.fillStyle = '#1D2B33'; ctx.beginPath(); ctx.ellipse(-30, -4, 34, 12, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(30, -4, 34, 12, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = shirt; rr(-92, -470, 184, 270, 58); ctx.fill();
+    if (kind === 'father') {                 // samping
+      ctx.fillStyle = '#7A4E2D'; rr(-96, -300, 192, 110, 22); ctx.fill();
+      ctx.strokeStyle = 'rgba(242,184,75,0.6)'; ctx.lineWidth = 4;
+      for (let i = -80; i <= 80; i += 32) { ctx.beginPath(); ctx.moveTo(i, -296); ctx.lineTo(i, -194); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(-94, -250); ctx.lineTo(94, -250); ctx.stroke();
+    }
+    // kolar baju Melayu & butang
+    ctx.fillStyle = 'rgba(0,0,0,0.12)'; rr(-30, -470, 60, 26, 10); ctx.fill();
+    ctx.fillStyle = '#F2D06B'; [-420, -385, -350].forEach(yy => { ctx.beginPath(); ctx.arc(0, yy, 5, 0, 7); ctx.fill(); });
+  }
+  // lengan (kiri sentiasa ke bawah; kanan boleh dilukis berasingan)
+  ctx.strokeStyle = shirt; ctx.lineCap = 'round'; ctx.lineWidth = 46;
+  ctx.beginPath(); ctx.moveTo(-82, -430); ctx.lineTo(-112, -280); ctx.stroke();
+  ctx.fillStyle = SKIN; ctx.beginPath(); ctx.arc(-114, -258, 22, 0, 7); ctx.fill();
+  if (!o.rightArmFree) {
+    ctx.beginPath(); ctx.moveTo(82, -430); ctx.lineTo(112, -280); ctx.stroke();
+    ctx.beginPath(); ctx.arc(114, -258, 22, 0, 7); ctx.fill();
+  }
+  // leher & kepala
+  ctx.save(); ctx.translate(0, -470); ctx.rotate(tilt); ctx.translate(0, 470);
+  ctx.fillStyle = SKIN_D; rr(-22, -510, 44, 50, 12); ctx.fill();
+  if (kind === 'mother') {
+    ctx.fillStyle = o.scarf || '#E58FA6';
+    ctx.beginPath(); ctx.moveTo(-90, -560); ctx.lineTo(-128, -420); ctx.lineTo(128, -420); ctx.lineTo(90, -560); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -565, 92, 0, 7); ctx.fill();
+    ctx.fillStyle = SKIN; ctx.beginPath(); ctx.ellipse(0, -556, 58, 66, 0, 0, 7); ctx.fill();
+  } else {
+    ctx.fillStyle = SKIN; ctx.beginPath(); ctx.arc(-72, -556, 15, 0, 7); ctx.arc(72, -556, 15, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -560, 72, 0, 7); ctx.fill();
+    if (kind === 'father') {
+      ctx.fillStyle = '#121418'; ctx.beginPath();
+      ctx.moveTo(-66, -598); ctx.lineTo(-60, -662); ctx.lineTo(60, -662); ctx.lineTo(66, -598); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = HAIR; ctx.beginPath(); ctx.arc(0, -512, 40, 0.15 * Math.PI, 0.85 * Math.PI); ctx.lineTo(-30, -500); ctx.fill();
+    } else {
+      ctx.fillStyle = HAIR; ctx.beginPath(); ctx.arc(0, -566, 76, Math.PI * 1.02, Math.PI * 1.98); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(-22, -616, 44, 18, -0.3, 0, 7); ctx.fill();
+    }
+  }
+  // muka
+  const ey = -566, eyeH = 8 * (1 - blink);
+  ctx.fillStyle = '#1B1410';
+  ctx.beginPath(); ctx.ellipse(-26, ey, 7, Math.max(1, eyeH), 0, 0, 7); ctx.ellipse(26, ey, 7, Math.max(1, eyeH), 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = HAIR; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath();
+  if (mood === 'worried') { ctx.moveTo(-42, -586); ctx.lineTo(-14, -597); ctx.moveTo(14, -597); ctx.lineTo(42, -586); }
+  else { ctx.moveTo(-40, -592); ctx.quadraticCurveTo(-26, -600, -12, -592); ctx.moveTo(12, -592); ctx.quadraticCurveTo(26, -600, 40, -592); }
+  ctx.stroke();
+  ctx.strokeStyle = '#7A3B2A'; ctx.lineWidth = 5; ctx.beginPath();
+  if (mood === 'worried') { ctx.moveTo(-14, -522); ctx.quadraticCurveTo(0, -530, 14, -522); }
+  else { ctx.moveTo(-22, -532); ctx.quadraticCurveTo(0, -512, 22, -532); }
+  ctx.stroke();
+  if (mood !== 'worried') { A(.25); ctx.fillStyle = '#E86A5A'; ctx.beginPath(); ctx.arc(-44, -538, 11, 0, 7); ctx.arc(44, -538, 11, 0, 7); ctx.fill(); A(1); }
+  ctx.restore();
+  ctx.restore();
+}
+function armTo(x1, y1, x2, y2, shirt, w = 46) {     // lengan ayah ke bahu anak
+  ctx.strokeStyle = shirt; ctx.lineCap = 'round'; ctx.lineWidth = w;
+  const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 30;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(mx, my, x2, y2); ctx.stroke();
+  ctx.fillStyle = SKIN; ctx.beginPath(); ctx.ellipse(x2, y2 + 4, w * .55, w * .45, 0, 0, 7); ctx.fill();
+}
+function room(t, sunK) {
+  A(1);
+  const wall = ctx.createLinearGradient(0, 0, 0, 860); wall.addColorStop(0, '#F7EAD8'); wall.addColorStop(1, '#E7CFAE');
+  ctx.fillStyle = wall; ctx.fillRect(-200, -200, W + 400, 1080);
+  // tingkap
+  ctx.fillStyle = '#FFF8EE'; rr(1170, 150, 470, 470, 18); ctx.fill();
+  const sky = ctx.createLinearGradient(0, 175, 0, 595);
+  sky.addColorStop(0, '#9FD4EE'); sky.addColorStop(.7, '#FFE1B0'); sky.addColorStop(1, '#FFC98A');
+  ctx.fillStyle = sky; ctx.fillRect(1195, 175, 420, 420);
+  ctx.save(); ctx.beginPath(); ctx.rect(1195, 175, 420, 420); ctx.clip();
+  const sy = 520 - sunK * 140;
+  const glow = ctx.createRadialGradient(1440, sy, 0, 1440, sy, 220);
+  glow.addColorStop(0, 'rgba(255,236,170,0.95)'); glow.addColorStop(1, 'rgba(255,236,170,0)');
+  ctx.fillStyle = glow; ctx.fillRect(1195, 175, 420, 420);
+  ctx.fillStyle = '#FFD45E'; ctx.beginPath(); ctx.arc(1440, sy, 52, 0, 7); ctx.fill();
+  ctx.fillStyle = '#8DBF8A'; ctx.beginPath(); ctx.moveTo(1195, 560);
+  for (let x = 1195; x <= 1615; x += 30) ctx.lineTo(x, 540 - Math.sin(x * .02) * 18);
+  ctx.lineTo(1615, 595); ctx.lineTo(1195, 595); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = '#FFF8EE'; ctx.fillRect(1397, 175, 16, 420); ctx.fillRect(1195, 377, 420, 16);
+  // langsir
+  ['#D88E6E', '#D88E6E'].forEach((c, i) => {
+    const x0 = i ? 1600 : 1120; ctx.fillStyle = c; rr(x0, 130, 92, 540, 20); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,0.08)'; for (let k = 0; k < 3; k++) ctx.fillRect(x0 + 18 + k * 26, 140, 8, 520);
+  });
+  ctx.fillStyle = '#8C5B3E'; ctx.fillRect(1100, 124, 610, 12);
+  // sinar cahaya
+  const ray = ctx.createLinearGradient(1300, 300, 900, 900);
+  ray.addColorStop(0, 'rgba(255,230,160,0.30)'); ray.addColorStop(1, 'rgba(255,230,160,0)');
+  ctx.fillStyle = ray; ctx.beginPath(); ctx.moveTo(1200, 200); ctx.lineTo(1610, 600); ctx.lineTo(1100, 1080); ctx.lineTo(500, 1080); ctx.closePath(); ctx.fill();
+  // bingkai gambar
+  ctx.fillStyle = '#8C5B3E'; rr(260, 230, 280, 190, 10); ctx.fill();
+  ctx.fillStyle = '#F4E9D6'; rr(276, 246, 248, 158, 6); ctx.fill();
+  ctx.strokeStyle = '#1FB5A8'; ctx.lineWidth = 5; ctx.beginPath();
+  ctx.moveTo(310, 350); ctx.bezierCurveTo(350, 280, 420, 380, 490, 300); ctx.stroke();
+  ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(430, 300, 10, 0, 7); ctx.fill();
+  // lantai
+  const fl = ctx.createLinearGradient(0, 840, 0, 1080); fl.addColorStop(0, '#C08A5C'); fl.addColorStop(1, '#9E6E46');
+  ctx.fillStyle = fl; ctx.fillRect(-200, 840, W + 400, 440);
+  ctx.strokeStyle = 'rgba(0,0,0,0.10)'; ctx.lineWidth = 3;
+  for (let y = 880; y < 1100; y += 50) { ctx.beginPath(); ctx.moveTo(-200, y); ctx.lineTo(W + 200, y); ctx.stroke(); }
+  ctx.fillStyle = '#8C5B3E'; ctx.fillRect(-200, 836, W + 400, 10);
+  // sofa
+  ctx.fillStyle = '#4E7C8C'; rr(80, 560, 640, 200, 40); ctx.fill();
+  ctx.fillStyle = '#5B8E9F'; rr(60, 690, 680, 140, 36); ctx.fill();
+  ctx.fillStyle = '#3F6876'; rr(110, 820, 30, 40, 6); ctx.fill(); rr(660, 820, 30, 40, 6); ctx.fill();
+  ctx.fillStyle = '#F2B84B'; rr(130, 600, 130, 110, 30); ctx.fill();
+  ctx.fillStyle = '#EFE3CF'; rr(560, 600, 130, 110, 30); ctx.fill();
+  // pokok
+  ctx.fillStyle = '#B5653E'; rr(1750, 740, 110, 110, 14); ctx.fill();
+  ctx.fillStyle = '#3E8E5E';
+  for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * 0.35 + Math.sin(t * .8 + i) * .03;
+    ctx.save(); ctx.translate(1805, 745); ctx.rotate(a + Math.PI / 2); ctx.beginPath(); ctx.ellipse(0, -110, 26, 110, 0, 0, 7); ctx.fill(); ctx.restore(); }
+}
+function letterbox(h = 64) { A(1); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, h); ctx.fillRect(0, H - h, W, h); }
+
+/* ---------- ilustrasi anatomi skematik (bukan grafik) ---------- */
+// Orientasi mendatar; asal (0,0) = sempadan batang/glans. Gaya rajah buku teks.
+function schematic(cx, cy, s, o = {}) {
+  const { sleeve = 1, labels = 0, overlay = null, k = 1, tipExt = 0 } = o;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
+  // batang
+  A(1); ctx.fillStyle = 'rgba(127,167,201,0.30)'; ctx.strokeStyle = '#9CC3E3'; ctx.lineWidth = 3;
+  rr(-330, -68, 360, 136, 30); ctx.fill(); ctx.stroke();
+  // glans
+  ctx.fillStyle = 'rgba(231,183,200,0.55)'; ctx.strokeStyle = '#F1C9D7';
+  ctx.beginPath(); ctx.moveTo(0, -74); ctx.bezierCurveTo(120, -78, 175, -40, 178, 0);
+  ctx.bezierCurveTo(175, 40, 120, 78, 0, 74); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // kulup (lapisan lut sinar)
+  if (sleeve > 0) {
+    A(sleeve); ctx.fillStyle = 'rgba(31,181,168,0.32)'; ctx.strokeStyle = C.teal2; ctx.lineWidth = 3;
+    const tx = 236 + tipExt;
+    ctx.beginPath(); ctx.moveTo(-60, -84); ctx.lineTo(60, -88); ctx.bezierCurveTo(170, -92, tx - 20, -40, tx, -10);
+    ctx.lineTo(tx, 10); ctx.bezierCurveTo(tx - 20, 40, 170, 92, 60, 88); ctx.lineTo(-60, 84); ctx.closePath();
+    ctx.fill(); ctx.stroke(); A(1);
+  }
+  ctx.setLineDash([]);
+  if (overlay) overlay(k);
+  ctx.restore();
+  if (labels > 0) {
+    const L = (txt, ax, ay, lx, ly, col, a) => {
+      A(a); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx + ax * s, cy + ay * s); ctx.lineTo(lx, ly); ctx.stroke();
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(cx + ax * s, cy + ay * s, 6, 0, 7); ctx.fill();
+      T(txt, lx + (lx > cx ? 12 : -12), ly + 8, { size: 28, weight: 700, color: col, align: lx > cx ? 'left' : 'right', alpha: a });
+    };
+    L('Kulup (foreskin)', 200, -60, cx + 120, cy - 230, C.teal2, clamp(labels * 2) * Math.max(sleeve, .35));
+    L('Glans (kepala zakar)', 120, 30, cx + 150, cy + 220, '#F1C9D7', clamp(labels * 2 - .5));
+    L('Batang', -180, 50, cx - 210, cy + 210, '#9CC3E3', clamp(labels * 2 - 1));
+  }
+}
+function dashed(fn, color = C.gold, lw = 4) { ctx.save(); ctx.setLineDash([12, 10]); ctx.strokeStyle = color; ctx.lineWidth = lw; fn(); ctx.restore(); }
+const OVERLAYS = [
+  k => { // dorsal slit
+    dashed(() => { ctx.beginPath(); ctx.moveTo(236, -12); ctx.lineTo(236 - 170 * k, -88); ctx.stroke(); });
+    if (k > .5) dashed(() => { ctx.beginPath(); ctx.ellipse(40, 0, 22, 92, 0, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (k - .5) * 2); ctx.stroke(); });
+  },
+  k => { // sleeve resection
+    A(.25 * k); ctx.fillStyle = C.gold; ctx.fillRect(-10, -92, 110, 184); A(1);
+    dashed(() => { ctx.beginPath(); ctx.ellipse(-10, 0, 20, 92, 0, 0, 7 * k); ctx.stroke(); });
+    dashed(() => { ctx.beginPath(); ctx.ellipse(100, 0, 20, 96, 0, 0, 7 * k); ctx.stroke(); });
+  },
+  k => { // forceps-guided
+    const y0 = -200 + 0 * k;
+    ctx.strokeStyle = '#D6DEE4'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(250, 120); ctx.lineTo(250, -150); ctx.lineTo(214, -300); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(266, 120); ctx.lineTo(266, -150); ctx.lineTo(302, -300); ctx.stroke();
+    ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(206, -324, 24, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(310, -324, 24, 0, 7); ctx.stroke();
+    ctx.fillStyle = '#D6DEE4'; ctx.beginPath(); ctx.arc(258, -150, 10, 0, 7); ctx.fill();
+    dashed(() => { ctx.beginPath(); ctx.moveTo(224, -140); ctx.lineTo(224, 140); ctx.stroke(); }, C.gold, 3);
+    T('glans dilindungi', 90, 150, { size: 22, weight: 600, color: '#F1C9D7', align: 'center', alpha: k });
+  },
+  k => { // clamp
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4; A(k);
+    ctx.beginPath(); ctx.moveTo(10, -80); ctx.bezierCurveTo(140, -86, 200, -40, 204, 0); ctx.bezierCurveTo(200, 40, 140, 86, 10, 80); ctx.stroke();
+    ctx.fillStyle = 'rgba(242,184,75,0.85)'; rr(16, -112, 34, 224, 12); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.85)'; rr(204, -18, 150 * k, 36, 10); ctx.fill();
+    ctx.fillStyle = 'rgba(242,184,75,0.85)'; rr(330, -44, 26, 88, 8); A(k); ctx.fill(); A(1);
+  },
+  k => { // plastibell
+    A(k); ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.ellipse(36, 0, 18, 80, 0, 0, 7); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)'; rr(180, -10, 140, 20, 8); ctx.fill();
+    ctx.strokeStyle = '#3A2A20'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(48, 0, 14, 92, 0, 0, 7); ctx.stroke(); A(1);
+  },
+  k => { // gam tisu
+    dashed(() => { ctx.beginPath(); ctx.ellipse(40, 0, 20, 92, 0, 0, 7); ctx.stroke(); }, C.teal2, 4);
+    for (let i = 0; i < 3; i++) {
+      const kk = clamp(k * 3 - i), y = -150 + kk * 40, x = -10 + i * 50;
+      A(kk); ctx.fillStyle = C.teal2; ctx.beginPath(); ctx.moveTo(x, y - 26);
+      ctx.bezierCurveTo(x + 18, y - 4, x + 16, y + 14, x, y + 14); ctx.bezierCurveTo(x - 16, y + 14, x - 18, y - 4, x, y - 26); ctx.fill();
+    }
+    A(1);
+  },
+  k => { // diathermy
+    ctx.save(); ctx.translate(60, -96); ctx.rotate(-0.7);
+    ctx.fillStyle = '#E6ECF0'; rr(-14, -200, 28, 160, 12); ctx.fill();
+    ctx.fillStyle = C.teal; rr(-14, -160, 28, 34, 6); ctx.fill();
+    ctx.strokeStyle = '#E6ECF0'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(0, -6); ctx.stroke();
+    ctx.restore();
+    const f = .6 + .4 * Math.sin(k * 40);
+    ctx.save(); ctx.translate(60, -96); A(f); ctx.fillStyle = C.gold; ctx.beginPath();
+    ctx.moveTo(-6, -40); ctx.lineTo(18, -40); ctx.lineTo(4, -12); ctx.lineTo(22, -12); ctx.lineTo(-14, 34); ctx.lineTo(-2, 0); ctx.lineTo(-18, 0); ctx.closePath(); ctx.fill(); A(1);
+    ctx.restore();
+  },
+];
+
+/* ---------- data kandungan ---------- */
+const METHODS = [
+  { name: 'Dorsal Slit', tag: 'Kaedah konvensional',
+    konsep: 'Belahan kecil di bahagian atas kulup, kemudian kulup dibuang mengikut lilitan.',
+    alat: 'Set pembedahan asas dan benang jahitan', jahit: ['YA', 'Biasanya benang yang larut sendiri', C.teal],
+    sesuai: 'Kanak-kanak & dewasa; dihuraikan dalam Garis Panduan KKM', plus: 'Teknik mantap yang diajar secara meluas',
+    minus: 'Perlu kemahiran menjahit; masa prosedur lebih panjang' },
+  { name: 'Sleeve Resection', tag: 'Teknik pembedahan',
+    konsep: 'Dua garisan lilitan ditanda; jalur kulit di antara kedua-duanya dibuang.',
+    alat: 'Set pembedahan dan benang jahitan', jahit: ['YA', 'Jahitan di sekeliling luka', C.teal],
+    sesuai: 'Lazimnya remaja dan dewasa', plus: 'Kawalan ketepatan yang baik; hasil kemas',
+    minus: 'Memerlukan kepakaran lebih tinggi dan masa lebih lama' },
+  { name: 'Forceps-Guided', tag: 'Teknik pembedahan menggunakan forceps',
+    konsep: 'Kulup ditarik ke hadapan dan dipegang forceps sebagai panduan sebelum dibuang.',
+    alat: 'Forceps, set pembedahan dan benang jahitan', jahit: ['YA', 'Jahitan di sekeliling luka', C.teal],
+    sesuai: 'Lazimnya remaja dan dewasa (Manual WHO)', plus: 'Langkah ringkas dan konsisten',
+    minus: 'Glans mesti dilindungi; tidak sesuai untuk semua anatomi' },
+  { name: 'Clamp Technique', tag: 'Contoh: SmartKlamp, Alisklamp',
+    konsep: 'Alat pengapit memampatkan kulup untuk mengawal pendarahan dan dibiarkan beberapa hari.',
+    alat: 'Alat clamp pakai buang; saiz mengikut anatomi', jahit: ['BIASANYA TIDAK', 'Luka dirapatkan oleh alat', C.gold],
+    sesuai: 'Kes terpilih selepas pemeriksaan dan pengukuran', plus: 'Tanpa jahitan; masa prosedur singkat',
+    minus: 'Alat dipakai beberapa hari dan ditanggalkan di klinik' },
+  { name: 'Plastibell / Ring', tag: 'Alat berbentuk cincin',
+    konsep: 'Cincin plastik diletak di bawah kulup dan diikat; ia tertanggal sendiri selepas beberapa hari.',
+    alat: 'Cincin Plastibell (pelbagai saiz) dan benang ikatan', jahit: ['TIDAK', 'Tiada jahitan', C.gold],
+    sesuai: 'Lazimnya bayi dan kanak-kanak kecil', plus: 'Tiada jahitan; tiada alat perlu ditanggalkan',
+    minus: 'Cincin boleh tersangkut atau beralih — perlu pemantauan' },
+  { name: 'Sutureless / Tissue Glue', tag: 'Gam tisu perubatan',
+    konsep: 'Gam tisu perubatan merapatkan tepi luka sebagai ganti jahitan.',
+    alat: 'Gam tisu perubatan (contoh: cyanoacrylate)', jahit: ['TIDAK', 'Digantikan dengan gam tisu', C.gold],
+    sesuai: 'Kes terpilih dengan kawalan pendarahan yang baik', plus: 'Tiada benang; tiada jahitan perlu ditanggalkan',
+    minus: 'Tidak sesuai untuk semua kes; tepi luka boleh terbuka' },
+  { name: 'Diathermy', tag: 'Tenaga elektrik — BUKAN laser',
+    konsep: 'Arus elektrik frekuensi tinggi untuk memotong tisu atau mengawal pendarahan.',
+    alat: 'Mesin diathermy dan probe khas', jahit: ['BERGANTUNG', 'Mengikut teknik keseluruhan', C.lilac],
+    sesuai: 'Sebahagian daripada prosedur tertentu', plus: 'Membantu kawalan pendarahan',
+    minus: 'Risiko melecur jika tidak dikendalikan dengan betul' },
+];
+const M0 = 21.4, MD = 5.2;
+
+const SUBS = [
+  [0.6, 4.2, 'Berkhatan merupakan satu amalan yang sangat dekat dengan masyarakat kita.'],
+  [4.2, 7.8, 'Mari kenali kaedah, persediaan dan penjagaan yang betul supaya pengalaman ini lebih selamat dan tenang.'],
+  [8.4, 13.4, 'Berkhatan (circumcision) ialah prosedur membuang kulup, iaitu kulit yang menutupi glans atau kepala zakar.'],
+  [13.4, 18.6, 'Teknik bagi kanak-kanak dan dewasa berbeza, dan pemeriksaan doktor perlu dibuat sebelum prosedur.'],
+  [19.2, 21.4, 'Mari kenali tujuh kaedah berkhatan.'],
+  [21.4, 26.6, 'Dorsal slit: kaedah konvensional. Kulup dibelah di bahagian atas, dibuang, kemudian dijahit.'],
+  [26.6, 31.8, 'Sleeve resection: jalur kulit di antara dua garisan lilitan dibuang, kemudian dijahit.'],
+  [31.8, 37.0, 'Forceps-guided: kulup dipegang dengan forceps sebagai panduan sebelum dibuang dan dijahit.'],
+  [37.0, 42.2, 'Teknik clamp seperti SmartKlamp dan Alisklamp: alat pengapit dipakai beberapa hari, biasanya tanpa jahitan.'],
+  [42.2, 47.4, 'Plastibell: cincin plastik yang tertanggal sendiri selepas beberapa hari, lazimnya untuk bayi dan kanak-kanak kecil.'],
+  [47.4, 52.6, 'Sutureless: gam tisu perubatan menggantikan jahitan untuk merapatkan luka, bagi kes terpilih sahaja.'],
+  [52.6, 57.8, 'Diathermy: arus elektrik untuk memotong atau mengawal pendarahan. Diathermy bukan laser.'],
+  [57.8, 61.0, 'Tiada satu kaedah terbaik untuk semua. Doktor akan menentukan kaedah yang sesuai.'],
+  [61.4, 66.4, 'Sebelum bersunat, dapatkan pemeriksaan doktor dan maklumkan sejarah alahan, masalah pendarahan serta ubat-ubatan.'],
+  [66.4, 71.6, 'Kanak-kanak dengan hypospadias, buried penis atau gangguan pembekuan darah mungkin perlu dinilai pakar di hospital.'],
+  [72.4, 79.6, 'Di klinik: pendaftaran, pemeriksaan akhir, persetujuan penjaga, anestesia, prosedur oleh pengamal terlatih, pemerhatian dan arahan penjagaan.'],
+  [80.4, 85.6, 'Selepas bersunat, ikut arahan klinik, basuh tangan sebelum menyentuh, pakai pakaian longgar dan ambil ubat seperti diarahkan.'],
+  [85.6, 90.6, 'Minum air secukupnya, makan berkhasiat dan elakkan aktiviti lasak. Tempoh pemulihan berbeza bagi setiap anak.'],
+  [91.4, 97.6, 'Protein, vitamin dan air yang cukup menyokong pemulihan, namun tiada makanan yang menyembuhkan luka serta-merta.'],
+  [98.4, 104.0, 'Mitos atau fakta? Tiada kaedah yang pasti tidak sakit, dan setiap prosedur, termasuk yang dipanggil "laser", ada risikonya.'],
+  [104.0, 109.6, 'Tempoh sembuh berbeza, pemeriksaan doktor tetap penting, dan aktiviti lasak perlu ditangguhkan.'],
+  [110.4, 117.6, 'Dapatkan rawatan segera jika berlaku pendarahan berterusan, demam, nanah, bengkak atau sakit yang bertambah, atau sukar membuang air kecil.'],
+  [118.4, 122.6, 'Pastikan prosedur dilakukan oleh pengamal terlatih, melalui pemeriksaan yang betul dan disusuli penjagaan yang sempurna.'],
+  [122.6, 125.4, 'Bersunat dengan ilmu, pulih dengan penjagaan.'],
+];
+
+/* ---------- babak ---------- */
+const SCENES = [
+  { s: 0, e: 8.2, f: [0.01, .5], draw: lt => { // 1 Pembukaan
+      const zoom = lerp(1, 1.32, eInOut(lt / 8.2));
+      ctx.save(); ctx.translate(1060, 560); ctx.scale(zoom, zoom); ctx.translate(-1060 + (zoom - 1) * -40, -560);
+      room(lt, lt / 8.2);
+      const blink = (lt % 3.1) > 2.95 ? 1 : 0;
+      person(820, 930, 1.05, { kind: 'father', shirt: '#2E7D5B', pants: '#26343C', rightArmFree: true, tilt: Math.sin(lt * .8) * .02 });
+      person(1060, 930, 0.72, { kind: 'boy', mood: lt < 5.6 ? 'worried' : 'smile', shirt: '#6FB6F0', blink, tilt: lt < 5.6 ? -0.05 : 0.02 });
+      armTo(905, 470, 1004, 614, '#2E7D5B');
+      // gelembung kata
+      const bk = clamp(Math.min(ap(lt, 1.6, .4), (6.4 - lt) / .4));
+      if (bk > 0) {
+        fillRR(250, 300, 430, 92, 30, '#FFFFFF', bk);
+        ctx.beginPath(); ctx.moveTo(640, 340); ctx.lineTo(640, 380); ctx.lineTo(712, 372); ctx.fill();
+        T('Jangan risau, ayah ada di sini.', 465, 356, { size: 28, weight: 600, color: '#1D2B33', align: 'center', alpha: bk });
+      }
+      ctx.restore();
+      // tajuk
+      const tk = clamp(Math.min(ap(lt, 4.6, .8), 1));
+      if (tk > 0) {
+        A(tk * .78); ctx.fillStyle = '#061723'; ctx.fillRect(0, 0, W, H);
+        T('DOKUMENTARI PENDIDIKAN KESIHATAN', 960, 330, { size: 24, weight: 700, color: C.teal2, ls: 6, align: 'center', alpha: tk });
+        T('PANDUAN LENGKAP', 960, 430 + (1 - tk) * 20, { size: 88, weight: 900, align: 'center', alpha: tk });
+        T('BERKHATAN', 960, 540 + (1 - tk) * 30, { size: 112, weight: 900, color: C.gold, align: 'center', alpha: tk });
+        A(tk); ctx.fillStyle = C.teal; ctx.fillRect(860, 580, 200 * eOut((lt - 5.2) / .8), 5);
+        T('Kenali Kaedah, Persediaan dan Tips Selepas Bersunat', 960, 646, { size: 38, weight: 500, align: 'center', alpha: ap(lt, 5.4) });
+      }
+      vignette(.5); letterbox();
+  } },
+  { s: 8.2, e: 19, draw: lt => { // 2 Apa itu berkhatan
+      header(2, 'Apa Itu Berkhatan?', lt, 'Ilustrasi skematik pendidikan — bukan gambaran sebenar');
+      const sl = 1 - eInOut(prog(lt, 6.4, 8.4)) * .75;
+      schematic(580, 540, 1.1, { sleeve: sl, labels: prog(lt, .8, 2.6) });
+      if (lt > 7) {
+        const k = ap(lt, 7.2);
+        fillRR(300, 826, 520, 60, 30, 'rgba(242,184,75,0.15)', k, 'rgba(242,184,75,0.5)');
+        T('Selepas berkhatan: glans terdedah', 560, 865, { size: 26, weight: 700, color: C.gold, align: 'center', alpha: k });
+      }
+      const cards = [
+        ['DEFINISI', 'Circumcision ialah prosedur membuang kulup yang menutupi glans.'],
+        ['TUJUAN', 'Tuntutan agama dan budaya, kebersihan, atau sebab perubatan seperti fimosis.'],
+        ['KANAK-KANAK vs DEWASA', 'Berbeza dari segi anestesia, teknik yang sesuai dan tempoh pemulihan.'],
+        ['PERIKSA DAHULU', 'Doktor menilai anatomi dan tahap kesihatan sebelum memilih kaedah.'],
+      ];
+      cards.forEach((c, i) => {
+        const k = ap(lt, 1.2 + i * 1.5, .6), y = 290 + i * 150;
+        fillRR(1080 + (1 - k) * 60, y, 720, 130, 22, C.card, k, C.cardLine);
+        A(k); ctx.fillStyle = i === 3 ? C.gold : C.teal; ctx.fillRect(1080 + (1 - k) * 60, y + 20, 6, 90);
+        T(c[0], 1112 + (1 - k) * 60, y + 42, { size: 20, weight: 800, color: i === 3 ? C.gold : C.teal2, ls: 3, alpha: k });
+        P(c[1], 1112 + (1 - k) * 60, y + 82, 660, { size: 27, weight: 500, alpha: k, lh: 34 });
+      });
+  } },
+  { s: 19, e: 61, draw: lt => { // 3 Kaedah
+      const t = lt + 19;
+      header(3, 'Kenali Kaedah Berkhatan', lt, '7 kaedah — setiap satu ada kelebihan, kekangan dan risiko');
+      if (t < M0 + .3) {           // pengenalan: grid nama
+        METHODS.forEach((m, i) => {
+          const k = ap(lt, .3 + i * .2, .5), col = i % 4, row = Math.floor(i / 4);
+          const x = 140 + col * 420 + (row ? 210 : 0), y = 380 + row * 190;
+          fillRR(x, y + (1 - k) * 30, 390, 150, 24, C.card, k, C.cardLine);
+          T(String(i + 1).padStart(2, '0'), x + 28, y + 64 + (1 - k) * 30, { size: 40, weight: 900, color: C.gold, alpha: k });
+          P(m.name, x + 28, y + 108 + (1 - k) * 30, 340, { size: 28, weight: 700, alpha: k });
+        });
+        return;
+      }
+      if (t >= 57.8) {             // penutup kaedah
+        const k = ap(t, 57.9, .6);
+        METHODS.forEach((m, i) => {
+          const col = i % 4, row = Math.floor(i / 4), x = 140 + col * 420 + (row ? 210 : 0), y = 300 + row * 120;
+          fillRR(x, y, 390, 96, 20, C.card, .5 * k, C.cardLine);
+          T(`${i + 1}. ${m.name}`, x + 24, y + 58, { size: 26, weight: 700, alpha: .7 * k });
+        });
+        fillRR(260, 600, 1400, 220, 30, 'rgba(31,181,168,0.12)', k, 'rgba(127,224,214,0.5)');
+        T('Tiada satu kaedah "terbaik" untuk semua.', 960, 690, { size: 50, weight: 800, align: 'center', alpha: k });
+        T('Pilihan bergantung pada umur, anatomi, kesihatan dan penilaian doktor.', 960, 760, { size: 32, weight: 500, color: C.teal2, align: 'center', alpha: ap(t, 58.4) });
+        return;
+      }
+      const i = clamp(Math.floor((t - M0) / MD), 0, 6), mt = t - (M0 + i * MD), m = METHODS[i];
+      const kin = ap(mt, 0, .45), kout = clamp((MD - mt) / .3);
+      const ka = Math.min(kin, i === 6 ? 1 : kout), dx = (1 - kin) * 80;
+      // penunjuk kemajuan
+      for (let j = 0; j < 7; j++) {
+        const on = j === i;
+        fillRR(1180 + j * 88, 158, 76, 40, 20, on ? C.teal : 'rgba(255,255,255,0.08)', 1);
+        T(String(j + 1), 1218 + j * 88, 186, { size: 22, weight: 800, align: 'center', color: on ? '#04202A' : C.mute });
+      }
+      // panel ilustrasi
+      fillRR(140 + dx, 290, 760, 580, 30, 'rgba(255,255,255,0.04)', ka, C.cardLine);
+      T('ILUSTRASI KONSEP', 172 + dx, 334, { size: 18, weight: 700, color: C.mute, ls: 3, alpha: ka });
+      schematic(505 + dx, 620, .88, { sleeve: 1, overlay: OVERLAYS[i], k: prog(mt, .4, 2.6), tipExt: i === 2 ? 20 : 0 });
+      if (i === 6) {
+        fillRR(560 + dx, 770, 300, 56, 28, 'rgba(229,72,77,0.18)', ka, C.red);
+        T('≠ LASER', 710 + dx, 808, { size: 26, weight: 900, color: '#FF8A8E', align: 'center', alpha: ka });
+      }
+      // panel teks
+      const X = 960 + dx;
+      T(String(i + 1).padStart(2, '0'), X, 330, { size: 30, weight: 900, color: C.gold, alpha: ka });
+      T(m.name, X + 60, 332, { size: 46, weight: 800, alpha: ka });
+      T(m.tag, X, 378, { size: 26, weight: 600, color: C.teal2, alpha: ka });
+      const rows = [['KONSEP', m.konsep], ['PERALATAN', m.alat], ['JAHITAN', null], ['SESUAI UNTUK', m.sesuai], ['KELEBIHAN', m.plus], ['KEKANGAN', m.minus]];
+      let y = 430;
+      rows.forEach((r, j) => {
+        const k = Math.min(ka, ap(mt, .25 + j * .18, .4));
+        T(r[0], X, y + 22, { size: 17, weight: 800, color: j === 5 ? '#FF9B8E' : j === 4 ? '#7FE0A6' : C.mute, ls: 3, alpha: k });
+        if (r[1] === null) {
+          font(22, 900); const w = ctx.measureText(m.jahit[0]).width + 36;
+          fillRR(X + 200, y - 4, w, 38, 19, m.jahit[2], k);
+          T(m.jahit[0], X + 218, y + 23, { size: 22, weight: 900, color: '#04202A', alpha: k });
+          T(m.jahit[1], X + 200 + w + 16, y + 24, { size: 26, weight: 500, alpha: k });
+          y += 62;
+        } else {
+          const h = P(r[1], X + 200, y + 24, 660, { size: 26, weight: 500, alpha: k, lh: 33 });
+          y += Math.max(h, 33) + 28;
+        }
+      });
+      T('Setiap kaedah mempunyai risiko. Pemilihan kaedah ditentukan oleh doktor selepas pemeriksaan.', 140, 912,
+        { size: 22, weight: 600, color: C.gold, alpha: ka * .9 });
+  } },
+  { s: 61, e: 72, draw: lt => { // 4 Persediaan
+      header(4, 'Persediaan Sebelum Bersunat', lt, 'Senarai semak untuk ibu bapa');
+      const items = ['Pemeriksaan kesihatan oleh doktor', 'Pemeriksaan anatomi', 'Maklumkan sejarah alahan & masalah pendarahan',
+        'Maklumkan ubat-ubatan yang sedang diambil', 'Ikut arahan makan & minum (jika perlu untuk anestesia)',
+        'Pastikan fasiliti kesihatan berdaftar', 'Pastikan pengamal perubatan berdaftar & terlatih',
+        'Sediakan pakaian yang longgar & selesa', 'Berikan sokongan emosi kepada anak'];
+      items.forEach((it, i) => {
+        const k = ap(lt, .5 + i * .55, .45), y = 300 + i * 66;
+        fillRR(140 + (1 - k) * 40, y, 980, 54, 16, C.card, k, C.cardLine);
+        fillRR(156 + (1 - k) * 40, y + 9, 36, 36, 10, 'rgba(31,181,168,0.18)', k, C.teal);
+        A(k); check(174 + (1 - k) * 40, y + 27, 1, prog(lt, .7 + i * .55, 1.2 + i * .55));
+        T(it, 214 + (1 - k) * 40, y + 37, { size: 26, weight: 500, alpha: k });
+      });
+      const k = ap(lt, 5.4, .6);
+      fillRR(1180, 300, 620, 580, 28, 'rgba(245,165,36,0.10)', k, 'rgba(245,165,36,0.6)');
+      E('🏥', 1250, 370, 60, k);
+      T('PERLU PENILAIAN PAKAR', 1300, 382, { size: 24, weight: 800, color: C.amber, ls: 2, alpha: k });
+      P('Kanak-kanak dengan keadaan berikut mungkin memerlukan penilaian pakar dan prosedur di hospital:', 1220, 450, 540, { size: 26, alpha: k, lh: 34 });
+      ['Hypospadias', 'Buried penis', 'Gangguan pembekuan darah', 'Masalah anatomi tertentu'].forEach((s, i) => {
+        const kk = ap(lt, 6 + i * .4, .4);
+        fillRR(1220, 570 + i * 70, 540, 52, 26, 'rgba(245,165,36,0.18)', kk);
+        T('•  ' + s, 1244, 605 + i * 70, { size: 26, weight: 700, alpha: kk });
+      });
+  } },
+  { s: 72, e: 80, draw: lt => { // 5 Semasa prosedur
+      header(5, 'Apa Yang Berlaku Semasa Prosedur?', lt, 'Gambaran umum di fasiliti kesihatan');
+      const steps = [['📝', 'Pendaftaran pesakit'], ['🩺', 'Pemeriksaan akhir'], ['✍️', 'Penerangan & persetujuan penjaga'],
+        ['🛡️', 'Anestesia mengikut kesesuaian'], ['🧑‍⚕️', 'Prosedur oleh pengamal terlatih'], ['⏱️', 'Pemerhatian selepas prosedur'], ['🏠', 'Arahan penjagaan sebelum pulang']];
+      const x0 = 220, dx = 247, y = 500;
+      const pk = prog(lt, .6, 7.2);
+      A(1); ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + dx * 6, y); ctx.stroke();
+      ctx.strokeStyle = C.teal; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + dx * 6 * pk, y); ctx.stroke();
+      steps.forEach((s, i) => {
+        const k = ap(lt, .5 + i * .9, .5), on = pk * 6 >= i - .05, x = x0 + i * dx;
+        A(k); ctx.fillStyle = on ? '#0E3E4C' : '#0B2533'; ctx.strokeStyle = on ? C.teal : 'rgba(255,255,255,0.2)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.arc(x, y, 72 * (.8 + .2 * k), 0, 7); ctx.fill(); ctx.stroke();
+        E(s[0], x, y + 2, 64, k);
+        T(String(i + 1), x, y - 96, { size: 24, weight: 900, color: C.gold, align: 'center', alpha: k });
+        wrap(s[1], 210, 25, 600).forEach((l, j) => T(l, x, y + 120 + j * 32, { size: 25, weight: 600, align: 'center', alpha: k }));
+      });
+      const k = ap(lt, 1.5);
+      fillRR(260, 760, 1400, 100, 24, 'rgba(255,255,255,0.05)', k, C.cardLine);
+      P('Tutorial pembedahan tidak dipaparkan. Prosedur hanya boleh dilakukan oleh pengamal perubatan terlatih di fasiliti berdaftar.',
+        960, 802, 1320, { size: 25, weight: 500, color: C.mute, align: 'center', alpha: k, lh: 32 });
+  } },
+  { s: 80, e: 91, draw: lt => { // 6 Tips selepas
+      header(6, '8 Tips Penjagaan Selepas Bersunat', lt);
+      const tips = [['📋', 'Jaga kawasan luka mengikut arahan klinik'], ['🧼', 'Basuh tangan sebelum menyentuh kawasan sekitar luka'],
+        ['🩹', 'Ikut arahan doktor tentang balutan & kebersihan'], ['👕', 'Pakai kain atau seluar yang longgar & selesa'],
+        ['💊', 'Ambil ubat tahan sakit mengikut arahan doktor'], ['💧', 'Minum air secukupnya'],
+        ['🍳', 'Ambil makanan berkhasiat & protein yang mencukupi'], ['🚲', 'Elak aktiviti lasak, berbasikal & berenang sehingga dibenarkan doktor']];
+      tips.forEach((tp, i) => {
+        const k = ap(lt, .4 + i * .55, .5), col = i % 4, row = Math.floor(i / 4);
+        const x = 140 + col * 415, y = 270 + row * 290 + (1 - k) * 30;
+        fillRR(x, y, 390, 266, 26, C.card, k, C.cardLine);
+        fillRR(x + 22, y + 22, 44, 44, 22, C.teal, k);
+        T(String(i + 1), x + 44, y + 53, { size: 24, weight: 900, color: '#04202A', align: 'center', alpha: k });
+        E(tp[0], x + 320, y + 70, 70, k);
+        if (i === 7) { A(k); ctx.strokeStyle = C.red; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(x + 320, y + 70, 48, 0, 7);
+          ctx.moveTo(x + 286, y + 36); ctx.lineTo(x + 354, y + 104); ctx.stroke(); }
+        P(tp[1], x + 26, y + 140, 340, { size: 27, weight: 600, alpha: k, lh: 34 });
+      });
+      const k = ap(lt, 5.2);
+      T('Tempoh pemulihan berbeza mengikut teknik dan keadaan pesakit.', 960, 892, { size: 28, weight: 700, color: C.gold, align: 'center', alpha: k });
+  } },
+  { s: 91, e: 98, draw: lt => { // 7 Makanan
+      header(7, 'Makanan Yang Membantu Pemulihan', lt, 'Pemakanan seimbang & hidrasi');
+      const foods = [['🐟', 'Ikan', 'Protein'], ['🍗', 'Ayam', 'Protein'], ['🥚', 'Telur', 'Protein'],
+        ['🥦', 'Sayur-sayuran', 'Vitamin & mineral'], ['🍎', 'Buah-buahan', 'Vitamin & serat'], ['💧', 'Air kosong', 'Hidrasi']];
+      foods.forEach((f, i) => {
+        const k = ap(lt, .3 + i * .35, .6), x = 260 + i * 280, y = 470;
+        const bob = Math.sin(lt * 2 + i) * 10;
+        A(k); const g = ctx.createRadialGradient(x, y + 110, 10, x, y + 110, 130);
+        g.addColorStop(0, 'rgba(127,224,214,0.35)'); g.addColorStop(1, 'rgba(127,224,214,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y + 110, 130, 34, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(x, y + 110, 100, 24, 0, 0, 7); ctx.fill(); ctx.stroke();
+        A(k * .25); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(x, y + 104, 60 - bob, 12, 0, 0, 7); ctx.fill();
+        ctx.save(); ctx.translate(x, y + bob - (1 - k) * 60); ctx.rotate(Math.sin(lt * 1.3 + i) * .06); E(f[0], 0, 0, 130 * (.6 + .4 * k), k); ctx.restore();
+        T(f[1], x, y + 190, { size: 30, weight: 800, align: 'center', alpha: k });
+        T(f[2], x, y + 228, { size: 22, weight: 600, color: C.teal2, align: 'center', alpha: k });
+      });
+      const info = [['PROTEIN', 'Membantu pembinaan semula tisu'], ['VITAMIN & MINERAL', 'Menyokong sistem imun'], ['HIDRASI', 'Menyokong fungsi badan yang normal']];
+      info.forEach((n, i) => {
+        const k = ap(lt, 2.6 + i * .5), x = 140 + i * 556;
+        fillRR(x, 760, 530, 92, 22, C.card, k, C.cardLine);
+        T(n[0], x + 26, 798, { size: 18, weight: 800, color: C.gold, ls: 3, alpha: k });
+        T(n[1], x + 26, 834, { size: 24, weight: 500, alpha: k });
+      });
+      T('Tiada makanan yang boleh menyembuhkan luka secara serta-merta.', 960, 905, { size: 24, weight: 600, color: C.mute, align: 'center', alpha: ap(lt, 4.2) });
+  } },
+  { s: 98, e: 110, draw: lt => { // 8 Mitos vs fakta
+      header(8, 'Mitos vs Fakta', lt);
+      const rows = [['Semua kaedah clamp tidak sakit.', 'Kesakitan bergantung pada anestesia, teknik dan individu.'],
+        ['Kaedah "laser" tidak mempunyai risiko.', 'Setiap prosedur mempunyai risiko tersendiri.'],
+        ['Semua luka sembuh dalam tiga hari.', 'Tempoh pemulihan berbeza mengikut teknik dan individu.'],
+        ['Tidak perlu jumpa doktor jika anak nampak sihat.', 'Pemeriksaan awal penting untuk kenal pasti masalah anatomi & kesihatan.'],
+        ['Boleh terus bermain bola selepas bersunat.', 'Elak aktiviti lasak sehingga luka sembuh & doktor membenarkan.']];
+      T('✕  MITOS', 160, 262, { size: 24, weight: 900, color: '#FF8A8E', ls: 3, alpha: ap(lt, .3) });
+      T('✓  FAKTA', 1000, 262, { size: 24, weight: 900, color: '#7FE0A6', ls: 3, alpha: ap(lt, .3) });
+      rows.forEach((r, i) => {
+        const km = ap(lt, .6 + i * 1.7, .5), kf = ap(lt, 1.3 + i * 1.7, .5), y = 285 + i * 122;
+        fillRR(140, y, 820, 108, 20, 'rgba(229,72,77,0.10)', km, 'rgba(229,72,77,0.45)');
+        const nm = wrap(r[0], 760, 27, 600).length, ym = y + 64 - (nm - 1) * 17;
+        P(r[0], 176, ym, 760, { size: 27, weight: 600, alpha: km * (1 - .35 * kf), lh: 34 });
+        if (kf > 0) { font(27, 600); const lines = wrap(r[0], 760, 27, 600);
+          A(kf); ctx.strokeStyle = 'rgba(255,138,142,0.85)'; ctx.lineWidth = 3;
+          lines.forEach((l, j) => { const w = ctx.measureText(l).width * kf; ctx.beginPath(); ctx.moveTo(176, ym - 10 + j * 34); ctx.lineTo(176 + w, ym - 10 + j * 34); ctx.stroke(); }); }
+        fillRR(980 + (1 - kf) * 40, y, 820, 108, 20, 'rgba(43,182,115,0.12)', kf, 'rgba(43,182,115,0.55)');
+        const nf = wrap(r[1], 760, 27, 600).length;
+        P(r[1], 1016 + (1 - kf) * 40, y + 64 - (nf - 1) * 17, 760, { size: 27, weight: 600, alpha: kf, lh: 34 });
+      });
+  } },
+  { s: 110, e: 118, draw: lt => { // 9 Tanda bahaya
+      // jalur amaran
+      const k0 = ap(lt, .1, .5);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 24, W, 26); ctx.clip(); A(k0);
+      for (let x = -60; x < W + 60; x += 60) { ctx.fillStyle = (x / 60) % 2 ? '#121212' : C.amber;
+        ctx.beginPath(); ctx.moveTo(x + lt * 40 % 120, 24); ctx.lineTo(x + 30 + lt * 40 % 120, 24); ctx.lineTo(x + lt * 40 % 120, 50); ctx.lineTo(x - 30 + lt * 40 % 120, 50); ctx.fill(); }
+      ctx.restore();
+      T('BABAK 09', 140, 210, { size: 22, weight: 700, color: C.amber, ls: 4, alpha: k0 });
+      T('Tanda-Tanda Bahaya', 140, 270, { size: 58, weight: 900, alpha: k0 });
+      T('Dapatkan penilaian perubatan SEGERA jika berlaku:', 140, 318, { size: 28, weight: 600, color: '#FFC9A0', alpha: ap(lt, .5) });
+      const signs = ['Pendarahan yang tidak berhenti', 'Demam', 'Nanah atau bau yang tidak menyenangkan',
+        'Bengkak yang semakin teruk', 'Kesakitan yang semakin kuat', 'Sukar atau tidak dapat membuang air kecil'];
+      signs.forEach((s, i) => {
+        const k = ap(lt, .7 + i * .45, .45), col = i % 3, row = Math.floor(i / 3), x = 140 + col * 555, y = 370 + row * 200;
+        const pulse = .5 + .5 * Math.sin(lt * 5 + i);
+        fillRR(x, y, 530, 176, 24, 'rgba(229,72,77,0.12)', k, `rgba(229,72,77,${.45 + .4 * pulse})`, 3);
+        warnTri(x + 60, y + 88, 1, i % 2 ? C.amber : C.red, k);
+        const ns = wrap(s, 380, 29, 700).length;
+        P(s, x + 120, y + 98 - (ns - 1) * 18, 380, { size: 29, weight: 700, alpha: k, lh: 36 });
+      });
+      const k = ap(lt, 3.8, .6);
+      fillRR(140, 790, 1640, 90, 22, C.amber, k);
+      T('Jangan tunggu sehingga keadaan menjadi serius.', 960, 848, { size: 34, weight: 900, color: '#1A1205', align: 'center', alpha: k });
+  } },
+  { s: 118, e: 125.6, f: [.6, .5], draw: lt => { // 10 Penutup
+      const t = lt;
+      ctx.save(); const z = lerp(1.12, 1, eOut(lt / 7)); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+      room(lt + 50, 1 + lt * .02);
+      person(1310, 930, 0.98, { kind: 'mother', shirt: '#C9708A', scarf: '#F0A9BC' });
+      person(760, 930, 1.05, { kind: 'father', shirt: '#2E7D5B', pants: '#26343C', rightArmFree: true });
+      person(1035, 930, 0.72, { kind: 'boy', mood: 'smile', shirt: '#6FB6F0', tilt: Math.sin(lt * 2) * .03 });
+      armTo(845, 470, 977, 614, '#2E7D5B');
+      ctx.restore();
+      // zarah ceria
+      for (let i = 0; i < 30; i++) {
+        const x = rnd(i) * W, y = (rnd(i + 4) * H - lt * (20 + rnd(i) * 30)) % H;
+        A(.5); ctx.fillStyle = [C.gold, C.teal2, '#F0A9BC'][i % 3]; ctx.beginPath(); ctx.arc(x, (y + H) % H, 4 + rnd(i + 2) * 5, 0, 7); ctx.fill();
+      }
+      vignette(.45);
+      const k1 = ap(lt, .6, .7);
+      A(k1 * .8); ctx.fillStyle = 'rgba(7,27,41,0.85)'; ctx.fillRect(0, 110, W, 120);
+      T('Ilmu, Persediaan dan Penjagaan Menjamin Pengalaman Lebih Selamat.', 960, 186, { size: 42, weight: 800, align: 'center', alpha: k1 });
+      const k2 = ap(lt, 4.4, .8);
+      if (k2 > 0) {
+        A(k2 * .75); ctx.fillStyle = '#071B29'; ctx.fillRect(0, 0, W, H);
+        T('BERSUNAT DENGAN ILMU,', 960, 470, { size: 86, weight: 900, align: 'center', alpha: k2 });
+        T('PULIH DENGAN PENJAGAAN.', 960, 580, { size: 86, weight: 900, color: C.gold, align: 'center', alpha: ap(lt, 4.9, .8) });
+        A(k2); ctx.fillStyle = C.teal; ctx.fillRect(860, 630, 200 * eOut((lt - 5.2) / 1), 6);
+      }
+      letterbox();
+  } },
+  { s: 125.6, e: DURATION, f: [.5, .8], draw: lt => { // Rujukan
+      T('SUMBER RUJUKAN', 140, 200, { size: 24, weight: 800, color: C.teal, ls: 5, alpha: ap(lt, .1) });
+      const refs = ['Kementerian Kesihatan Malaysia (KKM) — Garis Panduan Berkhatan Teknik Dorsal Slit.',
+        'World Health Organization (WHO) — Manual for Male Circumcision under Local Anaesthesia.',
+        'NHS (United Kingdom) — Circumcision in boys.',
+        'Cambridge University Hospitals NHS Foundation Trust — Circumcision in boys (maklumat pesakit).'];
+      refs.forEach((r, i) => {
+        const k = ap(lt, .3 + i * .3);
+        T(String(i + 1) + '.', 140, 290 + i * 84, { size: 32, weight: 900, color: C.gold, alpha: k });
+        T(r, 190, 290 + i * 84, { size: 32, weight: 500, alpha: k });
+      });
+      const k = ap(lt, 1.6);
+      fillRR(140, 680, 1640, 150, 24, C.card, k, C.cardLine);
+      P('Video ini bertujuan pendidikan dan tidak menggantikan nasihat doktor. Sila rujuk pengamal perubatan berdaftar untuk penilaian dan keputusan rawatan anak anda.',
+        176, 738, 1560, { size: 30, weight: 500, color: C.mute, alpha: k, lh: 40 });
+  } },
+];
+
+function subtitles(t) {
+  const s = SUBS.find(x => t >= x[0] && t < x[1]); if (!s) return;
+  const k = clamp(Math.min((t - s[0]) / .2, (s[1] - t) / .2));
+  const lines = wrap(s[2], 1500, 36, 600); const lh = 46, h = lines.length * lh + 26;
+  font(36, 600); const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 60;
+  const y = 1046 - h;
+  BASE = 1; fillRR(960 - w / 2, y, w, h, 16, 'rgba(0,0,0,0.62)', k);
+  lines.forEach((l, i) => T(l, 960, y + 13 + lh * .78 + i * lh, { size: 36, weight: 600, align: 'center', alpha: k }));
+}
+
+function render(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.setLineDash([]);
+  background(t);
+  for (const sc of SCENES) {
+    if (t < sc.s || t >= sc.e) continue;
+    const [fi, fo] = sc.f || [.45, .45];
+    BASE = clamp(Math.min((t - sc.s) / fi, (sc.e - t) / fo));
+    ctx.save(); sc.draw(t - sc.s); ctx.restore();
+  }
+  BASE = 1;
+  brand(t);
+  subtitles(t);
+  A(1); ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.fillRect(0, H - 5, W, 5);
+  ctx.fillStyle = C.teal; ctx.fillRect(0, H - 5, W * t / DURATION, 5);
+  A(1);
+}
+
+window.render = render; window.DURATION = DURATION; window.SUBS = SUBS;
+window.ready = (async () => {
+  const fams = ['400', '500', '600', '700', '800', '900'].map(w => document.fonts.load(`${w} 40px "Inter"`));
+  fams.push(document.fonts.load('40px "Noto Color Emoji"', '🐟🍗🥚🥦🍎💧📝🩺✍️🛡️🧑‍⚕️⏱️🏠📋🧼🩹👕💊🍳🚲🏥'));
+  await Promise.all(fams); render(0); return true;
+})();
+</script>
+</body>
+</html>
