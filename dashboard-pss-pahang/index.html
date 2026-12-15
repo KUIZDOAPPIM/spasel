@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Pusat Sumber Sekolah Negeri Pahang</title>
+<meta name="claude:search" content="Dashboard Pusat Sumber Sekolah Negeri Pahang dengan tema hitam putih. Lima aspek A hingga E dan 21 item bukti, setiap satu memaut ke Fail PSS bahagiannya di Google Docs. Ada carian item, statistik kelengkapan dan bahan sokongan divider serta tulang fail.">
+<meta name="description" content="Dashboard Pusat Sumber Sekolah (PSS) Negeri Pahang: 5 aspek, 21 item bukti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kayu-gelap:#0a0a0a;
+  --kayu:#141414;
+  --kayu-sederhana:#262626;
+  --kayu-cerah:#3a3a3a;
+  --emas:#e6e6e6;
+  --emas-cerah:#ffffff;
+  --emas-gelap:#8a8a8a;
+  --krim:#fafafa;
+  --krim-2:#eeeeee;
+  --teks:#111111;
+  --teks-lembut:#5c5c5c;
+  --bayang:0 10px 30px rgba(0,0,0,.22);
+  --jejari:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--teks);
+  background:
+    radial-gradient(ellipse at top, rgba(179,179,179,.10), transparent 60%),
+    repeating-linear-gradient(92deg, rgba(255,255,255,.015) 0 2px, transparent 2px 9px),
+    linear-gradient(180deg,#eeeeee,#e3e3e3);
+  min-height:100vh;
+  line-height:1.55;
+}
+a{color:inherit}
+.serif{font-family:"Cinzel",Georgia,"Times New Roman",serif}
+
+/* ---------- Bar atas ---------- */
+.bar{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,#111111,#1c1c1c);
+  border-bottom:2px solid var(--emas-gelap);
+  box-shadow:0 4px 18px rgba(0,0,0,.35);
+}
+.bar-dalam{max-width:1200px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
+.jenama{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--emas-cerah);font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.jenama svg{width:30px;height:30px;flex:none}
+.jenama span{font-family:"Cinzel",serif;font-size:15px}
+.nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.nav a{
+  text-decoration:none;color:#e0e0e0;font-size:13px;font-weight:500;letter-spacing:.04em;
+  padding:7px 12px;border-radius:999px;border:1px solid transparent;transition:.2s;
+}
+.nav a:hover{border-color:rgba(179,179,179,.5);color:#ffffff}
+.nav a.aktif{background:linear-gradient(180deg,var(--emas-cerah),var(--emas));color:var(--kayu-gelap);font-weight:600}
+.menu-btn{display:none;margin-left:auto;background:none;border:1px solid rgba(179,179,179,.6);color:var(--emas-cerah);border-radius:10px;padding:6px 10px;font-size:18px;cursor:pointer}
+
+/* ---------- Hero / perpustakaan ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#ffffff;text-align:center;
+  padding:70px 20px 80px;
+  background:var(--kayu-gelap);
+}
+.hero.kecil{padding:44px 20px 52px}
+.rak{
+  position:absolute;inset:0;
+  background:
+    /* papan rak */
+    repeating-linear-gradient(180deg, transparent 0 92px, #242424 92px 100px, #474747 100px 104px, #161616 104px 110px),
+    /* buku */
+    repeating-linear-gradient(90deg,
+      #3a3a3a 0 14px,#404040 14px 24px,#7c7c7c 24px 31px,#353535 31px 45px,#4e4e4e 45px 53px,
+      #353535 53px 66px,#9d9d9d 66px 71px,#2f2f2f 71px 85px,#434343 85px 93px,#696969 93px 106px,
+      #161616 106px 110px);
+  background-size:100% 110px, 110px 110px;
+  opacity:.55;
+  filter:saturate(.9);
+}
+.hero::before{ /* cahaya lampu */
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 0%, rgba(217,217,217,.55), transparent 70%),
+    radial-gradient(ellipse 30% 30% at 15% 10%, rgba(217,217,217,.25), transparent 70%),
+    radial-gradient(ellipse 30% 30% at 85% 10%, rgba(217,217,217,.25), transparent 70%),
+    linear-gradient(180deg, rgba(11,11,11,.35), rgba(11,11,11,.75));
+}
+.hero::after{ /* lantai kayu */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:46px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 1px, transparent 1px 120px),
+    linear-gradient(180deg,#6f6f6f,#474747);
+  box-shadow:0 -6px 18px rgba(0,0,0,.4) inset;
+}
+.hero-isi{position:relative;z-index:2;max-width:980px;margin:auto}
+.lambang{
+  width:118px;height:118px;margin:0 auto 22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f5f5f5,var(--emas) 45%,var(--emas-gelap));
+  display:grid;place-items:center;
+  box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 40px rgba(213,213,213,.65),var(--bayang);
+}
+.hero.kecil .lambang{width:78px;height:78px;margin-bottom:16px}
+.lambang svg{width:58%;height:58%}
+.panel{
+  display:inline-block;
+  background:linear-gradient(180deg,rgba(40,40,40,.82),rgba(27,27,27,.88));
+  border:1px solid rgba(217,217,217,.55);
+  border-radius:14px;padding:26px 38px 24px;
+  box-shadow:var(--bayang);backdrop-filter:blur(2px);
+}
+.hero .atas{font-size:12px;letter-spacing:.32em;color:var(--emas-cerah);font-weight:500;text-transform:uppercase}
+.hero h1{
+  font-family:"Cinzel",serif;font-weight:800;letter-spacing:.06em;
+  font-size:clamp(26px,5vw,52px);line-height:1.15;margin-top:6px;
+  background:linear-gradient(180deg,#ffffff 10%,var(--emas-cerah) 60%,var(--emas));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 2px 0 rgba(0,0,0,.08);
+}
+.hero.kecil h1{font-size:clamp(24px,4vw,38px)}
+.pemisah{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto}
+.pemisah i{display:block;height:1px;width:90px;background:linear-gradient(90deg,transparent,var(--emas-cerah))}
+.pemisah i:last-child{transform:scaleX(-1)}
+.pemisah b{width:9px;height:9px;background:var(--emas-cerah);transform:rotate(45deg)}
+.moto{font-size:clamp(13px,2vw,17px);letter-spacing:.12em;font-weight:500;color:#eaeaea}
+
+/* ---------- Kandungan ---------- */
+main{max-width:1200px;margin:auto;padding:0 20px 60px}
+.statistik{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin-top:-34px;position:relative;z-index:5;
+}
+.stat{
+  background:linear-gradient(180deg,#fafafa,var(--krim-2));
+  border:1px solid rgba(124,124,124,.35);border-radius:var(--jejari);
+  padding:16px 18px;box-shadow:var(--bayang);text-align:center;
+}
+.stat b{display:block;font-family:"Cinzel",serif;font-size:30px;color:var(--kayu-sederhana);line-height:1.1}
+.stat span{font-size:12.5px;color:var(--teks-lembut);letter-spacing:.05em;text-transform:uppercase}
+
+.tajuk-seksyen{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:46px 0 18px;flex-wrap:wrap}
+.tajuk-seksyen h2{font-family:"Cinzel",serif;font-size:26px;color:var(--kayu);letter-spacing:.04em}
+.tajuk-seksyen p{color:var(--teks-lembut);font-size:14px}
+
+.cari{position:relative;min-width:min(340px,100%)}
+.cari input{
+  width:100%;padding:11px 14px 11px 40px;border-radius:999px;font:inherit;font-size:14px;
+  border:1px solid rgba(71,71,71,.35);background:#fafafa;color:var(--teks);outline:none;
+  box-shadow:0 2px 8px rgba(37,37,37,.08) inset;
+}
+.cari input:focus{border-color:var(--emas-gelap);box-shadow:0 0 0 3px rgba(179,179,179,.3)}
+.cari svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--teks-lembut)}
+
+/* kad aspek */
+.grid-aspek{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.kad-aspek{
+  position:relative;display:flex;flex-direction:column;text-decoration:none;
+  border-radius:var(--jejari);overflow:hidden;background:#fafafa;
+  border:1px solid rgba(124,124,124,.35);box-shadow:var(--bayang);
+  transition:transform .25s, box-shadow .25s;
+}
+.kad-aspek:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(18,18,18,.35)}
+.kad-kepala{
+  position:relative;padding:22px 22px 18px;color:#ffffff;
+  background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.10) 0 2px, transparent 2px 7px),
+    linear-gradient(135deg,var(--kayu-sederhana),var(--kayu-gelap));
+  display:flex;gap:16px;align-items:center;
+}
+.huruf{
+  flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;
+  font-family:"Cinzel",serif;font-weight:800;font-size:30px;color:var(--kayu-gelap);
+  background:linear-gradient(160deg,var(--emas-cerah),var(--emas) 55%,var(--emas-gelap));
+  box-shadow:0 4px 14px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.kad-kepala h3{font-family:"Cinzel",serif;font-size:20px;letter-spacing:.05em;color:var(--emas-cerah)}
+.kad-kepala small{font-size:12.5px;color:#dedede;letter-spacing:.06em}
+.kad-badan{padding:16px 22px 20px;flex:1;display:flex;flex-direction:column}
+.kad-badan ul{list-style:none;display:grid;gap:7px;margin-bottom:16px}
+.kad-badan li{font-size:13.5px;color:var(--teks);display:flex;gap:10px;align-items:baseline}
+.kad-badan li em{font-style:normal;font-weight:600;color:var(--emas-gelap);min-width:30px;font-size:12.5px}
+.kad-kaki{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar-kemajuan{flex:1;height:8px;border-radius:99px;background:rgba(71,71,71,.15);overflow:hidden}
+.bar-kemajuan i{display:block;height:100%;background:linear-gradient(90deg,var(--emas-gelap),var(--emas-cerah));border-radius:99px}
+.kad-kaki span{font-size:12px;color:var(--teks-lembut);white-space:nowrap}
+.masuk{font-size:13px;font-weight:600;color:var(--kayu-sederhana);white-space:nowrap}
+
+/* item */
+.grid-item{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.item{
+  position:relative;display:flex;flex-direction:column;gap:12px;
+  background:linear-gradient(180deg,#fcfcfc,var(--krim));
+  border:1px solid rgba(124,124,124,.35);border-left:6px solid var(--kayu-gelap);
+  border-radius:14px;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(18,18,18,.14);
+  transition:transform .2s, box-shadow .2s;
+}
+.item:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(18,18,18,.22)}
+.item .kod{
+  align-self:flex-start;font-family:"Cinzel",serif;font-weight:700;font-size:13px;letter-spacing:.06em;
+  color:var(--emas-cerah);background:linear-gradient(135deg,var(--kayu-sederhana),var(--kayu-gelap));
+  padding:4px 11px;border-radius:8px;
+}
+.item h4{font-size:15.5px;font-weight:600;line-height:1.35;color:var(--kayu-gelap)}
+.item .aspek-label{font-size:11.5px;color:var(--teks-lembut);letter-spacing:.05em;text-transform:uppercase}
+.butang{
+  margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:10px;
+  background:linear-gradient(180deg,var(--emas-cerah),var(--emas));color:var(--kayu-gelap);
+  border:1px solid var(--emas-gelap);transition:filter .2s;
+}
+.butang:hover{filter:brightness(1.06)}
+.butang svg{width:16px;height:16px}
+.butang.kosong{background:transparent;border:1px dashed rgba(71,71,71,.45);color:var(--teks-lembut);font-weight:500;cursor:default}
+
+.nav-aspek{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
+.nav-aspek a{
+  text-decoration:none;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;
+  background:linear-gradient(135deg,var(--kayu-sederhana),var(--kayu-gelap));color:var(--emas-cerah);
+  font-size:14px;font-weight:500;box-shadow:var(--bayang);
+}
+.nav-aspek a:hover{filter:brightness(1.12)}
+.tiada{grid-column:1/-1;text-align:center;padding:40px;color:var(--teks-lembut)}
+
+footer{
+  background:linear-gradient(180deg,#1c1c1c,#0f0f0f);color:#d4d4d4;text-align:center;
+  padding:26px 20px;font-size:13px;border-top:2px solid var(--emas-gelap)
+}
+footer .kredit{display:inline-block;margin-top:8px;font-size:12.5px;letter-spacing:.06em;opacity:.85}
+footer .kredit strong{color:#fff}
+footer b{color:var(--emas-cerah);font-family:"Cinzel",serif;letter-spacing:.08em}
+
+.muncul{animation:muncul .45s ease both}
+@keyframes muncul{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#161616;padding:10px 16px 16px;border-bottom:2px solid var(--emas-gelap)}
+  .nav.buka{display:flex}
+  .nav a{border-radius:10px}
+  .statistik{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:480px){
+  .panel{padding:20px 18px}
+  .hero{padding:48px 14px 70px}
+  .jenama span{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-dalam">
+    <a class="jenama" href="#home" aria-label="Laman utama">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffffff"/><path d="M8 10.5c3-.8 5.6-.4 8 1.2v11c-2.4-1.6-5-2-8-1.2zM24 10.5c-3-.8-5.6-.4-8 1.2v11c2.4-1.6 5-2 8-1.2z" fill="#0a0a0a"/></svg>
+      <span>DASHBOARD PUSAT SUMBER</span>
+    </a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Navigasi utama"></nav>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="rak" aria-hidden="true"></div>
+  <div class="hero-isi">
+    <div class="lambang" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><path d="M10 18c8-2.4 15-1.4 22 3v30c-7-4.4-14-5.4-22-3z" fill="#0a0a0a"/><path d="M54 18c-8-2.4-15-1.4-22 3v30c7-4.4 14-5.4 22-3z" fill="#2b2b2b"/><path d="M32 21v30" stroke="#ffffff" stroke-width="1.6"/><path d="M15 26c4-.8 8-.4 12 1.5M15 32c4-.8 8-.4 12 1.5M37 27.5c4-1.9 8-2.3 12-1.5M37 33.5c4-1.9 8-2.3 12-1.5" stroke="#ffffff" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M32 6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#0a0a0a"/></svg>
+    </div>
+    <div class="panel">
+      <div class="atas" id="hero-atas">Guru Perpustakaan dan Media Negeri Pahang</div>
+      <h1 id="hero-tajuk">PUSAT SUMBER NEGERI PAHANG</h1>
+      <div class="pemisah" aria-hidden="true"><i></i><b></b><i></i></div>
+      <div class="moto" id="hero-moto">PENDIDIKAN BERKUALITI, INSAN TERDIDIK, NEGARA SEJAHTERA</div>
+    </div>
+  </div>
+</section>
+
+<main id="kandungan"></main>
+
+<footer>
+  <b>DASHBOARD PUSAT SUMBER</b><br>
+  Guru Perpustakaan dan Media Negeri Pahang<br>
+  <span class="kredit">Dibina oleh <strong>Cikgu Syazone</strong></span>
+</footer>
+
+<script>
+/* =====================================================================
+   DATA DASHBOARD
+   "fail"   : fail Google Docs bagi setiap bahagian (A hingga E), dari folder
+              Google Drive "SISTEM FAIL ABCDE".
+   "pautan" : (pilihan) pautan khusus bagi satu item. Jika kosong, butang
+              item akan membuka fail bahagiannya.
+   ===================================================================== */
+const ASPEK = [
+  { huruf:"A", id:"a-dokumen", nama:"DOKUMEN",
+    fail:"https://docs.google.com/document/d/1QcG25xMqxE6Yg2A1m1LauLKyHNVmsc1tqjOnVJKoIZQ/edit?usp=sharing",
+    item:[
+      { kod:"A.1", nama:"STRUKTUR ORGANISASI PUSAT SUMBER", pautan:"" },
+      { kod:"A.2", nama:"FAIL DAN REKOD PUSAT SUMBER", pautan:"" },
+      { kod:"A.3", nama:"PENGURUSAN KOLEKSI", pautan:"" },
+      { kod:"A.4", nama:"JADUAL WAKTU", pautan:"" },
+      { kod:"A.5", nama:"KEWANGAN PUSAT SUMBER", pautan:"" }
+    ]},
+  { huruf:"B", id:"b-kemudahan", nama:"KEMUDAHAN",
+    fail:"https://docs.google.com/document/d/1VJ6KlqqwuCSu5CsD3RKGwCWoBgqa17hvsauJnmo-9KU/edit?usp=sharing",
+    item:[
+      { kod:"B.1", nama:"PUSAT SUMBER ABAD KE-21 / CEMERLANG", pautan:"" },
+      { kod:"B.2", nama:"KEMUDAHAN RUANG TAMBAHAN", pautan:"" },
+      { kod:"B.3", nama:"KEMUDAHAN TAMBAHAN", pautan:"" },
+      { kod:"B.4", nama:"FIZIKAL PUSAT SUMBER", pautan:"" }
+    ]},
+  { huruf:"C", id:"c-bahan-dan-peralatan", nama:"BAHAN DAN PERALATAN",
+    fail:"https://docs.google.com/document/d/18cqeGIklaTsWcGyVmIJta9L1ieJmDm3NzlWwuMD2XUA/edit?usp=sharing",
+    item:[
+      { kod:"C.1", nama:"PENGURUSAN BAHAN", pautan:"" },
+      { kod:"C.2", nama:"PEMINJAMAN BAHAN BACAAN", pautan:"" },
+      { kod:"C.3", nama:"PERALATAN ELEKTRONIK", pautan:"" }
+    ]},
+  { huruf:"D", id:"d-program", nama:"PROGRAM",
+    fail:"https://docs.google.com/document/d/1H3J1wArgGqijeayKtF5xUYgckcC4xplPlxlSzbHoucQ/edit?usp=sharing",
+    item:[
+      { kod:"D.1", nama:"NILAM", pautan:"" },
+      { kod:"D.2", nama:"PROGRAM GALAKKAN MEMBACA", pautan:"" },
+      { kod:"D.3", nama:"PENGIKTIRAFAN NILAM", pautan:"" },
+      { kod:"D.4", nama:"LITERASI MAKLUMAT", pautan:"" },
+      { kod:"D.5", nama:"AKTIVITI GALAK GUNA PUSAT SUMBER", pautan:"" },
+      { kod:"D.6", nama:"KOMPETENSI GALAK GUNA", pautan:"" },
+      { kod:"D.7", nama:"PROGRAM INISIATIF SEKOLAH", pautan:"" }
+    ]},
+  { huruf:"E", id:"e-kriteria-khusus", nama:"KRITERIA KHUSUS",
+    fail:"https://docs.google.com/document/d/1PQCU6fGGihnPtXUMFQ_0BAGlI2SHFKy6Snm9dGP9JXM/edit?usp=sharing",
+    item:[
+      { kod:"E.1", nama:"CIRI-CIRI KEISTIMEWAAN", pautan:"" },
+      { kod:"E.2", nama:"INISIATIF DIGITAL", pautan:"" }
+    ]}
+];
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const semuaItem = ASPEK.flatMap(a => a.item.map(i => ({...i, aspek:a})));
+const pautanItem = i => (i.pautan && i.pautan.trim()) || (i.aspek && i.aspek.fail) || '';
+const P = id => `https://docs.google.com/presentation/d/${id}/edit?usp=sharing`;
+const FOLDER = "https://drive.google.com/drive/folders/11Y5UHkZZodLKDhrFE9y4YzrYBzg16kz0?usp=sharing";
+const BAHAN = [
+  { nama:"Divider Asal Fail A-E", pautan:P("19IcMRTZ-5yMqiu8xLQZZ0u3B61jddiDsFwm__iUbIS0") },
+  { nama:"Design 1 Divider Fail A-E", pautan:P("1vjzumQAL9E5c-f-n3DIAPdFCO1832Q9vGcaLy6w4774") },
+  { nama:"Design 1 Divider Fail A-E (salinan 2)", pautan:P("1fkjLJLIrLw7Rn6QJKd283Sru_u3-yfqApWrNAMdPSek") },
+  { nama:"Design 2 Divider Fail A-E", pautan:P("1Pbc5eFLDX2_x-NbV4fGjRJCDxYh4HaNGH0K7byuedFU") },
+  { nama:"Design 3 Divider Fail A-E", pautan:P("16xD0XnZHypSXYwNsQ-UlAeZXJnKSk23E5V7TlNDnhx0") },
+  { nama:"Design 4 Divider Fail A-E", pautan:P("10oEUhZELvjXdsoXVYzEIOZXLhQnrZiCWG9mUOOXlo70") },
+  { nama:"Design 5 Divider Fail A-E", pautan:P("1skFdE0f8Emj3Jtky2Co0-Jg7QL5V57B-6h0LgiCv7wM") },
+  { nama:"Tulang Fail PSS Design 1", pautan:P("1zVZCRDh0AZOy6s4cqVe54XHeu6-OpzXs7c5ZtFRQH24") },
+  { nama:"Tulang Fail Design 2 - 5", pautan:P("19zLQ4_-5NY4c5qZkOL_sMxPdGFFLzSjx5cZ7693XmpM") }
+];
+const ikonPautan = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>';
+
+function binaNav(aktif){
+  const nav = $('.nav');
+  nav.innerHTML = `<a href="#home" class="${aktif==='home'?'aktif':''}">Utama</a>` +
+    ASPEK.map(a => `<a href="#${a.id}" class="${aktif===a.id?'aktif':''}">${a.huruf} ${esc(a.nama)}</a>`).join('');
+}
+
+function kadItem(i, tunjukAspek){
+  const url = pautanItem(i), khusus = i.pautan && i.pautan.trim();
+  return `<article class="item muncul">
+    <span class="kod">${esc(i.kod)}</span>
+    ${tunjukAspek ? `<span class="aspek-label">${esc(i.aspek.huruf)} · ${esc(i.aspek.nama)}</span>` : ''}
+    <h4>${esc(i.nama)}</h4>
+    ${url
+      ? `<a class="butang" href="${esc(url)}" target="_blank" rel="noopener">${ikonPautan} ${khusus ? 'Buka bukti' : 'Buka Fail Bahagian '+esc(i.aspek.huruf)}</a>`
+      : `<span class="butang kosong">Pautan belum ditetapkan</span>`}
+  </article>`;
+}
+
+function setHero(atas, tajuk, moto, kecil){
+  $('#hero-atas').textContent = atas;
+  $('#hero-tajuk').textContent = tajuk;
+  $('#hero-moto').textContent = moto;
+  $('#hero').classList.toggle('kecil', !!kecil);
+}
+
+function paparUtama(){
+  setHero('Guru Perpustakaan dan Media Negeri Pahang','PUSAT SUMBER NEGERI PAHANG','PENDIDIKAN BERKUALITI, INSAN TERDIDIK, NEGARA SEJAHTERA',false);
+  document.title = 'Dashboard Pusat Sumber Sekolah Negeri Pahang';
+  const berpautan = semuaItem.filter(i => pautanItem(i)).length;
+  $('#kandungan').innerHTML = `
+    <div class="statistik muncul">
+      <div class="stat"><b>${ASPEK.length}</b><span>Aspek</span></div>
+      <div class="stat"><b>${semuaItem.length}</b><span>Item bukti</span></div>
+      <div class="stat"><b>${berpautan}</b><span>Item berpautan</span></div>
+      <div class="stat"><b>${Math.round(berpautan/semuaItem.length*100)}%</b><span>Kelengkapan</span></div>
+    </div>
+
+    <div class="tajuk-seksyen">
+      <div><h2>Aspek Penilaian</h2><p>Pilih aspek untuk melihat item dan bukti Pusat Sumber Sekolah.</p></div>
+      <label class="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="cari" type="search" placeholder="Cari item, cth: NILAM" aria-label="Cari item"></label>
+    </div>
+
+    <div id="hasil-cari" class="grid-item" hidden></div>
+
+    <div class="grid-aspek" id="grid-aspek">
+      ${ASPEK.map(a => {
+        const n = a.item.filter(i => pautanItem({...i,aspek:a})).length;
+        return `<a class="kad-aspek muncul" href="#${a.id}">
+          <div class="kad-kepala"><div class="huruf">${a.huruf}</div>
+            <div><h3>${esc(a.nama)}</h3><small>${a.item.length} ITEM</small></div></div>
+          <div class="kad-badan">
+            <ul>${a.item.map(i => `<li><em>${esc(i.kod)}</em>${esc(i.nama)}</li>`).join('')}</ul>
+            <div class="kad-kaki">
+              <div class="bar-kemajuan" title="${n} daripada ${a.item.length} item berpautan"><i style="width:${n/a.item.length*100}%"></i></div>
+              <span>${n}/${a.item.length}</span>
+              <span class="masuk">Lihat &rsaquo;</span>
+            </div>
+          </div></a>`;
+      }).join('')}
+    </div>
+
+    <div class="tajuk-seksyen">
+      <div><h2>Bahan Sokongan</h2><p>Divider dan tulang fail untuk Fail PSS A hingga E.</p></div>
+      <a class="butang" style="margin:0" href="${FOLDER}" target="_blank" rel="noopener">${ikonPautan} Buka folder Google Drive</a>
+    </div>
+    <div class="grid-item">
+      ${BAHAN.map(b => `<article class="item muncul"><span class="kod">${b.nama.startsWith('Tulang') ? 'TULANG FAIL' : 'DIVIDER'}</span>
+        <h4>${esc(b.nama)}</h4>
+        <a class="butang" href="${esc(b.pautan)}" target="_blank" rel="noopener">${ikonPautan} Buka slaid</a></article>`).join('')}
+    </div>`;
+
+  $('#cari').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    const hasil = $('#hasil-cari'), grid = $('#grid-aspek');
+    if(!q){ hasil.hidden = true; grid.hidden = false; return; }
+    const padan = semuaItem.filter(i => (i.kod+' '+i.nama+' '+i.aspek.nama).toLowerCase().includes(q));
+    hasil.innerHTML = padan.length ? padan.map(i => kadItem(i,true)).join('') : '<p class="tiada">Tiada item sepadan.</p>';
+    hasil.hidden = false; grid.hidden = true;
+  });
+}
+
+function paparAspek(a){
+  const idx = ASPEK.indexOf(a);
+  const sebelum = ASPEK[idx-1], selepas = ASPEK[idx+1];
+  setHero('Pusat Sumber Negeri Pahang', `${a.huruf}. ${a.nama}`, `${a.item.length} ITEM`, true);
+  document.title = `${a.huruf} ${a.nama} · Dashboard Pusat Sumber`;
+  $('#kandungan').innerHTML = `
+    <div class="tajuk-seksyen">
+      <div><h2>${a.huruf}. ${esc(a.nama)}</h2><p>Senarai item bagi aspek ${a.huruf}. Semua bukti disimpan dalam Fail PSS Bahagian ${a.huruf}.</p></div>
+      ${a.fail ? `<a class="butang" style="margin:0" href="${esc(a.fail)}" target="_blank" rel="noopener">${ikonPautan} Buka Fail PSS Bahagian ${a.huruf}</a>` : ''}
+    </div>
+    <div class="grid-item">${a.item.map(i => kadItem({...i,aspek:a},false)).join('')}</div>
+    <div class="nav-aspek">
+      ${sebelum ? `<a href="#${sebelum.id}">&lsaquo; ${sebelum.huruf} ${esc(sebelum.nama)}</a>` : `<a href="#home">&lsaquo; Utama</a>`}
+      ${selepas ? `<a href="#${selepas.id}">${selepas.huruf} ${esc(selepas.nama)} &rsaquo;</a>` : `<a href="#home">Utama &rsaquo;</a>`}
+    </div>`;
+}
+
+function laluan(){
+  const h = location.hash.slice(1) || 'home';
+  const a = ASPEK.find(x => x.id === h || x.huruf.toLowerCase() === h.toLowerCase());
+  if(a){ paparAspek(a); binaNav(a.id); } else { paparUtama(); binaNav('home'); }
+  $('.nav').classList.remove('buka');
+  $('.menu-btn').setAttribute('aria-expanded','false');
+  if(h !== 'home' && h) window.scrollTo({top:0});
+}
+
+$('.menu-btn').addEventListener('click', () => {
+  const buka = $('.nav').classList.toggle('buka');
+  $('.menu-btn').setAttribute('aria-expanded', String(buka));
+});
+window.addEventListener('hashchange', laluan);
+laluan();
+</script>
+</body>
+</html>
