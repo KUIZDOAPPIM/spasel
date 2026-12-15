@@ -227,6 +227,8 @@ footer{
   background:linear-gradient(180deg,#1c1c1c,#0f0f0f);color:#d4d4d4;text-align:center;
   padding:26px 20px;font-size:13px;border-top:2px solid var(--emas-gelap)
 }
+footer .kredit{display:inline-block;margin-top:8px;font-size:12.5px;letter-spacing:.06em;opacity:.85}
+footer .kredit strong{color:#fff}
 footer b{color:var(--emas-cerah);font-family:"Cinzel",serif;letter-spacing:.08em}
 
 .muncul{animation:muncul .45s ease both}
@@ -267,7 +269,7 @@ footer b{color:var(--emas-cerah);font-family:"Cinzel",serif;letter-spacing:.08em
       <svg viewBox="0 0 64 64"><path d="M10 18c8-2.4 15-1.4 22 3v30c-7-4.4-14-5.4-22-3z" fill="#0a0a0a"/><path d="M54 18c-8-2.4-15-1.4-22 3v30c7-4.4 14-5.4 22-3z" fill="#2b2b2b"/><path d="M32 21v30" stroke="#ffffff" stroke-width="1.6"/><path d="M15 26c4-.8 8-.4 12 1.5M15 32c4-.8 8-.4 12 1.5M37 27.5c4-1.9 8-2.3 12-1.5M37 33.5c4-1.9 8-2.3 12-1.5" stroke="#ffffff" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M32 6l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#0a0a0a"/></svg>
     </div>
     <div class="panel">
-      <div class="atas" id="hero-atas">Jabatan Pendidikan Negeri Pahang</div>
+      <div class="atas" id="hero-atas">Guru Perpustakaan dan Media Negeri Pahang</div>
       <h1 id="hero-tajuk">PUSAT SUMBER NEGERI PAHANG</h1>
       <div class="pemisah" aria-hidden="true"><i></i><b></b><i></i></div>
       <div class="moto" id="hero-moto">PENDIDIKAN BERKUALITI, INSAN TERDIDIK, NEGARA SEJAHTERA</div>
@@ -279,7 +281,8 @@ footer b{color:var(--emas-cerah);font-family:"Cinzel",serif;letter-spacing:.08em
 
 <footer>
   <b>DASHBOARD PUSAT SUMBER</b><br>
-  Pusat Sumber Sekolah Negeri Pahang &middot; Pendidikan Berkualiti, Insan Terdidik, Negara Sejahtera
+  Guru Perpustakaan dan Media Negeri Pahang<br>
+  <span class="kredit">Dibina oleh <strong>Cikgu Syazone</strong></span>
 </footer>
 
 <script>
@@ -380,7 +383,7 @@ function setHero(atas, tajuk, moto, kecil){
 }
 
 function paparUtama(){
-  setHero('Jabatan Pendidikan Negeri Pahang','PUSAT SUMBER NEGERI PAHANG','PENDIDIKAN BERKUALITI, INSAN TERDIDIK, NEGARA SEJAHTERA',false);
+  setHero('Guru Perpustakaan dan Media Negeri Pahang','PUSAT SUMBER NEGERI PAHANG','PENDIDIKAN BERKUALITI, INSAN TERDIDIK, NEGARA SEJAHTERA',false);
   document.title = 'Dashboard Pusat Sumber Sekolah Negeri Pahang';
   const berpautan = semuaItem.filter(i => pautanItem(i)).length;
   $('#kandungan').innerHTML = `
