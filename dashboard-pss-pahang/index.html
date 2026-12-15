@@ -285,12 +285,14 @@ footer b{color:var(--emas-cerah);font-family:"Cinzel",serif;letter-spacing:.08em
 <script>
 /* =====================================================================
    DATA DASHBOARD
-   Untuk memautkan bukti (contoh: folder Google Drive), isikan URL dalam
-   medan "pautan" bagi setiap item. Item tanpa pautan dipaparkan sebagai
-   "Pautan belum ditetapkan".
+   "fail"   : fail Google Docs bagi setiap bahagian (A hingga E), dari folder
+              Google Drive "SISTEM FAIL ABCDE".
+   "pautan" : (pilihan) pautan khusus bagi satu item. Jika kosong, butang
+              item akan membuka fail bahagiannya.
    ===================================================================== */
 const ASPEK = [
   { huruf:"A", id:"a-dokumen", nama:"DOKUMEN",
+    fail:"https://docs.google.com/document/d/1QcG25xMqxE6Yg2A1m1LauLKyHNVmsc1tqjOnVJKoIZQ/edit?usp=sharing",
     item:[
       { kod:"A.1", nama:"STRUKTUR ORGANISASI PUSAT SUMBER", pautan:"" },
       { kod:"A.2", nama:"FAIL DAN REKOD PUSAT SUMBER", pautan:"" },
@@ -299,6 +301,7 @@ const ASPEK = [
       { kod:"A.5", nama:"KEWANGAN PUSAT SUMBER", pautan:"" }
     ]},
   { huruf:"B", id:"b-kemudahan", nama:"KEMUDAHAN",
+    fail:"https://docs.google.com/document/d/1VJ6KlqqwuCSu5CsD3RKGwCWoBgqa17hvsauJnmo-9KU/edit?usp=sharing",
     item:[
       { kod:"B.1", nama:"PUSAT SUMBER ABAD KE-21 / CEMERLANG", pautan:"" },
       { kod:"B.2", nama:"KEMUDAHAN RUANG TAMBAHAN", pautan:"" },
@@ -306,12 +309,14 @@ const ASPEK = [
       { kod:"B.4", nama:"FIZIKAL PUSAT SUMBER", pautan:"" }
     ]},
   { huruf:"C", id:"c-bahan-dan-peralatan", nama:"BAHAN DAN PERALATAN",
+    fail:"https://docs.google.com/document/d/18cqeGIklaTsWcGyVmIJta9L1ieJmDm3NzlWwuMD2XUA/edit?usp=sharing",
     item:[
       { kod:"C.1", nama:"PENGURUSAN BAHAN", pautan:"" },
       { kod:"C.2", nama:"PEMINJAMAN BAHAN BACAAN", pautan:"" },
       { kod:"C.3", nama:"PERALATAN ELEKTRONIK", pautan:"" }
     ]},
   { huruf:"D", id:"d-program", nama:"PROGRAM",
+    fail:"https://docs.google.com/document/d/1H3J1wArgGqijeayKtF5xUYgckcC4xplPlxlSzbHoucQ/edit?usp=sharing",
     item:[
       { kod:"D.1", nama:"NILAM", pautan:"" },
       { kod:"D.2", nama:"PROGRAM GALAKKAN MEMBACA", pautan:"" },
@@ -322,6 +327,7 @@ const ASPEK = [
       { kod:"D.7", nama:"PROGRAM INISIATIF SEKOLAH", pautan:"" }
     ]},
   { huruf:"E", id:"e-kriteria-khusus", nama:"KRITERIA KHUSUS",
+    fail:"https://docs.google.com/document/d/1PQCU6fGGihnPtXUMFQ_0BAGlI2SHFKy6Snm9dGP9JXM/edit?usp=sharing",
     item:[
       { kod:"E.1", nama:"CIRI-CIRI KEISTIMEWAAN", pautan:"" },
       { kod:"E.2", nama:"INISIATIF DIGITAL", pautan:"" }
@@ -332,6 +338,20 @@ const ASPEK = [
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const semuaItem = ASPEK.flatMap(a => a.item.map(i => ({...i, aspek:a})));
+const pautanItem = i => (i.pautan && i.pautan.trim()) || (i.aspek && i.aspek.fail) || '';
+const P = id => `https://docs.google.com/presentation/d/${id}/edit?usp=sharing`;
+const FOLDER = "https://drive.google.com/drive/folders/11Y5UHkZZodLKDhrFE9y4YzrYBzg16kz0?usp=sharing";
+const BAHAN = [
+  { nama:"Divider Asal Fail A-E", pautan:P("19IcMRTZ-5yMqiu8xLQZZ0u3B61jddiDsFwm__iUbIS0") },
+  { nama:"Design 1 Divider Fail A-E", pautan:P("1vjzumQAL9E5c-f-n3DIAPdFCO1832Q9vGcaLy6w4774") },
+  { nama:"Design 1 Divider Fail A-E (salinan 2)", pautan:P("1fkjLJLIrLw7Rn6QJKd283Sru_u3-yfqApWrNAMdPSek") },
+  { nama:"Design 2 Divider Fail A-E", pautan:P("1Pbc5eFLDX2_x-NbV4fGjRJCDxYh4HaNGH0K7byuedFU") },
+  { nama:"Design 3 Divider Fail A-E", pautan:P("16xD0XnZHypSXYwNsQ-UlAeZXJnKSk23E5V7TlNDnhx0") },
+  { nama:"Design 4 Divider Fail A-E", pautan:P("10oEUhZELvjXdsoXVYzEIOZXLhQnrZiCWG9mUOOXlo70") },
+  { nama:"Design 5 Divider Fail A-E", pautan:P("1skFdE0f8Emj3Jtky2Co0-Jg7QL5V57B-6h0LgiCv7wM") },
+  { nama:"Tulang Fail PSS Design 1", pautan:P("1zVZCRDh0AZOy6s4cqVe54XHeu6-OpzXs7c5ZtFRQH24") },
+  { nama:"Tulang Fail Design 2 - 5", pautan:P("19zLQ4_-5NY4c5qZkOL_sMxPdGFFLzSjx5cZ7693XmpM") }
+];
 const ikonPautan = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>';
 
 function binaNav(aktif){
@@ -341,13 +361,13 @@ function binaNav(aktif){
 }
 
 function kadItem(i, tunjukAspek){
-  const ada = i.pautan && i.pautan.trim();
+  const url = pautanItem(i), khusus = i.pautan && i.pautan.trim();
   return `<article class="item muncul">
     <span class="kod">${esc(i.kod)}</span>
     ${tunjukAspek ? `<span class="aspek-label">${esc(i.aspek.huruf)} · ${esc(i.aspek.nama)}</span>` : ''}
     <h4>${esc(i.nama)}</h4>
-    ${ada
-      ? `<a class="butang" href="${esc(i.pautan)}" target="_blank" rel="noopener">${ikonPautan} Buka bukti</a>`
+    ${url
+      ? `<a class="butang" href="${esc(url)}" target="_blank" rel="noopener">${ikonPautan} ${khusus ? 'Buka bukti' : 'Buka Fail Bahagian '+esc(i.aspek.huruf)}</a>`
       : `<span class="butang kosong">Pautan belum ditetapkan</span>`}
   </article>`;
 }
@@ -362,7 +382,7 @@ function setHero(atas, tajuk, moto, kecil){
 function paparUtama(){
   setHero('Jabatan Pendidikan Negeri Pahang','PUSAT SUMBER NEGERI PAHANG','PENDIDIKAN BERKUALITI, INSAN TERDIDIK, NEGARA SEJAHTERA',false);
   document.title = 'Dashboard Pusat Sumber Sekolah Negeri Pahang';
-  const berpautan = semuaItem.filter(i => i.pautan && i.pautan.trim()).length;
+  const berpautan = semuaItem.filter(i => pautanItem(i)).length;
   $('#kandungan').innerHTML = `
     <div class="statistik muncul">
       <div class="stat"><b>${ASPEK.length}</b><span>Aspek</span></div>
@@ -381,7 +401,7 @@ function paparUtama(){
 
     <div class="grid-aspek" id="grid-aspek">
       ${ASPEK.map(a => {
-        const n = a.item.filter(i => i.pautan && i.pautan.trim()).length;
+        const n = a.item.filter(i => pautanItem({...i,aspek:a})).length;
         return `<a class="kad-aspek muncul" href="#${a.id}">
           <div class="kad-kepala"><div class="huruf">${a.huruf}</div>
             <div><h3>${esc(a.nama)}</h3><small>${a.item.length} ITEM</small></div></div>
@@ -394,6 +414,16 @@ function paparUtama(){
             </div>
           </div></a>`;
       }).join('')}
+    </div>
+
+    <div class="tajuk-seksyen">
+      <div><h2>Bahan Sokongan</h2><p>Divider dan tulang fail untuk Fail PSS A hingga E.</p></div>
+      <a class="butang" style="margin:0" href="${FOLDER}" target="_blank" rel="noopener">${ikonPautan} Buka folder Google Drive</a>
+    </div>
+    <div class="grid-item">
+      ${BAHAN.map(b => `<article class="item muncul"><span class="kod">${b.nama.startsWith('Tulang') ? 'TULANG FAIL' : 'DIVIDER'}</span>
+        <h4>${esc(b.nama)}</h4>
+        <a class="butang" href="${esc(b.pautan)}" target="_blank" rel="noopener">${ikonPautan} Buka slaid</a></article>`).join('')}
     </div>`;
 
   $('#cari').addEventListener('input', e => {
@@ -413,7 +443,8 @@ function paparAspek(a){
   document.title = `${a.huruf} ${a.nama} · Dashboard Pusat Sumber`;
   $('#kandungan').innerHTML = `
     <div class="tajuk-seksyen">
-      <div><h2>${a.huruf}. ${esc(a.nama)}</h2><p>Senarai item bagi aspek ${a.huruf}.</p></div>
+      <div><h2>${a.huruf}. ${esc(a.nama)}</h2><p>Senarai item bagi aspek ${a.huruf}. Semua bukti disimpan dalam Fail PSS Bahagian ${a.huruf}.</p></div>
+      ${a.fail ? `<a class="butang" style="margin:0" href="${esc(a.fail)}" target="_blank" rel="noopener">${ikonPautan} Buka Fail PSS Bahagian ${a.huruf}</a>` : ''}
     </div>
     <div class="grid-item">${a.item.map(i => kadItem({...i,aspek:a},false)).join('')}</div>
     <div class="nav-aspek">
