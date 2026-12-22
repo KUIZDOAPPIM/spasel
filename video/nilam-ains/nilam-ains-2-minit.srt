@@ -1,0 +1,51 @@
+1
+00:00:00,800 --> 00:00:07,500
+Jom belajar cara mudah merekod bahan bacaan NILAM dalam AINS.
+
+2
+00:00:08,300 --> 00:00:13,700
+Hanya 9 langkah. Sediakan akaun DELIMa murid dan internet.
+
+3
+00:00:14,500 --> 00:00:23,800
+Langkah 1: buka pelayar web dan taip ains.moe.gov.my
+
+4
+00:00:24,700 --> 00:00:34,000
+Langkah 2: klik Log Masuk dengan akaun DELIMa.
+
+5
+00:00:34,900 --> 00:00:44,200
+Langkah 3: masukkan ID DELIMa dan kata laluan murid, kemudian klik Log Masuk.
+
+6
+00:00:45,100 --> 00:00:54,400
+Langkah 4: klik menu Bahan Bacaan.
+
+7
+00:00:55,300 --> 00:01:04,600
+Langkah 5: klik bahan bacaan yang anda gemari.
+
+8
+00:01:05,500 --> 00:01:14,800
+Langkah 6: klik Baca Bahan dan baca sehingga habis.
+
+9
+00:01:15,700 --> 00:01:25,000
+Langkah 7: klik butang kuning Tambah Rekod Bacaan.
+
+10
+00:01:25,900 --> 00:01:38,000
+Langkah 8: lengkapkan borang. Beri bintang dan tulis rumusan, atau tekan mikrofon untuk guna suara.
+
+11
+00:01:38,900 --> 00:01:48,200
+Langkah 9: hantar rekod, kemudian klik Selesai.
+
+12
+00:01:49,100 --> 00:01:56,000
+Ingat: akaun DELIMa murid, bahan yang sesuai, maklumat tepat, rumusan suara atau taip.
+
+13
+00:01:56,800 --> 00:01:59,500
+Selamat membaca! Setiap bacaan, satu langkah ke hadapan.
