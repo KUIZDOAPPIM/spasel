@@ -25,3 +25,5 @@ ffmpeg -i senyap.mp4 -i campuran.wav -c:v libx264 -crf 22 -c:a aac -af loudnorm=
 ```
 
 Teks yang dibaca ada dalam `LINES` (`jana_suara.py`); ejaan di situ disesuaikan untuk sebutan. Sari kata guna ejaan biasa dalam `SUB` (`campur_suara.py`).
+
+python3 thumbnail.py    # -> ../thumbnail.jpg (1280x720) dan ../thumbnail-1920x1080.png
