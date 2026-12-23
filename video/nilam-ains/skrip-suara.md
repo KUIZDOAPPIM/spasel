@@ -20,3 +20,7 @@ Jika mahu suara latar, baca dengan rentak mesra dan jelas (kira-kira 2 patah per
 | 1:56 | Penutup | Selamat membaca! Setiap bacaan, satu langkah ke hadapan. |
 
 Cara tambah suara: buka video dalam CapCut atau Canva, rakam suara ikut jadual ini, kemudian rendahkan muzik latar ke kira-kira 20 hingga 25%.
+
+## Versi bersuara (siap)
+
+`nilam-ains-2-minit-suara.mp4` sudah ada suara latar Bahasa Melayu (suara neural "Yasmin", Microsoft), dengan muzik direndahkan secara automatik semasa suara berbunyi. Masa setiap babak diselaraskan dengan panjang suara, jadi masanya sedikit berbeza daripada jadual di atas. Sari kata yang sepadan: `nilam-ains-2-minit-suara.srt`. Klip suara asal ada dalam folder `suara/`.

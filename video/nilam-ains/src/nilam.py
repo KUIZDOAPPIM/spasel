@@ -1,5 +1,5 @@
 """Video tutorial 2 minit: Cara mudah merekod bahan bacaan (NILAM) dalam AINS. 1920x1080, 30 fps."""
-import math, sys, subprocess, time, os
+import math, sys, subprocess, time, os, json
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 from multiprocessing import Pool
@@ -63,13 +63,21 @@ STEPS = [
     dict(crop=(842, 895, 1150, 1122), tgt=(990, 1086), title='Hantar rekod / SELESAI',
          desc='Mesej "Rekod Bacaan Berjaya Dihantar!" akan keluar. Klik Selesai. Rekod anda telah disimpan.', chip=None),
 ]
-# jadual (saat)
-T_INTRO, T_OVER = (0.0, 8.0), (8.0, 14.0)
-t = 14.0
+# jadual (saat): diambil daripada timeline.json (dijana oleh masa_babak.py ikut panjang suara) jika ada
+_TLP = os.environ.get('NILAM_TIMELINE', os.path.join(HERE, 'timeline.json'))
+if os.path.exists(_TLP):
+    TL = json.load(open(_TLP))
+else:
+    TL = dict(dur=dict(intro=8.0, over=6.0, **{f's{i + 1}': (13.0 if i == 7 else 10.2) for i in range(9)}, ingat=7.9, outro=3.5),
+              tips=[1.0, 2.2, 3.4, 4.6])
+_D = TL['dur']
+T_INTRO = (0.0, _D['intro']); T_OVER = (T_INTRO[1], T_INTRO[1] + _D['over'])
+t = T_OVER[1]
 for i, s in enumerate(STEPS):
-    d = 13.0 if i == 7 else 10.2
-    s['t0'], s['t1'] = t, t + d; t += d
-T_INGAT = (t, 116.5); T_OUTRO = (116.5, 120.0)
+    s['t0'], s['t1'] = t, t + _D[f's{i + 1}']; t += _D[f's{i + 1}']
+T_INGAT = (t, t + _D['ingat']); T_OUTRO = (T_INGAT[1], T_INGAT[1] + _D['outro'])
+DUR = T_OUTRO[1]
+TIP_T = TL['tips']
 XF = 0.5   # tempoh silang pudar antara babak berlainan latar
 
 # ------------------------------------------------------------ latar
@@ -311,7 +319,7 @@ def intro_frame(tl):
 
 FULL = INFO.convert('RGBA')
 def overview_frame(tl):
-    base = BG_LIGHT.copy(); bubbles(base, 8 + tl, (190, 165, 250), 70)
+    base = BG_LIGHT.copy(); bubbles(base, T_OVER[0] + tl, (190, 165, 250), 70)
     header(base, ease(tl / 0.6))
     h = 880; w = int(FULL.width * h / FULL.height)
     card, pad = shadow_card(w + 30, h + 30, r=30)
@@ -348,16 +356,16 @@ def ingat_frame(tl):
         p2 = p.resize((int(p.width * sc), int(p.height * sc)), Image.LANCZOS).rotate(-4, expand=True, resample=Image.BICUBIC)
         paste(base, p2, (W / 2 - p2.width / 2, 120 + (p.height - p2.height) / 2), ease(u))
     for k, tip in enumerate(TIPS):
-        u = (tl - 1.0 - k * 1.2) / 0.5
+        u = (tl - TIP_T[k]) / 0.5
         if u <= 0: continue
-        card, pad = shadow_card(1180, 120, r=60, blur=16, off=8, alpha=60)
+        card, pad = shadow_card(1300, 120, r=60, blur=16, off=8, alpha=60)
         card.alpha_composite(checkmark(70), (pad + 30, pad + 25))
         ImageDraw.Draw(card).text((pad + 130, pad + 60), tip, font=F('SemiBold', 44), fill=INK, anchor='lm')
-        paste(base, card, (W / 2 - 590 - pad + (1 - ease_out(u)) * -80, 330 + k * 160 - pad), ease(u))
+        paste(base, card, (W / 2 - 650 - pad + (1 - ease_out(u)) * -80, 330 + k * 160 - pad), ease(u))
     return base
 
 def outro_frame(tl):
-    base = BG_DARK.copy(); bubbles(base, 116.5 + tl, (200, 170, 255), 60)
+    base = BG_DARK.copy(); bubbles(base, T_OUTRO[0] + tl, (200, 170, 255), 60)
     card, pad = LOGO_CARD
     a = ease(tl / 0.5)
     paste(base, card, (W / 2 - card.width / 2, 250 - pad), a)

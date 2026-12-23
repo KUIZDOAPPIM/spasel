@@ -4,7 +4,7 @@ from scipy.signal import butter, sosfilt
 sys.argv = sys.argv[:1]
 import nilam as V
 
-SR = 44100; BPM = 100; BEAT = 60 / BPM; BAR = 4 * BEAT; DUR = 120.0; N = int(SR * DUR)
+SR = 44100; BPM = 100; BEAT = 60 / BPM; BAR = 4 * BEAT; DUR = V.DUR; N = int(SR * DUR)
 rng = np.random.default_rng(2027)
 def midi(m): return 440 * 2 ** ((m - 69) / 12)
 def lp(x, f): return sosfilt(butter(2, f, 'low', fs=SR, output='sos'), x)
@@ -86,7 +86,7 @@ def sfx():
     starts = [V.T_OVER[0]] + [st['t0'] for st in V.STEPS] + [V.T_INGAT[0], V.T_OUTRO[0]]
     for t in starts: place(s, whoosh(), t - 0.3)
     for st in V.STEPS: place(s, pop(), st['t0'] + 3.6)
-    for k in range(4): place(s, pop() * 0.7, V.T_INGAT[0] + 1.0 + k * 1.2)
+    for k in range(4): place(s, pop() * 0.7, V.T_INGAT[0] + V.TIP_T[k])
     place(s, chime(), V.STEPS[-1]['t0'] + 3.6)
     place(s, chime(), V.T_INTRO[0] + 0.7)
     return s
