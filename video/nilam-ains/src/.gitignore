@@ -1,3 +1,4 @@
 fonts/
 *.wav
 p_*.png
+__pycache__/
