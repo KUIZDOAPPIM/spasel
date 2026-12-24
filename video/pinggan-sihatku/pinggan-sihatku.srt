@@ -1,0 +1,95 @@
+1
+00:00:22,630 --> 00:00:25,100
+Makan waktu pagi
+
+2
+00:00:25,380 --> 00:00:27,750
+Susu dengan roti
+
+3
+00:00:28,180 --> 00:00:30,400
+Tidak mudah lapar
+
+4
+00:00:30,620 --> 00:00:32,800
+Belajar jadi pintar
+
+5
+00:00:33,680 --> 00:00:35,750
+Makan tengah hari
+
+6
+00:00:36,500 --> 00:00:38,900
+Nasi, sayur, ikan
+
+7
+00:00:39,350 --> 00:00:41,550
+Kekal bertenaga
+
+8
+00:00:41,650 --> 00:00:43,850
+Cergasnya bersukan
+
+9
+00:00:44,900 --> 00:00:47,350
+Jika makan malam
+
+10
+00:00:47,700 --> 00:00:49,950
+Badan cukup rehat
+
+11
+00:00:50,500 --> 00:00:52,750
+Tidur tambah lena
+
+12
+00:00:52,930 --> 00:00:55,000
+Bangun pagi ceria.
+
+13
+00:01:07,280 --> 00:01:09,750
+Makan waktu pagi
+
+14
+00:01:10,030 --> 00:01:12,400
+Susu dengan roti
+
+15
+00:01:12,830 --> 00:01:15,050
+Tidak mudah lapar
+
+16
+00:01:15,270 --> 00:01:17,450
+Belajar jadi pintar
+
+17
+00:01:18,330 --> 00:01:20,400
+Makan tengah hari
+
+18
+00:01:21,150 --> 00:01:23,550
+Nasi, sayur, ikan
+
+19
+00:01:24,000 --> 00:01:26,200
+Kekal bertenaga
+
+20
+00:01:26,300 --> 00:01:28,500
+Cergasnya bersukan
+
+21
+00:01:29,550 --> 00:01:32,000
+Jika makan malam
+
+22
+00:01:32,350 --> 00:01:34,600
+Badan cukup rehat
+
+23
+00:01:35,150 --> 00:01:37,400
+Tidur tambah lena
+
+24
+00:01:37,580 --> 00:01:39,650
+Bangun pagi ceria.
