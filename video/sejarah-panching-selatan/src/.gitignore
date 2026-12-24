@@ -1,0 +1,7 @@
+node_modules/
+fonts/
+frames/
+*.wav
+senyap*.mp4
+pratonton/
+__pycache__/
