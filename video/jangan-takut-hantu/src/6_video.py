@@ -38,7 +38,7 @@ S = [
  dict(p="s20", a=109.8, b=120, z=(1.02,1.16), f=((.5,.5),(.5,.44)), k=.06, kabus=.16, e=[(109.8,1),(113.8,1),(115.2,.50),(118.8,.45),(119.7,0),(120,0)], sinar=.22, debu=.5),
 ]
 LANGKAH = [31.6,32.6,33.55,34.45,35.3,36.1,36.95,37.7,38.5,39.2]
-NOTA = [(51.0,56.0,"Surah Al-Jinn (72)  ·  Az-Zariyat 51:56"), (76.6,78.35,"Al-Baqarah 2:255"), (78.45,80.2,"Surah ke-112"), (80.3,81.7,"Surah ke-113"), (81.8,83.8,"Surah ke-114"), (110.6,113.7,"An-Nahl 16:128")]
+NOTA = [(51.0,56.0,"Surah Al-Jinn (72)  ·  Az-Zariyat 51:56"), (76.2,77.85,"Al-Baqarah 2:255"), (77.95,80.4,"Surah ke-112"), (80.5,82.2,"Surah ke-113"), (82.3,83.8,"Surah ke-114"), (110.6,113.7,"An-Nahl 16:128")]
 TEKAN = {"berhantu","tingkap","memanggil","nama","gelap","tapak","kaki","dekat","jangan","toleh","takutkan","jin","al-quran","bukan","semua","angin","minda","cerita","hantu","allah","kursi","al-ikhlas","al-falaq","an-nas","ayat","doa","zikir","khurafat","tahyul","syirik","perlindungan","hanya","subuh","takutlah","bertakwa"}
 
 # ============ TEKSTUR ============
