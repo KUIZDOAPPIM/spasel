@@ -8,10 +8,10 @@ vae.enable_tiling()
 for k in ids or sorted(os.path.basename(f)[:-4] for f in glob.glob(I+"/*.png")):
     f = f"{O}/{k}.png"
     if os.path.exists(f): continue
-    a = time.time(); e, _, s = D[k]; im = Image.open(f"{I}/{k}.png").convert("RGB").resize((1536, 864), Image.LANCZOS); g = torch.Generator().manual_seed(s+1000)
+    a = time.time(); e, _, s = D[k]; im = Image.open(f"{I}/{k}.png").convert("RGB").resize((1536, 864), Image.LANCZOS); g = torch.Generator().manual_seed(1000+int(k[1:3]))
     with torch.inference_mode():
         x = (vae.encode(torch.tensor(np.array(im)).permute(2, 0, 1)[None].float()/127.5-1).latent_dist.mode()-SH)*SF
-        t = torch.tensor([.50, .36, .20, 0.]); x = (1-t[0])*x+t[0]*torch.randn(x.shape, generator=g)
+        t = torch.tensor([.44, .22, 0.]); x = (1-t[0])*x+t[0]*torch.randn(x.shape, generator=g)
         for i in range(len(t)-1): x = x-(t[i+1]-t[i])*torch.stack([r.float() for r in tr([x[0].unsqueeze(1).to(torch.bfloat16)], (1-t[i])[None], e, return_dict=False)[0]]).squeeze(2)
         y = ((vae.decode(x/SF+SH).sample[0].permute(1, 2, 0).numpy()+1)*127.5).clip(0, 255)
     Image.fromarray(y.astype(np.uint8)).save(f); print(k, round(time.time()-a), "s", flush=True)

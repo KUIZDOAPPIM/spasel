@@ -32,8 +32,8 @@ P = {
 _H = "standing motionless, long black hair completely covering the face, tattered dirty white gown, featureless, eerie, no blood"
 P.update({
  "s21": (f"Medium shot from the front of {AIMAN}, also wearing a white knitted kopiah skullcap, sitting on a prayer mat, looking down reading softly from an open book on a carved wooden rehal stand, back of the book facing the camera, calm face, {DALAM}, night, warm golden lamp light, gentle haze."+CERAH, 31),
- "s02b": ("Close exterior shot at night of one open wooden window on the dark plank wall of an old traditional Malay kampung house. Inside the dark room, directly behind the window, the dark shadowy silhouette of a tall woman "+_H+", facing the camera, barely visible in the gloom."+GAYA, 42),
- "s02c": ("Close exterior shot at night of an open wooden window of an old Malay kampung house. A terrifying pale ghost woman leaning out of the window toward the camera, deathly white face, hollow black eyes, wide open mouth, long wet black hair hanging down, pale bony hands gripping the window sill, harsh cold light, no blood."+GAYA, 43),
+ "s02b": ("Straight-on exterior shot at night of one open wooden window on the dark plank wall of an old Malay kampung house. Inside the gloomy room with a plain brown plank back wall, right behind the window, stands a tall ghostly woman in a plain high-necked long-sleeved white gown, long black hair completely covering her face, motionless, half swallowed by black shadow, a dim amber oil lamp glowing on the small table beside her."+" Photorealistic film still from a high-budget Southeast Asian horror movie, 35mm lens, cold blue night light, deep contrast, underexposed, fine film grain. No text, no watermark.", 62),
+ "s02c": ("Straight-on exterior shot at night of an open wooden window of an old Malay kampung house. A terrifying ghost woman, fully dressed in a thick high-necked long-sleeved tattered white burial gown that covers her shoulders and arms, bursts out of the window toward the camera, large deathly white face filling the window, hollow black eyes, wide open black mouth, messy long black hair, both hands in long white sleeves gripping the window sill, black room behind her."+" Photorealistic film still from a high-budget Southeast Asian horror movie, 35mm lens, cold blue night light, deep contrast, underexposed, fine film grain. No text, no watermark.", 63),
  "s05b": (f"Long narrow dark corridor {DALAM}. Far away at the end of the corridor, a small distant ghostly woman {_H}, facing the camera."+GAYA, 45),
  "s05c": (f"Long narrow dark corridor {DALAM}. In the middle of the corridor under the light bulb, a full body ghostly woman {_H}, facing the camera."+GAYA, 46),
  "s05d": (f"Dark corridor {DALAM}. Very close to the camera, a tall ghostly woman {_H}, filling the frame from the waist up, head tilted to one side, backlit."+GAYA, 47),
@@ -42,5 +42,5 @@ P.update({
 # id: (asal, kekuatan, topeng elips x0,y0,x1,y1 atau None, langkah)
 UBAH = {"s02b": ("s02", 1.0, (.36,.20,.64,.80), 9), "s02c": ("s02", 1.0, (.28,.10,.72,.95), 9),
         "s05b": ("s05", 1.0, (.44,.36,.56,.66), 9), "s05c": ("s05", 1.0, (.38,.22,.62,.86), 9), "s05d": ("s05", 1.0, (.18,-.10,.82,1.3), 9),
-        "s05e": ("s05", .80, None, 12), "s17": ("s01", .72, None, 12), "s20": ("s01", .86, None, 12)}
+        "s05e": ("s05", .80, None, 12), "s17": ("s01", .72, None, 12), "s20": ("s01", .95, None, 12)}
 del P["s03"]
