@@ -1,0 +1,26 @@
+"""Skrip, arahan suara dan masa. Satu-satunya sumber bagi suara, sarikata dan visual."""
+# (id, mula saat, teks sebutan, rate, pitch, gaya)   gaya: bisik | seram | jelas | tenang | tegas
+BARIS = [
+ ("a1",  2.2, "Tengah malam.", "-26%", "-34Hz", "bisik"),
+ ("a2",  4.6, "Sebuah rumah lama, di hujung kampung.", "-20%", "-34Hz", "bisik"),
+ ("a3",  8.6, "Kata orang, rumah ini berhantu.", "-18%", "-36Hz", "seram"),
+ ("a4", 12.0, "Cuba lihat, tingkap itu.", "-22%", "-38Hz", "bisik"),
+ ("b1", 20.8, "Tiba-tiba, ada suara memanggil nama anda.", "-14%", "-36Hz", "seram"),
+ ("b2", 27.0, "Dari hujung lorong, yang gelap.", "-18%", "-38Hz", "seram"),
+ ("b3", 31.6, "Kemudian, bunyi tapak kaki.", "-16%", "-38Hz", "seram"),
+ ("b4", 35.4, "Semakin dekat. Semakin dekat.", "-20%", "-40Hz", "seram"),
+ ("b5", 39.6, "Jangan toleh.", "-28%", "-42Hz", "bisik"),
+ ("c1", 45.8, "Berhenti. Apa sebenarnya, yang kita takutkan?", "-10%", "-30Hz", "tegas"),
+ ("c2", 50.6, "Islam mengakui kewujudan jin. Ia disebut di dalam al-Quran.", "-8%", "-28Hz", "jelas"),
+ ("c3", 56.4, "Tetapi, bukan semua kejadian pelik berpunca daripada makhluk halus.", "-6%", "-28Hz", "jelas"),
+ ("c4", 61.2, "Mungkin cuma angin. Kayu lama. Atau minda kita sendiri.", "-8%", "-28Hz", "jelas"),
+ ("c5", 67.4, "Jangan mudah percaya cerita hantu.", "-8%", "-30Hz", "tegas"),
+ ("d1", 71.4, "Apabila takut datang, kembalilah kepada Allah.", "-14%", "-28Hz", "tenang"),
+ ("d2", 75.4, "Bacalah Ayat Kursi. Surah Al-Ikhlas. Al-Falaq. Dan An-Nas.", "-14%", "-28Hz", "tenang"),
+ ("d3", 84.2, "Amalkan doa, zikir, dan bacaan al-Quran.", "-12%", "-28Hz", "tenang"),
+ ("d4", 88.8, "Jauhi khurafat, tahyul, dan syirik.", "-12%", "-32Hz", "tegas"),
+ ("d5", 92.9, "Mohonlah perlindungan, hanya kepada Allah Subhanahu wa Taala.", "-14%", "-30Hz", "tenang"),
+ ("e1",100.6, "Subuh tiba. Kegelapan pun berlalu.", "-14%", "-28Hz", "tenang"),
+ ("e2",105.2, "Jangan takut kepada hantu. Takutlah kepada Allah.", "-14%", "-32Hz", "tegas"),
+ ("e3",110.4, "Kerana Allah, bersama orang yang bertakwa.", "-18%", "-32Hz", "tegas"),
+]
