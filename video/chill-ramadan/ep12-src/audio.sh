@@ -11,5 +11,5 @@ buat(){ local n=$1 F=$2 I G; I=$(ffmpeg -hide_banner -i frames/suara_ep12.wav -i
  ffmpeg -y -loglevel error -i frames/suara_ep12.wav -i frames/lofi.wav -i frames/alam.wav -filter_complex "$F,volume=${G}dB,alimiter=limit=0.79:level=0:attack=4:release=80[o]" -map "[o]" -t $D -c:a aac -b:a 192k frames/$n.m4a; }
 buat lofi "$LO" & buat alami "$NA" & wait
 if [ -f frames/senyap.mp4 ]; then
- [ frames/akhir.mp4 -nt frames/senyap.mp4 ] || ffmpeg -y -loglevel error -i frames/senyap.mp4 -c:v libx264 -preset slow -crf 18 -maxrate 7500k -bufsize 15000k -pix_fmt yuv420p frames/akhir.mp4
+ [ frames/akhir.mp4 -nt frames/senyap.mp4 ] || ffmpeg -y -loglevel error -i frames/senyap.mp4 -c:v libx264 -preset slow -crf 18 -maxrate 5000k -bufsize 10000k -pix_fmt yuv420p frames/akhir.mp4
  for p in "lofi ep12-pintu-ar-rayyan" "alami ep12-pintu-ar-rayyan-tanpa-muzik"; do set -- $p; ffmpeg -y -loglevel error -i frames/akhir.mp4 -i frames/$1.m4a -map 0:v -map 1:a -c copy -movflags +faststart ../$2.mp4; done; fi; echo SIAP
