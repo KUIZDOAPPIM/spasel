@@ -53,8 +53,10 @@ Lailatul Qadar digambarkan sebagai satu hadiah, dan sepuluh malam terakhir sebag
 Semakan ini dibuat melalui hasil carian, bukan dengan membuka kitab atau halaman penuh. Mohon ustaz sahkan.
 
 - "Carilah pada 10 malam yang terakhir": [Bukhari 2020](https://sunnah.com/bukhari:2020), daripada Aisyah.
-- Kaedah 1 sepadan dengan yang dinisbahkan kepada Imam al-Ghazali dalam [NU Online](https://nu.or.id/nasional/prediksi-malam-lailatul-qadar-tahun-ini-menurut-imam-al-ghazali-QA9yR).
-- Kaedah 2 sepadan untuk Jumaat, Sabtu, Ahad, Isnin dan Selasa dengan versi kedua dalam [NU Online](https://nu.or.id/syariah/kaidah-menandai-lailatul-qadar-menurut-imam-al-ghazali-61vVi). **Rabu (27) dan Khamis (21) tidak dapat disahkan daripada hasil carian.** Nombor dalam video ikut suara dan kapsyen klip asal.
+- Kaedah 1 sepadan, untuk ketujuh-tujuh hari, dengan kaedah yang dinisbahkan kepada Imam al-Ghazali dalam hasil carian.
+- Kaedah 2 sepadan untuk Jumaat, Sabtu, Ahad, Isnin dan Selasa dengan "versi kedua" yang disebut di NU Online. **Rabu (27) dan Khamis (21) tidak dapat disahkan.** Nombor dalam video ikut suara dan kapsyen klip asal.
+- Rencana NU Online yang muncul dalam carian, tetapi tidak dapat dibuka semasa semakan, jadi belum dipastikan versi mana ada dalam rencana mana: [rencana 1](https://nu.or.id/syariah/kaidah-menandai-lailatul-qadar-menurut-imam-al-ghazali-61vVi), [rencana 2](https://nu.or.id/ramadhan/kaidah-menandai-lailatul-qadar-menurut-al-ghazali-Mnwgs), [rencana 3](https://nu.or.id/nasional/prediksi-malam-lailatul-qadar-tahun-ini-menurut-imam-al-ghazali-QA9yR).
+- Sumber-sumber itu juga bercanggah tentang kitab mana memuatkan versi mana (I'anah al-Talibin, Hasyiyah al-Jamal, Hasyiyah al-Bajuri). Sebab itu video tidak menyebut nama kitab atau imam.
 - "Sangat terpencil" ialah penilaian penceramah. Pendapat bahawa malam itu boleh berlaku sepanjang tahun [dinisbahkan kepada Ibnu Mas'ud](https://sunnah.com/mishkat:2088), dan ada perbincangan ulama tentang maksudnya.
 - "Tidak diberikan kepada mana-mana Nabi lain" dan "raja segala malam" ialah kata-kata penceramah.
 - Ditambah pada ucapan asal: tajuk, kisah pemuda dan kotak, papan 354 malam, papan banding "Semuanya tak sama", dan ayat penutup "Jangan pilih satu malam. Hidupkan sepuluh."
