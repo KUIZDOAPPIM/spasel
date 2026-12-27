@@ -105,7 +105,7 @@ syU(0,24.95,26.55,[-1.2,5.0,7.6,0,3.5,-6.4,40],[-.6,5.0,6.9,0,3.5,-6.4,40],t=>({
 // 10 pendapat terpencil: satu kitab jauh daripada timbunan
 [31.4,35.65,'surau',null,null,t=>{const u=(t-31.4)/4.25,e=ss(32.4,34.8,t);letak('mn1',-2.6,0,-8.3,.62);letak('mn2',-.9,0,-9.0,.62);letak('mn3',-1.9,0,-6.6,.55);const x=mix(1.0,2.9,e),z=mix(-6.6,-3.6,e);letak('kitab',x,0,z,.62,-.25);nurI(1,t,x,2.0,z,.5,.5,.4);return[mix(-1.6,.8,u),mix(6.6,6.8,u),mix(10.5,12.5,u),mix(-.9,.3,e),mix(4.2,4.4,u),-6,43]},SO],
 // 11 Nabi kata: masjid dan langit sahaja
-[35.65,38.9,'gurun',[-5,10,-22,0,21,-100,44],[-2.5,10.5,-29,0,22,-100,44],t=>{},{sh:[0,6,-90,50],bl:[.21,.36,-1],br:.05,g:t=>({bayu:.45}),lp:[lw(0,12,-66,W2,80,60),lw(-22,8,-70,W1,44,50),lw(22,8,-70,W1,44,50)]}],
+[35.65,38.9,'gurun',[-5,10,-22,0,21,-100,44],[-2.5,10.5,-29,0,22,-100,44],t=>{},{sh:[0,6,-90,50],bl:[.21,.28,-1],br:.05,g:t=>({bayu:.45}),lp:[lw(0,12,-66,W2,80,60),lw(-22,8,-70,W1,44,50),lw(22,8,-70,W1,44,50)]}],
 // 12 sepuluh petak terakhir
 [38.9,41.25,'awan',null,null,t=>{const e=ss(38.9,40.6,t),x=(8-5.5)*.66;letak('tahun',0,.35,4.2).set({t,k:1,ram:1,ten:ss(38.95,40.0,t),cari:1,julat:2,laju:2.8});return[mix(1.4,x+.4,e),mix(8.6,4.6,e),mix(30,17.3,e),mix(.6,x,e),mix(8.6,4.0,e),4,45]},AO()],
 // 13 lorong sepuluh kotak menyala
