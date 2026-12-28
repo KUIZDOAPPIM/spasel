@@ -125,7 +125,7 @@ def jalur(s, t, u):
         c = c*(.16+.84*on*(.72+.28*fok)); gl = (1-np.clip(c, 0, 1))*float(np.exp(-max(a, 0)*7))*(a > -.04)*.8; c = c+gl*w; k = np.exp(-(np.arange(W)/(W*.44))**4)[None, :, None].astype(np.float32); c = c*(1-.62*k*on)
         cv2.rectangle(c, (0, 0), (15, BH), w.tolist(), -1); dx = (1-luar((q-.07*i)/.35))*W*(1 if i % 2 else -1); tampal(c, tulis("GEN "+"XYZ"[i], 50, WARNA[e], 6), 60+F(50).getlength("GEN X")/2, 74 if on > .5 else BH/2)
         if on > .02:
-            ba = L[i].split("\n"); sz = 82 if len(max(ba, key=len)) < 11 else 58
+            ba = L[i].split("\n"); sz = {5: 82, 6: 82, 7: 82, 8: 82, 10: 70}.get(len(max(ba, key=len)), 58)
             for j, b in enumerate(ba): z = lantun((a+.02-.06*j)/.32); tampal(c, tulis(b, sz, KRIM, 9), 60+F(sz).getlength(b)/2-60*(1-z), BH/2+22+(j-(len(ba)-1)/2)*sz*1.12, float(np.clip(on*2-1, 0, 1)))
         else: tampal(c, tulis("?", 200, WARNA[e], 0, kuat=.3), W*.72, BH/2, .5)
         M = np.float32([[1, 0, dx], [0, 1, 0]]); c = cv2.warpAffine(c, M, (W, BH)) if abs(dx) > 1 else c; o[y:y+BH] = c if abs(dx) <= 1 else np.where(cv2.warpAffine(np.ones((BH, W), np.uint8), M, (W, BH))[..., None] > 0, c, o[y:y+BH])
