@@ -75,7 +75,7 @@ def sarikata(o, t):
         while LB(saiz) > 900: saiz -= 4
         x = W/2-LB(saiz)/2; masuk = lantun((t-a)/.30); y = (302 if id_ == "z2" and a > J["z2"]["mula"]+1 and t < S[[s["p"] for s in S].index("z3")]["a"] else H*.715 if id_ != "s2" else 1286)+26*(1-masuk); al = float(np.clip((t-a)/.07, 0, 1)); e = era(t)
         for k, (ka, kb, _), j in zip(kt, g, range(9)):
-            w = F(saiz).getlength(k); nx = g[j+1][0] if j+1 < len(g) else b; on = ka-.04 <= t < nx-.04; sk = 1+(.10*np.exp(-(t-ka+.04)*7)+.04 if on else 0); tampal(o, tulis(k, saiz, WARNA[e] if on else KRIM, 11), x+w/2, y, al, sk*(.8+.2*masuk)); x += w+rg
+            w = F(saiz).getlength(k); nx = g[j+1][0] if j+1 < len(g) else b; on = ka-.04 <= t < nx-.04; sk = 1+(.07*np.exp(-(t-ka+.04)*7)+.015 if on else 0); tampal(o, tulis(k, saiz, WARNA[e] if on else KRIM, 11), x+w/2, y, al, sk*(.8+.2*masuk)); x += w+rg
 
 # ============ SYOT ============
 def kamera(p, u, cw, ch, z, f, k, t, ui=None):
@@ -109,13 +109,15 @@ def syot(s, t):
     o, ke = kamera(p, u, W, H, s["z"], s["f"], s["k"], t, ui); o = gred(o, s["e"], t)
     if s.get("akhir"): o = akhir(o, s, t)
     return o
-def tiga(s, t, u):
+def lapis(o, w, al, lukis, x0=0, y0=0, x1=W, y1=H):          # bentuk licin (anti-alias hanya berfungsi pada topeng 8-bit)
+    m = np.zeros((y1-y0, x1-x0), np.uint8); lukis(m); q = o[y0:y1, x0:x1]; q += (w-q)*(m.astype(np.float32)[..., None]/255*al)
+def tiga(s, t, u, kam=None):
     o = np.zeros((H, W, 3), np.float32); q = t-s["a"]; sel = 90
     for i, (p, e) in enumerate((("hx", "x"), ("hy", "y"), ("hz", "z"))):
-        c = gred(kamera(p, u, 540, H, (1.02, 1.10), ((.5, .5),)*2, .16, t)[0], e, t); dy = (1-luar((q-.06*i)/.40))*H*(1 if i % 2 else -1); m = np.zeros((H, 540), np.float32); cv2.fillConvexPoly(m, np.int32([(sel if i else 0, 0), (sel+360 if i < 2 else 540, 0), (360 if i < 2 else 540, H), (0, H)]), 1., cv2.LINE_AA); M = np.float32([[1, 0, 360*i-sel/2], [0, 1, dy]]); a = cv2.warpAffine(m, M, (W, H))[..., None]; o = o*(1-a)+cv2.warpAffine(c, M, (W, H))*a
-        if i: x = 360*i+sel/2; cv2.line(o, (int(x), int(dy)), (int(x-sel), int(H+dy)), (1, 1, 1), 9, cv2.LINE_AA)
-    k = kw("h4", "lima")-.05; o *= 1-.42*float(sm(k-.1, k+.2, t))*np.exp(-((np.arange(H)-H*.40)/(H*.16))**2)[:, None, None].astype(np.float32); z = t-k
-    if z > 0: timbul(o, "5 FAKTA", 230, WARNA["n"], W/2, H*.40, .55*np.exp(-z*3)*np.cos(z*6)+.10*np.sin(z*2.2), sk=.92*lantun(z/.5))
+        z_, fx, fy = kam[i] if kam else (0, .5, .5); c = gred(kamera(p, u, 540, H, (z_, z_) if kam else (1.02, 1.10), ((fx, fy),)*2, .16, t)[0], e, t); dy = (1-luar((q-.06*i)/.40))*H*(1 if i % 2 else -1); m = np.zeros((H, 540), np.uint8); cv2.fillConvexPoly(m, np.int32([(sel if i else 0, 0), (sel+360 if i < 2 else 540, 0), (360 if i < 2 else 540, H), (0, H)]), 255, cv2.LINE_AA); M = np.float32([[1, 0, 360*i-sel/2], [0, 1, dy]]); a = cv2.warpAffine(m, M, (W, H)).astype(np.float32)[..., None]/255; o = o*(1-a)+cv2.warpAffine(c, M, (W, H))*a
+        if i: x = 360*i+sel/2; lapis(o, 1., 1., lambda m: cv2.line(m, (int(x), int(dy)), (int(x-sel), int(H+dy)), 255, 9, cv2.LINE_AA))
+    k = kw("h4", "lima")-.05; o *= 1-.42*float(sm(k-.1, k+.2, t))*np.exp(-((np.arange(H)-H*.465)/(H*.16))**2)[:, None, None].astype(np.float32); z = t-k
+    if z > 0: timbul(o, "5 FAKTA", 230, WARNA["n"], W/2, H*.465, .55*np.exp(-z*3)*np.cos(z*6)+.10*np.sin(z*2.2), sk=.92*lantun(z/.5))
     return o
 SET = [("TELEFON", ("p1", "p2", "p3"), ("TELEFON\nRUMAH", "TELEFON\nNOKIA", "SMARTPHONE")), ("MUZIK", ("m1", "m2", "m3"), ("KASET", "CD & MP3", "SPOTIFY &\nYOUTUBE MUSIC"))]
 def jalur(s, t, u):
@@ -164,12 +166,12 @@ def hiasan(o, t):
             if q > .45: tampal(o, pil(500, 92, WARNA[e]), 680, 548, ka, max(z, .05)); tampal(o, tulis(th, 58, (18, 14, 24), 0, 0, 0), 680, 552, ka, max(z, .05))
         else: tampal(o, pil(452, 72, (16, 13, 24), .72, 36, WARNA[e]), W/2, 172); tampal(o, tulis(f"{nm}  {th.replace(' ', '')}", 36, WARNA[e], 0, 0, 0), W/2, 175)
         if e == "y":                                         # paparan kamera video lama
-            if int(t*2) % 2: cv2.circle(o, (80, 250), 13, (.15, .15, .95), -1, cv2.LINE_AA)
+            if int(t*2) % 2: lapis(o, R3(.95, .15, .15), 1., lambda m: cv2.circle(m, (20, 20), 13, 255, -1, cv2.LINE_AA), 60, 230, 100, 270)
             tampal(o, tulis("REC", 40, KRIM, 4), 148, 252) if t >= s["b"] else None; tampal(o, tulis("12 / 08 / 2004", 40, (255, 196, 70), 4), 236, H-330)
             for x, y, a, b in ((44, 214, 1, 1), (W-44, 214, -1, 1), (44, H-270, 1, -1), (W-44, H-270, -1, -1)): cv2.line(o, (x, y), (x+a*64, y), (.95, .95, .95), 5, cv2.LINE_AA); cv2.line(o, (x, y), (x, y+b*64), (.95, .95, .95), 5, cv2.LINE_AA)
-        if e == "z" and t >= s["b"]:                         # hati terapung seperti siaran langsung
+        if e == "z" and [q["p"] for q in S if q["a"] <= t][-1] in ("z2", "z3"):                         # hati terapung seperti siaran langsung
             for i in range(9):
-                u = ((t*.42+i*.137) % 1); x = W-120-70*DB[i, 0]+38*np.sin(u*7+i); y = H*.62-u*820; r = 24+18*DB[i, 1]; c = [(1, .28, .48), (.75, .40, 1), (.25, .85, 1)][i % 3]; a = float(np.sin(np.pi*u))**.6; k = np.linspace(0, 2*np.pi, 40); P = np.stack([16*np.sin(k)**3, -(13*np.cos(k)-5*np.cos(2*k)-2*np.cos(3*k)-np.cos(4*k))], 1)*r/16+(x, y); x0, y0 = np.maximum(P.min(0).astype(int)-2, 0); x1, y1 = P.max(0).astype(int)+3; q_ = o[y0:y1, x0:x1]; m = np.zeros(q_.shape[:2], np.float32); cv2.fillPoly(m, [np.int32((P-(x0, y0))*8)], 1., cv2.LINE_AA, 3); q_ += (R3(*c)-q_)*m[..., None]*a*.92
+                u = ((t*.42+i*.137) % 1); x = W-120-70*DB[i, 0]+38*np.sin(u*7+i); y = H*.62-u*820; r = 24+18*DB[i, 1]; c = [(1, .28, .48), (.75, .40, 1), (.25, .85, 1)][i % 3]; a = float(np.sin(np.pi*u))**.6; k = np.linspace(0, 2*np.pi, 40); P = np.stack([16*np.sin(k)**3, -(13*np.cos(k)-5*np.cos(2*k)-2*np.cos(3*k)-np.cos(4*k))], 1)*r/16+(x, y); x0, y0 = np.maximum(P.min(0).astype(int)-2, 0); x1, y1 = P.max(0).astype(int)+3; lapis(o, R3(*c), a*.92, lambda m: cv2.fillPoly(m, [np.int32((P-(x0, y0))*8)], 255, cv2.LINE_AA, 3), x0, y0, min(x1, W), y1)
     if t < S[3]["a"]-.12:                                     # kad zaman dalam babak pembuka
         s = [s for s in S[:3] if s["a"] <= t][-1]; q = t-s["a"]; k = kw(("h1", "h2", "h3")[S.index(s)], "jen")-.05
         if t > k: tampal(o, tulis("GEN "+s["e"].upper(), 200, WARNA[s["e"]], 16), W/2, 1345, 1, max(lantun((t-k)/.35), .05), 4*np.exp(-(t-k)*5)-3)
