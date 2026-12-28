@@ -6,7 +6,7 @@ def muat(K, pendek=False):
     S = []
     def s(p, a, era, z=(1.03, 1.13), f=((.5, .5), (.5, .5)), k=.12, x=.6, **q): S.append(dict(p=p, a=a, era=era, z=z, f=f, k=k, x=x, **q))      # x = larut silang masuk
     if pendek:
-        s("a2", 0, "d", (1.0, 1.10), kabus=.3, kelip=.35, x=0, pudar=.8); s("b1", m("b1", -.35), "d", kelip=.3, debu=.3); s("g1", m("b5", -.3), "k", belah=("b1", .5, 1.0)); s("c4", m("c4", -.3), "d", kelip=.3); s("h1", m("c5", -.3), "k", belah=("c5", .56, 1.0)); s("d3", m("d3", -.35), "d"); s("d4", e("d3", -2.5), "d", (1.0, 1.05), x=0, kilat=1)
+        s("a2", 0, "d", (1.0, 1.10), kabus=.3, kelip=.35, x=0, pudar=.8); s("b1", m("b1", -.35), "d", kelip=.3, debu=.3); s("g1", m("b5", -.3), "k", belah=("b1", .5, 1.0)); s("c5", m("c4", -.3), "d", (1.0, 1.06), kelip=.2); s("h1", m("c5", -.3), "k", belah=("c4", (.52, .70), 1.35)); s("d3", m("d3", -.35), "d"); s("d4", e("d3", -2.5), "d", (1.0, 1.05), x=0, kilat=1)
         s("i1", m("d4", -.3), "k", belah=("d3", .5, 1.0), kilat2=1); s("e1", m("e1", -.3), "d"); s("j2", m("e4", -.3), "k", belah=("e1", .5, 1.0)); s("z2", m("f6", -.5), "a", x=.8); s("z1", m("f6", 3.0), "a", x=.8); s("z6", m("f6", 5.6), "a", (1.0, 1.08), x=.9)
         S[-1]["b"] = T; [a.__setitem__("b", b["a"]+b["x"]) for a, b in zip(S, S[1:])]; return S, J, T
     s("a1", 0, "d", (1.0, 1.12), ((.5, .5), (.5, .55)), .10, 0, kabus=.6, debu=.2, pudar=2.2)

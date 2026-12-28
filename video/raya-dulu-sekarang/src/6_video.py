@@ -134,10 +134,9 @@ def penuh(s, t):
         if 2 < x < D-2:
             G = np.exp(-((np.arange(D)-x)/9.)**2)*.55+(np.abs(np.arange(D)-x) < 2.2); G = np.clip(G, 0, 1).astype(np.float32)[(slice(None), None, None) if TEGAK else (None, slice(None), None)]; o = o*(1-G)+R3(1, .84, .52)*G
         al = LS((q-.35)/.3)*(1-LS((q-1.95)/.25))
-        g = np.float32(np.exp(-(np.arange(H)/(H*.13))**2 if TEGAK else -((np.arange(H)-H*.775)/(H*.12))**2))*.62*al
-        if TEGAK: g = g+np.roll(g, H//2)*(np.arange(H) >= H//2)
+        yy = np.arange(H); g = np.float32(np.exp(-((yy-60)/(H*.07))**2)+np.exp(-((yy-H/2-60)/(H*.06))**2)*(yy > H/2)*.8 if TEGAK else np.exp(-((yy-H*.775)/(H*.12))**2))*.62*al
         o *= (1-g)[:, None, None].astype(np.float32)
-        if TEGAK: label(o, "1980", "RAYA DULU", W/2, 150, al, 1.3); label(o, "2026", "RAYA SEKARANG", W/2, H/2+110, al, 1.3)
+        if TEGAK: label(o, "1980", "RAYA DULU", 185, 120, al, 1.35); label(o, "2026", "RAYA SEKARANG", 185, H/2+95, al, 1.35)
         else: label(o, "1980", "RAYA DULU", W*.25, H*.745, al); label(o, "2026", "RAYA SEKARANG", W*.75, H*.745, al)
         return o
     o = syot(s, t)
@@ -149,7 +148,7 @@ def penuh(s, t):
     return o
 
 def teks(o, t):
-    ys = H*.70 if TEGAK else H*.905
+    ys = H*.825 if TEGAK else H*.905
     for a, b, s in SK:
         if a <= t < b: tampal(o, tulis(s, "Poppins-SemiBold", 58 if TEGAK else 47, bayang=8, kuat=1.9), W/2, ys, float(sm(a, a+.14, t)*(1-sm(b-.12, b, t))))
     if "a2" in J and not TEGAK:                         # tajuk
@@ -157,15 +156,19 @@ def teks(o, t):
         if a <= t < b:
             o *= 1-.42*q(0); sk = 1+.012*(t-a); tampal(o, tulis("RAYA DULU", "Playfair", 150, (255, 222, 160), 8, 16, w=700), W/2, H*.335, q(.05), sk); tampal(o, tulis("vs", "PlayfairI", 74, (240, 232, 220), 0, 12, w=500), W/2, H*.467, q(.5), sk); tampal(o, tulis("RAYA SEKARANG", "Playfair", 150, (236, 246, 250), 8, 16, w=700), W/2, H*.585, q(.75), sk)
             w = int(330*q(1.1)); y = int(H*.695); o[y:y+2, W//2-w:W//2+w] = R3(1, .82, .5); tampal(o, tulis("Kenangan yang tak mungkin kembali", "PlayfairI", 56, (248, 240, 226), 1, 12, w=500), W/2, H*.75, q(1.3))
+    if TEGAK and t < 6.6:                                # tajuk di atas pada permulaan versi pendek
+        q = LS((t-.15)/.5)*(1-LS((t-6.0)/.5)); tampal(o, tulis("RAYA DULU", "Playfair", 128, (255, 222, 160), 4, 16, 2.0, w=800), W/2, H*.135, q); tampal(o, tulis("vs", "PlayfairI", 70, (245, 238, 226), 0, 12, 2.0, w=600), W/2, H*.194, q); tampal(o, tulis("RAYA SEKARANG", "Playfair", 116, (236, 246, 250), 2, 16, 2.0, w=800), W/2, H*.250, q)
     for i, th in (("c1", "MALAM RAYA"), ("d1", "PAGI RAYA"), ("e1", "DUIT RAYA"), ("b1", "PERSIAPAN RAYA")):        # nama babak
         if i in J and not TEGAK:
             a = J[i]["mula"]-.2; al = LS((t-a)/.4)*(1-LS((t-a-2.6)/.5))
             if al > 0: x = 96; g = tulis(th, "Poppins-Medium", 27, (248, 240, 226), 7); tampal(o, g, x+22+g.shape[1]/2-40, 98, al); o[74:122, x:x+4] = o[74:122, x:x+4]*(1-al)+R3(1, .80, .44)*al
     a = J["f7"]["tamat"]+.3
     if t > a:
-        q = lambda d, l=.9: LS((t-a-d)/l); y0 = .40 if not TEGAK else .33; k = 1. if not TEGAK else .70
+        q = lambda d, l=.9: LS((t-a-d)/l)
+        if TEGAK: o *= (1-.66*q(0)*np.float32(np.exp(-((np.arange(H)-H*.14)/(H*.12))**2)+1.1*np.exp(-((np.arange(H)-H*.80)/(H*.04))**2)))[:, None, None]
+        y0 = .40 if not TEGAK else .125; k = 1. if not TEGAK else .70
         tampal(o, tulis("Selamat Hari Raya Aidilfitri", "Playfair", int(112*k), (255, 226, 168), 1, 16, w=700), W/2, H*y0, q(.0)); tampal(o, tulis("Maaf zahir dan batin", "PlayfairI", int(66*k), (248, 242, 232), 1, 12, w=500), W/2, H*(y0+(.125 if not TEGAK else .06)), q(.7))
-        tampal(o, tulis("Watak, suara dan gambar dijana dengan AI  ·  Muzik asal", "Poppins-Medium", int(24*(1 if not TEGAK else 1.15)), (235, 230, 220), 1), W/2, H*(.90 if not TEGAK else .80), q(1.4)*.85)
+        tampal(o, tulis("Watak, suara dan gambar dijana dengan AI  ·  Muzik asal", "Poppins-Medium", int(24*(1 if not TEGAK else 1.2)), (248, 244, 236), 1, 6, 2.2), W/2, H*(.90 if not TEGAK else .80), q(1.4))
 def bingkai(n):
     t = n/FPS; L = [s for s in S if s["a"] <= t < s["b"]] or [S[-1]]; o = penuh(L[0], t)
     for a, b in zip(L, L[1:]):
