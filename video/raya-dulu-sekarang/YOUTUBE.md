@@ -23,7 +23,12 @@ Selamat Hari Raya Aidilfitri. Maaf zahir dan batin. 💚
 
 ### Bab
 
-@@BAB@@
+0:00 Pembukaan
+0:18 Persiapan raya
+0:47 Malam raya
+1:18 Pagi raya
+1:44 Duit raya
+2:02 Makna raya yang sebenar
 
 ### Penafian
 
