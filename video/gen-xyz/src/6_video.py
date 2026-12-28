@@ -172,6 +172,9 @@ def hiasan(o, t):
         if e == "z" and [q["p"] for q in S if q["a"] <= t][-1] in ("z2", "z3"):                         # hati terapung seperti siaran langsung
             for i in range(9):
                 u = ((t*.42+i*.137) % 1); x = W-120-70*DB[i, 0]+38*np.sin(u*7+i); y = H*.62-u*820; r = 24+18*DB[i, 1]; c = [(1, .28, .48), (.75, .40, 1), (.25, .85, 1)][i % 3]; a = float(np.sin(np.pi*u))**.6; k = np.linspace(0, 2*np.pi, 40); P = np.stack([16*np.sin(k)**3, -(13*np.cos(k)-5*np.cos(2*k)-2*np.cos(3*k)-np.cos(4*k))], 1)*r/16+(x, y); x0, y0 = np.maximum(P.min(0).astype(int)-2, 0); x1, y1 = P.max(0).astype(int)+3; lapis(o, R3(*c), a*.92, lambda m: cv2.fillPoly(m, [np.int32((P-(x0, y0))*8)], 255, cv2.LINE_AA, 3), x0, y0, min(x1, W), y1)
+    s = next(x for x in S if x["p"] == "s1"); q = t-s["a"]
+    if 0 <= q and t < s["b"]+.1:                               # tajuk fakta kelima
+        ka = float(sm(0, .25, q)*(1-sm(s["b"]-.25, s["b"], t))); timbul(o, "5", 300, WARNA["h"], 230, 330, .9*np.exp(-q*2.4)*np.cos(q*5)-.22, sk=max(lantun(q/.5), .05), al=ka); tampal(o, tulis("FAKTA", 58, KRIM, 7, jarak=10), 640, 222, ka); tampal(o, tulis("SATU", 116, KRIM, 11), 640, 318, ka, max(lantun((q-.1)/.4), .05)); tampal(o, tulis("PERSAMAAN", 92, WARNA["h"], 10), 665, 426, ka, max(lantun((q-.2)/.4), .05))
     if t < S[3]["a"]-.12:                                     # kad zaman dalam babak pembuka
         s = [s for s in S[:3] if s["a"] <= t][-1]; q = t-s["a"]; k = kw(("h1", "h2", "h3")[S.index(s)], "jen")-.05
         if t > k: tampal(o, tulis("GEN "+s["e"].upper(), 200, WARNA[s["e"]], 16), W/2, 1345, 1, max(lantun((t-k)/.35), .05), 4*np.exp(-(t-k)*5)-3)
