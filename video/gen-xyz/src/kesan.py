@@ -1,5 +1,5 @@
 """Gerak halus pada plat: ayun = (x, y, jejari x, jejari y, amplitud x, amplitud y, laju, gelombang), koordinat pecahan plat.
-skrin = empat penjuru skrin (kiri atas, kanan atas, kanan bawah, kiri bawah); muka = ketinggian fokus apabila plat dipotong melintang."""
+skrin = empat penjuru skrin (kiri atas, kanan atas, kanan bawah, kiri bawah); muka = ketinggian fokus apabila plat dipotong melintang; gelendong = (x, y, jejari) yang berpusing."""
 kepala = lambda x, y, r=.16, a=.0060, w=2.0: (x, y, r, r*.62, a, a*.42, w, 0)
 tangan = lambda x, y, r=.10, a=.0060, w=3.4: (x, y, r, r*.6, a*.6, a*.7, w, 0)
 KESAN = {
@@ -19,4 +19,7 @@ KESAN = {
  "z3": dict(ayun=[kepala(.46, .37, .20, .0070, 3.0), tangan(.62, .75, .12, .0080, 9.0), tangan(.68, .67, .10, .0070, 10.5)]),
  "z4": dict(ayun=[kepala(.38, .42, .13, .0055, 2.0), kepala(.55, .25, .13, .0065, 2.6), kepala(.77, .40, .13, .0065, 3.0), tangan(.77, .62, .10, .0035, 4)]),
  "z5": dict(ayun=[kepala(.57, .32, .20, .0060, 2.0), tangan(.48, .60, .10, .0100, 4.0), (.20, .50, .14, .09, .0090, .0070, 3.2, 3)]),
+ "x3": dict(gelendong=[(.347, .372, .038), (.390, .524, .038)], ayun=[tangan(.86, .47, .22, .0110, 9.0), (.25, .75, .30, .2, .0020, .0020, 1.5, 0), (.62, .75, .07, .16, .0100, .0020, 3.0, 2)]),
+ "m1": dict(gelendong=[(.553, .466, .030), (.732, .466, .030)]),
+ "s1": dict(ayun=[kepala(.18, .40, .13, .0060, 2.6), kepala(.50, .38, .12, .0055, 2.1), kepala(.80, .39, .13, .0060, 2.9), tangan(.43, .56, .10, .0045, 3.0)]),
 }

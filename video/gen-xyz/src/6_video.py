@@ -81,6 +81,8 @@ def sarikata(o, t):
 def kamera(p, u, cw, ch, z, f, k, t, ui=None):
     im, d = plat(p); PH, PW = im.shape[:2]; A = (cw/ch)/(PW/PH); ue = .55*u+.45*float(sm(0, 1, u)); Z = z[0]*(z[1]/z[0])**ue*max(A, 1); fx, fy = f[0][0]+(f[1][0]-f[0][0])*ue, f[0][1]+(f[1][1]-f[0][1])*ue; hw, hh = .5*A/Z, .5/Z; fx = float(np.clip(fx, hw, 1-hw)) if hw < .5 else .5; fy = float(np.clip(fy, hh, 1-hh)) if hh < .5 else .5
     if ui is not None: im = ui(im)
+    for x, y, r in KESAN.get(p, {}).get("gelendong", ()):                                    # gelendong kaset berpusing
+        im = im if im is not plat(p)[0] else im.copy(); r = int(r*PW); x, y = int(x*PW), int(y*PH); q = im[y-r:y+r, x-r:x+r]; g_ = cv2.warpAffine(q, cv2.getRotationMatrix2D((r-.5, r-.5), -t*150, 1), (2*r, 2*r), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32); v, u_ = np.mgrid[-r:r, -r:r]+.5; m_ = np.clip((r-3-np.hypot(u_, v))/4+.5, 0, 1).astype(np.float32)[..., None]; im[y-r:y+r, x-r:x+r] = np.clip(q*(1-m_)+g_*m_, 0, 255).astype(np.uint8)
     qw, qh = max(cw//4, 8), max(ch//4, 8); u4, v4 = grid(qw, qh); bx, by = fx+(u4-.5)*A/Z, fy+(v4-.5)/Z; da = cv2.remap(d, bx*d.shape[1]-.5, by*d.shape[0]-.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); kk = .9*k*(ue-.5); zz = 1+kk*(da-.45); fa = sum(map(ord, p)) % 7
     mx = fx+(bx-fx)/zz+.0110*np.sin(t*.9+fa)*(da-.45)+.0014*np.sin(t*1.3+1); my = fy+(by-fy)/zz+.0030*np.sin(t*.8+fa)*(da-.45)+.0008*np.sin(t*1.1)
     for x, y, rx, ry, ax, ay, w, g in KESAN.get(p, {}).get("ayun", ()): G = np.exp(-(((mx-x)/rx)**2+((my-y)/ry)**2)); mx, my = mx+ax*G*np.sin(t*w+g*(mx*9+my*13)), my+ay*G*np.sin(t*w*.83+1+g*(mx*7))
@@ -117,14 +119,14 @@ def tiga(s, t, u):
     return o
 SET = [("TELEFON", ("p1", "p2", "p3"), ("TELEFON\nRUMAH", "TELEFON\nNOKIA", "SMARTPHONE")), ("MUZIK", ("m1", "m2", "m3"), ("KASET", "CD & MP3", "SPOTIFY &\nYOUTUBE MUSIC"))]
 def jalur(s, t, u):
-    nama, P, L = SET[s["set"]]; g = grid(W, H)[1][..., None]; o = np.broadcast_to(R3(.075, .06, .12)*(1-g)+R3(.02, .02, .05)*g, (H, W, 3)).astype(np.float32).copy(); q = t-s["a"]; BH, y0 = 372, 344
+    nama, P, L = SET[s["set"]]; g = grid(W, H)[1][..., None]; o = np.broadcast_to(R3(.075, .06, .12)*(1-g)+R3(.02, .02, .05)*g, (H, W, 3)).astype(np.float32).copy(); q = t-s["a"]; BH, y0 = 430, 344
     for i, e in enumerate("xyz"):
         y = y0+i*(BH+14); a = t-s["tik"][i]; on = float(sm(-.06, .10, a)); fok = on*(1-(float(sm(-.1, .12, t-s["tik"][i+1])) if i < 2 else 0)); c = gred(kamera(P[i], u, W, BH, (1.0+.05*fok, 1.12+.05*fok), ((.5, .5),)*2, .3, t)[0], e if e != "y" else "n", t); w = np.float32(WARNA[e][::-1])/255
         c = c*(.16+.84*on*(.72+.28*fok)); gl = (1-np.clip(c, 0, 1))*float(np.exp(-max(a, 0)*7))*(a > -.04)*.8; c = c+gl*w; k = np.exp(-(np.arange(W)/(W*.44))**4)[None, :, None].astype(np.float32); c = c*(1-.62*k*on)
         cv2.rectangle(c, (0, 0), (15, BH), w.tolist(), -1); dx = (1-luar((q-.07*i)/.35))*W*(1 if i % 2 else -1); tampal(c, tulis("GEN "+"XYZ"[i], 50, WARNA[e], 6), 60+F(50).getlength("GEN X")/2, 74 if on > .5 else BH/2)
         if on > .02:
-            ba = L[i].split("\n"); sz = 82 if len(max(ba, key=len)) < 11 else 64
-            for j, b in enumerate(ba): z = lantun((a+.02-.06*j)/.32); tampal(c, tulis(b, sz, KRIM, 9), 60+F(sz).getlength(b)/2-60*(1-z), BH/2+34+(j-(len(ba)-1)/2)*sz*1.12, float(np.clip(on*2-1, 0, 1)))
+            ba = L[i].split("\n"); sz = 82 if len(max(ba, key=len)) < 11 else 58
+            for j, b in enumerate(ba): z = lantun((a+.02-.06*j)/.32); tampal(c, tulis(b, sz, KRIM, 9), 60+F(sz).getlength(b)/2-60*(1-z), BH/2+22+(j-(len(ba)-1)/2)*sz*1.12, float(np.clip(on*2-1, 0, 1)))
         else: tampal(c, tulis("?", 200, WARNA[e], 0, kuat=.3), W*.72, BH/2, .5)
         M = np.float32([[1, 0, dx], [0, 1, 0]]); c = cv2.warpAffine(c, M, (W, BH)) if abs(dx) > 1 else c; o[y:y+BH] = c if abs(dx) <= 1 else np.where(cv2.warpAffine(np.ones((BH, W), np.uint8), M, (W, BH))[..., None] > 0, c, o[y:y+BH])
     tampal(o, tulis("FAKTA 4: BEZA PALING KETARA", 46, WARNA["n"], 5), W/2, 166); z = lantun((q-.05)/.35); tampal(o, tulis(nama, 104, KRIM, 10), W/2, 262, 1, max(z, .05)); return o
