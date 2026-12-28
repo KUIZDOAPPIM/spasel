@@ -134,11 +134,11 @@ def penuh(s, t):
         if 2 < x < D-2:
             G = np.exp(-((np.arange(D)-x)/9.)**2)*.55+(np.abs(np.arange(D)-x) < 2.2); G = np.clip(G, 0, 1).astype(np.float32)[(slice(None), None, None) if TEGAK else (None, slice(None), None)]; o = o*(1-G)+R3(1, .84, .52)*G
         al = LS((q-.35)/.3)*(1-LS((q-1.95)/.25))
-        g = np.float32(np.exp(-(np.arange(H)/(H*.13))**2))*.62*al
+        g = np.float32(np.exp(-(np.arange(H)/(H*.13))**2 if TEGAK else -((np.arange(H)-H*.775)/(H*.12))**2))*.62*al
         if TEGAK: g = g+np.roll(g, H//2)*(np.arange(H) >= H//2)
         o *= (1-g)[:, None, None].astype(np.float32)
         if TEGAK: label(o, "1980", "RAYA DULU", W/2, 150, al, 1.3); label(o, "2026", "RAYA SEKARANG", W/2, H/2+110, al, 1.3)
-        else: label(o, "1980", "RAYA DULU", W*.25, 96, al); label(o, "2026", "RAYA SEKARANG", W*.75, 96, al)
+        else: label(o, "1980", "RAYA DULU", W*.25, H*.745, al); label(o, "2026", "RAYA SEKARANG", W*.75, H*.745, al)
         return o
     o = syot(s, t)
     if s.get("cetak"): o = cetak(o, s["a"], t, s)
