@@ -12,7 +12,7 @@ def web(n):
     d.text((330, 186), ("Kawan saya (248)", "Lagu profil saya", "Apa yang anda fikirkan?")[n], font=F(B, 32), fill=tx)
     if n == 0:
         for i in range(8): x, y = 330+152*(i % 4), 240+190*(i//4); c = ((226, 142, 34), (90, 160, 90), (200, 90, 110), (70, 130, 190))[i % 4]; d.rectangle((x, y, x+136, y+136), fill=c); orang(d, x, y, 136, (250, 250, 250)); d.rectangle((x, y+142, x+110, y+154), fill=(150, 180, 178))
-        d.text((330, 634), "★ ★ ★ ★ ★   testimoni baharu!", font=F(M, 24), fill=(226, 120, 20))
+        [d.polygon([(346+36*i+(15 if k % 2 == 0 else 6.5)*np.sin(k*np.pi/5), 650-(15 if k % 2 == 0 else 6.5)*np.cos(k*np.pi/5)) for k in range(10)], fill=(226, 120, 20)) for i in range(5)]; d.text((530, 632), "testimoni baharu!", font=F(M, 24), fill=(226, 120, 20))
     elif n == 1:
         d.rounded_rectangle((330, 240, 930, 350), 10, fill=(50, 60, 110)); d.polygon([(356, 262), (356, 328), (412, 295)], fill="white"); [d.rectangle((440+i*16, 330-h, 450+i*16, 330), fill=(120, 190, 255)) for i, h in enumerate(np.random.default_rng(3).integers(10, 74, 29))]
         d.text((330, 372), "Kawan teratas", font=F(B, 28), fill=tx)
@@ -35,7 +35,7 @@ def suap(n):
         hati(d, x, 560, 34, (255, 60, 100)); d.text((x-42, 600), "98K", font=F(B, 28), fill=P); d.rounded_rectangle((x-34, 680, x+34, 732), 18, fill=P); d.polygon([(x-20, 726), (x+2, 726), (x-22, 752)], fill=P); d.text((x-38, 756), "2.1K", font=F(B, 28), fill=P); d.polygon([(x-34, 850), (x+34, 880), (x-34, 910), (x-20, 880)], fill=P); d.text((28, H-170), "@budak_gen_z", font=F(B, 34), fill=P); d.text((28, H-122), "Cabaran hari ini!", font=F(M, 30), fill=P)
     return cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2BGR)
 def tampal(im, sudut, ui):
-    """tampal antara muka ke dalam empat penjuru skrin plat, kekalkan sedikit cahaya asal"""
+    """tampal antara muka ke dalam empat penjuru skrin plat, ikut bentuk skrin sebenar (bucu bulat, takuk)"""
     h, w = im.shape[:2]; p = np.float32([(x*w, y*h) for x, y in sudut]); x0, y0 = np.maximum(p.min(0).astype(int)-4, 0); x1, y1 = p.max(0).astype(int)+4; uh, uw = ui.shape[:2]; sk = (p[2, 1]-p[1, 1])/uh; ui = cv2.resize(ui, None, fx=sk, fy=sk, interpolation=cv2.INTER_AREA) if sk < .8 else ui; uh, uw = ui.shape[:2]
     H = cv2.getPerspectiveTransform(np.float32([(0, 0), (uw, 0), (uw, uh), (0, uh)]), p-np.float32([x0, y0])); g = cv2.warpPerspective(ui, H, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR).astype(np.float32); m = np.zeros((y1-y0, x1-x0), np.uint8); cv2.fillConvexPoly(m, ((p-np.float32([x0, y0]))*16).astype(np.int32), 255, cv2.LINE_AA, 4); m = cv2.GaussianBlur(m, (0, 0), 1.2).astype(np.float32)[..., None]/255
-    q = im[y0:y1, x0:x1].astype(np.float32); im = im.copy(); im[y0:y1, x0:x1] = np.clip(q*(1-m)+(g*.93+q*.05)*m, 0, 255).astype(np.uint8); return im
+    q = im[y0:y1, x0:x1].astype(np.float32); putih = cv2.GaussianBlur(cv2.morphologyEx((q.min(2) > 175).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 1.4)[..., None]; m = m*putih; im = im.copy(); im[y0:y1, x0:x1] = np.clip(q*(1-m)+(g*.93+q*.05)*m, 0, 255).astype(np.uint8); return im

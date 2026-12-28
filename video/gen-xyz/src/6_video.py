@@ -70,10 +70,10 @@ SK = kumpul()
 def era(t): return next((s["e"] for s in reversed(S) if s["a"] <= t), "n")
 def sarikata(o, t):
     for a, b, g, id_ in SK:
-        if not a <= t < b or id_ in ("b1", "b2", "b3", "c1", "c2", "c3"): continue
+        if not a <= t < b or id_ in ("b1", "b2", "b3", "c1", "c2", "c3") or (id_ in ("h1", "h2", "h3") and g[-2:][0][2] == "Gen"): continue
         kt = [k[2].strip(",.:").upper() for k in g]; saiz = 92; rg = 36; LB = lambda s: sum(F(s).getlength(k) for k in kt)+rg*(len(kt)-1)
         while LB(saiz) > 900: saiz -= 4
-        x = W/2-LB(saiz)/2; masuk = lantun((t-a)/.30); y = (H*.715 if id_ != "s2" else 1286)+26*(1-masuk); al = float(np.clip((t-a)/.07, 0, 1)); e = era(t)
+        x = W/2-LB(saiz)/2; masuk = lantun((t-a)/.30); y = (302 if id_ == "z2" and a > J["z2"]["mula"]+1 and t < S[[s["p"] for s in S].index("z3")]["a"] else H*.715 if id_ != "s2" else 1286)+26*(1-masuk); al = float(np.clip((t-a)/.07, 0, 1)); e = era(t)
         for k, (ka, kb, _), j in zip(kt, g, range(9)):
             w = F(saiz).getlength(k); nx = g[j+1][0] if j+1 < len(g) else b; on = ka-.04 <= t < nx-.04; sk = 1+(.10*np.exp(-(t-ka+.04)*7)+.04 if on else 0); tampal(o, tulis(k, saiz, WARNA[e] if on else KRIM, 11), x+w/2, y, al, sk*(.8+.2*masuk)); x += w+rg
 
@@ -138,7 +138,7 @@ def akhir(o, s, t):
     c2, k3 = J["c2"]["mula"], [kw("c3", x) for x in ("laik", "syer", "sabskraib")]; z = lantun((q-.05)/.4); timbul(o, "ANDA", 170, KRIM, W/2, 215, .5*np.exp(-q*3)+.07*np.sin(t*2), sk=max(z, .05)); timbul(o, "GENERASI APA?", 122, WARNA["n"], W/2, 362, -.4*np.exp(-q*3)+.06*np.sin(t*2+1), sk=max(lantun((q-.15)/.4), .05))
     for i, (e, n, th) in enumerate((("x", "GEN X", "1965–1980"), ("y", "GEN Y", "1981–1996"), ("z", "GEN Z", "1997–2012"))):
         z = lantun((q-.45-.13*i)/.4); x = W/2+(i-1)*335
-        if q > .45+.13*i: tampal(o, pil(316, 196, (18, 14, 28), .86, 30, WARNA[e]), x, 960+60*(1-z)); tampal(o, tulis(n, 66, WARNA[e], 0), x, 933+60*(1-z)); tampal(o, tulis(th, 44, KRIM, 0), x, 1007+60*(1-z))
+        if q > .45+.13*i: tampal(o, pil(316, 160, (18, 14, 28), .88, 30, WARNA[e]), x, 985+60*(1-z)); tampal(o, tulis(n, 66, WARNA[e], 0), x, 962+60*(1-z)); tampal(o, tulis(th, 44, KRIM, 0), x, 1028+60*(1-z))
     if t > c2-.1:
         z = lantun((t-c2+.1)/.4); tampal(o, tulis("TINGGALKAN TAHUN KELAHIRAN", 54, KRIM, 8), W/2, 1128, 1, z); tampal(o, tulis("ANDA DI RUANG KOMEN!", 54, KRIM, 8), W/2, 1194, 1, z)
         a = float(sm(c2+.3, c2+.6, t)); tampal(o, pil(620, 96, (250, 250, 252), 1., 48), W/2, 1290, a); n = int(np.clip((t-c2-.7)/.16, 0, 4)); ty = "1987"[:n]+("|" if int(t*3) % 2 else ""); tampal(o, tulis("Tahun lahir saya: ", 38, (90, 90, 104), 0, 0, 0, "Poppins-Medium"), W/2-90, 1294, a); tampal(o, tulis(ty or " ", 46, (30, 30, 40), 0, 0, 0), W/2+165, 1294, a)
@@ -170,7 +170,7 @@ def hiasan(o, t):
                 u = ((t*.42+i*.137) % 1); x = W-120-70*DB[i, 0]+38*np.sin(u*7+i); y = H*.62-u*820; r = 24+18*DB[i, 1]; c = [(1, .28, .48), (.75, .40, 1), (.25, .85, 1)][i % 3]; a = float(np.sin(np.pi*u))**.6; k = np.linspace(0, 2*np.pi, 40); P = np.stack([16*np.sin(k)**3, -(13*np.cos(k)-5*np.cos(2*k)-2*np.cos(3*k)-np.cos(4*k))], 1)*r/16+(x, y); x0, y0 = np.maximum(P.min(0).astype(int)-2, 0); x1, y1 = P.max(0).astype(int)+3; q_ = o[y0:y1, x0:x1]; m = np.zeros(q_.shape[:2], np.float32); cv2.fillPoly(m, [np.int32((P-(x0, y0))*8)], 1., cv2.LINE_AA, 3); q_ += (R3(*c)-q_)*m[..., None]*a*.92
     if t < S[3]["a"]-.12:                                     # kad zaman dalam babak pembuka
         s = [s for s in S[:3] if s["a"] <= t][-1]; q = t-s["a"]; k = kw(("h1", "h2", "h3")[S.index(s)], "jen")-.05
-        if t > k: tampal(o, tulis("GEN "+s["e"].upper(), 200, WARNA[s["e"]], 16), W/2, 330, 1, max(lantun((t-k)/.35), .05), 4*np.exp(-(t-k)*5)-3)
+        if t > k: tampal(o, tulis("GEN "+s["e"].upper(), 200, WARNA[s["e"]], 16), W/2, 1345, 1, max(lantun((t-k)/.35), .05), 4*np.exp(-(t-k)*5)-3)
 def peralih(o, s, z):
     """z < 0: imej keluar, z > 0: imej masuk (saat dari titik suntingan)"""
     j = s["t"]; masuk = z >= 0; d = .22 if masuk else .13; q = 1-min(abs(z)/d, 1)

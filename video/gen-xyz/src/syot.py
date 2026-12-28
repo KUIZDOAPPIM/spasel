@@ -15,6 +15,6 @@ def muat(K):
     s(m("z3"), "z5", "z", (1.02, 1.12), t="glic"); s(kw("z3", "juru")-.10, "z4", "z", (1.12, 1.02), t="sebat")
     s(m("b1", -.18), "jalur", "n", t="zum", set=0, tik=[kw("b2", "jen", 0), kw("b2", "jen", 1), kw("b2", "jen", 2)]); s(m("b3", -.05), "jalur", "n", t="sebat", set=1, tik=[kw("b3", "kaset"), kw("b3", "sidi"), kw("b3", "spotifai")])
     s(m("s1", -.18), "s1", "h", (1.16, 1.02), k=.26, t="lembut"); s(m("s2", .05), "kawan", "h", t="lembut", tik=[kw("s2", "nostalgia"), kw("s2", "pengalaman"), kw("s2", "cara")])
-    s(m("c1", -.18), "s2", "n", (1.0, 1.05), ((.5, .5), (.5, .5)), .16, "zum", akhir=True)
+    s(m("c1", -.18), "s2", "n", (1.10, 1.13), ((.51, .57), (.51, .57)), .12, "zum", akhir=True)
     for i, q in enumerate(S): q["b"] = S[i+1]["a"] if i+1 < len(S) else T
     return S, J, T, kw
