@@ -57,12 +57,13 @@ def bahagian(a, b, gaya, mulabar, bpm, naik=0):
             melodi(t, bt, bar, "piano", 58+naik*10*i/n, 0, False, 1.15)
             if gaya == "piano2": melodi(t, bt, bar, "suling" if i % 16 >= 8 else "celo", 44, 0 if i % 16 >= 8 else -1)
     return mulabar+n
-q = bahagian(3.0, m("b1", -.35), "subuh", 0, 66)
-q = bahagian(m("b1", -.35), m("b5", -.45), "dulu", 0, 98); q = bahagian(m("b5", -.45), m("c1", -.55), "kini", q, 104)
-q = bahagian(m("c1", -.55), m("c5", -.55), "malam", 8, 84); q = bahagian(m("c5", -.55), m("d1", -.55), "kini", 0, 104)
-q = bahagian(m("d1", -.55), m("d4", -.45), "dulu", 0, 90); q = bahagian(m("d4", -.45), m("e1", -.55), "kini", q, 104)
-q = bahagian(m("e1", -.55), m("e3", -.45), "dulu", 0, 100); q = bahagian(m("e3", -.45), m("f1", -1.0), "kini", 4, 104)
-q = bahagian(m("f1", -.7), m("f4", -.6), "piano", 0, 60); a = m("f4", -.6); q = bahagian(a, m("f7", -.7), "piano2", 8, 62, 1)
+# (baris mula, anjakan, gaya, bar tema, bpm, naik); setiap bahagian tamat apabila bahagian seterusnya bermula
+SUSUN = [("a1", -.8, "subuh", 0, 66, 0), ("b1", -.35, "dulu", 0, 98, 0), ("b5", -.45, "kini", None, 104, 0), ("c1", -.55, "malam", 8, 84, 0), ("c5", -.55, "kini", 0, 104, 0), ("d1", -.55, "dulu", 0, 90, 0), ("d4", -.45, "kini", None, 104, 0),
+         ("e1", -.55, "dulu", 0, 100, 0), ("e3", -.45, "kini", 4, 104, 0), ("f1", -.7, "piano", 0, 60, 0), ("f4", -.6, "piano2", 8, 62, 1)]
+if "a2" not in J: SUSUN = [("a1", -.7, "subuh", 0, 70, 0), ("b1", -.35, "dulu", 0, 98, 0), ("b5", -.4, "kini", None, 104, 0), ("c4", -.4, "malam", 8, 90, 0), ("c5", -.4, "kini", 0, 104, 0), ("d3", -.4, "dulu", 0, 94, 0), ("d4", -.4, "kini", None, 104, 0), ("e1", -.4, "dulu", 0, 100, 0), ("e4", -.4, "kini", 4, 104, 0), ("f6", -.6, "piano2", 12, 66, 1)]
+q = 0
+for i, (id_, d, gaya, bar, bpm, naik) in enumerate(SUSUN):
+    a = m(id_, d); b = m(*SUSUN[i+1][:2]) if i+1 < len(SUSUN) else m("f7", -.7); q = bahagian(a, b, gaya, q if bar is None else bar, bpm, naik)
 z = m("f7", -.7)                                          # kord akhir, akordion mengingat semula tema
 for x in "F2 C3 F3 A3 C4 F4 A4".split(): main(z, "piano", x, 58, 7); main(z, "gesek", nt(x)+(12 if nt(x) < 48 else 0), 50, T-z-1)
 melodi(z+.4, .92, baca(A)[4], "akordion", 40, 0, True); melodi(z+.4+3.68, .98, [("F4", 4)], "akordion", 36)

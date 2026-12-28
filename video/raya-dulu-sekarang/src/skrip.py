@@ -36,5 +36,6 @@ BARIS = [
  ("f7", "Selamat Hari Raya~, Aidilfitri.", -18, -6, 0),
 ]
 V0, EKOR = 3.8, 6.8                       # saat suara bermula; saat selepas perkataan terakhir
+PENDEK = {"a1": .55, "b1": .5, "b5": .55, "c4": .55, "c5": .6, "d3": .75, "d4": .55, "e1": .5, "e4": .9, "f6": .8, "f7": 0}      # versi 9:16: baris dipilih dan jeda
 SEBUT = lambda t: t.replace("~", "")      # untuk enjin suara
 TULIS = lambda t: t.replace("~,", "")     # untuk sari kata

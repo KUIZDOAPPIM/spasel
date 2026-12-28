@@ -2,7 +2,8 @@
 import asyncio, json, os, subprocess, sys, edge_tts, numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, fftconvolve
-from skrip import BARIS, V0, EKOR, SEBUT, TULIS
+from skrip import BARIS, V0, EKOR, SEBUT, TULIS, PENDEK
+if os.environ.get('PENDEK'): BARIS = [(*b[:4], PENDEK[b[0]]) for b in BARIS if b[0] in PENDEK]; V0, EKOR = 1.0, 4.4
 K = sys.argv[1]; os.makedirs(K+"/klip", exist_ok=True); SR = 48000; X = .965          # X: nada+forman turun sedikit supaya lebih matang
 async def jana(sem, i, t, r, p):
     f = f"{K}/klip/{i}"; kunci = [SEBUT(t), r, p]
