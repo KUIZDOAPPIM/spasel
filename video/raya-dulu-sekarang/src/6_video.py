@@ -63,7 +63,7 @@ def syot(s, t, cw=None, ch=None, f=None, z=None):
     """lukis satu syot pada kanvas cw x ch (float 0..1, BGR)"""
     cw = cw or W; ch = ch or H; p = s["p"]; im, d, hang = plat(p); PH, PW = im.shape[:2]; u = float(np.clip((t-s["a"])/(s["b"]-s["a"]), 0, 1)); ue = .5*u+.5*LS(u); K = KESAN.get(p, {}); U, V = grid(cw, ch)
     z0, z1 = z or s["z"]; Z = z0*(z1/z0)**ue; f0, f1 = f or s["f"]; 
-    if f is None and TEGAK and "tegak" in K: f0 = f1 = K["tegak"]
+    if f is None and cw < ch and "tegak" in K: f0, f1 = K["tegak"] if isinstance(K["tegak"][0], tuple) else (K["tegak"], K["tegak"])
     fx, fy = f0[0]+(f1[0]-f0[0])*ue, f0[1]+(f1[1]-f0[1])*ue; A = cw/ch/(16/9)                    # lebar tetingkap berbanding plat
     if A > 1: Z = Z*A
     hw, hh = .5*A/Z, .5/Z; fx = float(np.clip(fx, hw, 1-hw)) if hw < .5 else .5; fy = float(np.clip(fy, hh, 1-hh)) if hh < .5 else .5
@@ -128,7 +128,7 @@ def cetak(o, t0, t, s):                       # gambar bercetak dengan bingkai p
 def penuh(s, t):
     q = t-s["a"]; b = s.get("belah")
     if b and q < 2.75:                          # skrin bercerai: garis masuk dari kanan, berhenti di tengah, kemudian menyapu ke kiri
-        X = 1-.5*LS(q/.55)-.5*LS((q-2.05)/.65); lama = dict(p=b[0], a=s["a"]-1.5, b=s["a"]+3.2, era="d", z=(b[2], b[2]*1.05), f=((b[1], .5), (b[1], .5)), k=.12, kelip=.3); fk = KESAN.get(s["p"], {}).get("belah", (.5, .5)); o = np.zeros((H, W, 3), np.float32); D = H if TEGAK else W; x = int(round(X*D))
+        X = 1-.5*LS(q/.55)-.5*LS((q-2.05)/.65); lama = dict(p=b[0], a=s["a"]-1.5, b=s["a"]+3.2, era="d", z=(b[2], b[2]*1.05), f=(b[1] if isinstance(b[1], tuple) else (b[1], .5),)*2, k=.12, kelip=.3); fk = KESAN.get(s["p"], {}).get("belah", (.5, .5)); o = np.zeros((H, W, 3), np.float32); D = H if TEGAK else W; x = int(round(X*D))
         if x > 8: a = syot(lama, t, W if TEGAK else x, x if TEGAK else H); (o.__setitem__(np.s_[:x], a) if TEGAK else o.__setitem__(np.s_[:, :x], a))
         if D-x > 8: a = syot(s, t, W if TEGAK else D-x, D-x if TEGAK else H, f=(fk, fk) if X > .02 else None); (o.__setitem__(np.s_[x:], a) if TEGAK else o.__setitem__(np.s_[:, x:], a))
         if 2 < x < D-2:
