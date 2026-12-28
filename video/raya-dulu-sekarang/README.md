@@ -17,7 +17,7 @@ Video nostalgia Aidilfitri, 2 minit 59 saat, 16:9 Full HD, bersama versi menegak
 
 - **Gambar:** dijana dengan model terbuka Z-Image Turbo (Apache 2.0), dibesarkan dengan Real-ESRGAN. Gerakan kamera dan persekitaran ditambah melalui peta kedalaman (Depth Anything V2 Small). Semua watak adalah rekaan.
 - **Suara narator:** suara AI Bahasa Melayu Malaysia (`ms-MY-OsmanNeural`).
-- **Takbir:** suara AI yang dilapis supaya terdengar seperti dari surau yang jauh. Untuk hasil terbaik, gantikan dengan rakaman takbir sebenar: letakkan rakaman itu di tempat `audio/takbir.m4a`.
+- **Takbir:** suara AI berbahasa Arab, diproses supaya terdengar seperti dari pembesar suara surau yang jauh. Untuk hasil terbaik, gantikan dengan rakaman takbir sebenar: letakkan rakaman itu di tempat `audio/takbir.m4a`.
 - **Muzik:** gubahan asal, dimainkan dengan bunyi instrumen FluidR3 GM (lesen MIT). Tiada lagu raya komersial digunakan.
 - **Kesan bunyi:** disintesis sepenuhnya dengan kod.
 - **Skrin telefon dan kod imbas:** rekaan semata-mata. Kod itu tidak boleh diimbas.

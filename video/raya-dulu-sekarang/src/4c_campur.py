@@ -10,7 +10,8 @@ if len(sys.argv) > 2:                               # versi pendek: ambil potong
     P = sys.argv[2]; Jp = {b["id"]: b for b in json.load(open(f"{P}/jadual.json"))["baris"]}; bu0 = wavfile.read(f"{P}/bunyi.wav")[1].astype(float); bu = np.zeros((N, 2)); I = list(J)
     for i, k in enumerate(I):
         a = max(0, J[k]["mula"]-.4) if i else 0; b = J[I[i+1]]["mula"]-.15 if i+1 < len(I) else T; s = int((Jp[k]["mula"]-(J[k]["mula"]-a))*SR); n = int(min(b-a, T-a)*SR); x = bu0[max(s, 0):max(s, 0)+n].copy(); e = min(int(.25*SR), len(x)//3); x[:e] *= np.linspace(0, 1, e)[:, None]; x[-e:] *= np.linspace(1, 0, e)[:, None]; o = int(a*SR); x = x[:N-o]; bu[o:o+len(x)] += x
-    tk1 = wavfile.read(f"{P}/takbir_1.wav")[1].astype(float); tk = np.zeros((N, 2)); n = min(int(7*SR), N); x = tk1[int(.6*SR):int(.6*SR)+n].copy(); x[-2*SR:] *= np.linspace(1, 0, 2*SR)[:, None]; tk[:n] += x; o = int(J["f7"]["mula"]*SR); x = tk1[int(.6*SR):int(.6*SR)+N-o]*.5; tk[o:o+len(x)] += x
+    x = wavfile.read(f"{P}/takbir_3.wav")[1].astype(float)[:, None]; tk = np.zeros((N, 2)); n = min(len(x), N); tk[:n] += x[:n]*.42
+    for a, g in ((J["f7"]["mula"]+.1, .24),): o = int(a*SR); y = x[:N-o]*g; tk[o:o+len(y)] += y
 else: bu, tk = baca(f"{K}/bunyi.wav"), baca(f"{K}/takbir.wav")
 if "c3" in J:                                       # radio lama
     a, b = J["c3"]["mula"], J["c4"]["mula"]-.3; q = (L(a-.5, a, t)*(1-L(b-.4, b+.1, t)))[:, None]; r = np.tanh(sosfilt(butter(3, [420, 2900], "bp", fs=SR, output="sos"), mu.mean(1))*9)/4.2; mu = mu*(1-q)+np.column_stack([r, r])*q

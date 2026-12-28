@@ -1,4 +1,4 @@
-"""Takbir (suara AI berbahasa Arab, berlapis seperti jemaah dari jauh) dan semua kesan bunyi disintesis -> takbir.wav, bunyi.wav. python 4b_bunyi.py KERJA"""
+"""Takbir (suara AI berbahasa Arab, seperti dari pembesar suara surau yang jauh) dan semua kesan bunyi disintesis -> takbir.wav, bunyi.wav. python 4b_bunyi.py KERJA"""
 import asyncio, json, os, subprocess, sys, edge_tts, numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -17,29 +17,26 @@ def gema(x, d=2.2, a=.02, lo=250, hi=3500):
 
 # ---------- takbir ----------
 AYAT = "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ. لَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ. اللَّهُ أَكْبَرُ، وَلِلَّهِ الْحَمْدُ."
-SUARA = ["ar-SA-HamedNeural", "ar-EG-ShakirNeural", "ar-JO-TaimNeural", "ar-KW-FahedNeural"]
+SUARA = ["ar-SA-HamedNeural"]
 async def tts(v, p):
     f = f"{K}/klip/tak_{v}.mp3"
     if os.path.exists(f): return
     for k in range(6):
         try: await edge_tts.Communicate(AYAT, v, rate="-32%", pitch=f"{p:+d}Hz", proxy=os.environ.get("HTTPS_PROXY")).save(f); return
         except Exception as x: print("ulang", v, repr(x)[:60]); await asyncio.sleep(1+k)
-async def semua(): await asyncio.gather(*[tts(v, p) for v, p in zip(SUARA, (-6, 0, -10, 4))])
+async def semua(): await asyncio.gather(*[tts(v, p) for v, p in zip(SUARA, (-6,))])
 asyncio.run(semua()); TK = []
 for v in SUARA:
     f = f"{K}/klip/tak_{v}.mp3"
     if os.path.exists(f):
         x = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-ar",str(SR),"-ac","1","-f","f32le","-"], capture_output=True, check=True).stdout, np.float32).astype(float); k = np.where(abs(x) > .01)[0]; TK.append(x[k[0]:k[-1]+4000])
-L = max(map(len, TK)); C = np.zeros(int(L*1.12)+SR)
-from scipy.signal import resample
-D0 = len(TK[0])
-for i, x in enumerate(TK):
-    f = f"{K}/klip/_t.wav"; wavfile.write(f, SR, x.astype(np.float32))                    # samakan tempo dengan suara pertama
-    x = np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-af",f"atempo={np.clip(len(x)/D0, .6, 1.8):.4f}","-ac","1","-f","f32le","-"], capture_output=True, check=True).stdout, np.float32).astype(float)
-    o = int([0, .05, .09, .13][i]*SR); C[o:o+len(x)] += x*[1, .7, .6, .6][i]
-kering = bp(C, 320, 3000); kering = np.append(kering, np.zeros(int(3.2*SR))); TAK = .55*kering+.9*gema(kering, 3.2)[:len(kering)]; TAK /= np.abs(TAK).max()
-Y[:] = 0; add(.4, tepi(TAK, .6, 1), .34, -.2); wavfile.write(f"{K}/takbir_1.wav", SR, Y[:N].astype(np.float32)); X = Y.copy(); print("takbir", round(len(TAK)/SR, 1), "s", len(TK), "suara")
-t0 = m("d2", -.1); Y[:] = 0; add(t0, tepi(TAK[:int(9*SR)], .8, 3), .15, .3); X += Y; Y[:] = 0; add(m("f7", .2), tepi(TAK, 1.5, 2), .13, 0); X += Y; wavfile.write(f"{K}/takbir.wav", SR, X[:N].astype(np.float32)); Y[:] = 0
+# satu suara bilal dari pembesar suara surau: salinan halus +-10 sen dan gema ringan supaya lafaz kekal jelas
+x = TK[0]; n = np.arange(len(x)); s1, s2 = (np.interp(n*f, n, x) for f in (1.004, .9965)); C = x.copy(); C[int(.011*SR):] += .28*s1[:-int(.011*SR)]; C[int(.017*SR):] += .28*s2[:-int(.017*SR)]
+def surau(c):
+    k = np.append(bp(c, 260, 3600), np.zeros(int(2.4*SR))); g = gema(k, 2.0, .045)[:len(k)]; y = k/np.sqrt((k**2).mean())+.42*g/np.sqrt((g**2).mean()); return y/np.abs(y).max()
+TAK = surau(C); TAK3 = surau(C[:int(5.9*SR)])                 # TAK3: tiga takbir penuh sahaja, supaya kalimah tauhid tidak terpotong apabila babak pendek
+Y[:] = 0; add(.4, TAK, .55, -.2); X = Y.copy(); print("takbir", round(len(TAK)/SR, 1), "s; pendek", round(len(TAK3)/SR, 1), "s"); wavfile.write(f"{K}/takbir_3.wav", SR, TAK3.astype(np.float32))
+Y[:] = 0; add(m("d2", -.1), TAK3, .24, .3); X += Y; Y[:] = 0; add(m("f7", .2), TAK3, .26, 0); X += Y; wavfile.write(f"{K}/takbir.wav", SR, X[:N].astype(np.float32)); Y[:] = 0
 
 # ---------- blok bunyi ----------
 def cengkerik(d):
