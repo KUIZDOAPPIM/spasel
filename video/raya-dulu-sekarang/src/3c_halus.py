@@ -16,8 +16,8 @@ for k in ids or sorted(os.path.basename(f)[:-4] for f in glob.glob(I+"/*.png")):
     if os.path.exists(f) and os.path.getmtime(f) > os.path.getmtime(f"{I}/{k}.png"): continue
     a = time.time(); e = [x.float() for x in D[k][0]]; im = cv2.imread(f"{I}/{k}.png"); H, W = im.shape[:2]; L = cv2.resize(im, (W*4, H*4), interpolation=cv2.INTER_CUBIC).astype(np.float32); y = .8*besar(im)+.2*L
     with torch.inference_mode():
-        for n, (cx, cy, w, s) in enumerate(POTONG.get(k, [(.5, .5, .62, .42)])):
-            cw = int(w*W*4)//16*16; ch = cw*9//16; x0 = int(np.clip(cx*W*4-cw/2, 0, W*4-cw)); y0 = int(np.clip(cy*H*4-ch/2, 0, H*4-ch)); c = cv2.resize(y[y0:y0+ch, x0:x0+cw]*.5+L[y0:y0+ch, x0:x0+cw]*.5, (768, 432), interpolation=cv2.INTER_AREA); z = halus(c, e, s, 50+n)
+        for n, (cx, cy, w, s, *lain) in enumerate(POTONG.get(k, [(.5, .5, .62, .42)])):
+            cw = int(w*W*4)//16*16; ch = cw*9//16; x0 = int(np.clip(cx*W*4-cw/2, 0, W*4-cw)); y0 = int(np.clip(cy*H*4-ch/2, 0, H*4-ch)); c = cv2.resize(y[y0:y0+ch, x0:x0+cw]*.5+L[y0:y0+ch, x0:x0+cw]*.5, (768, 432), interpolation=cv2.INTER_AREA); z = halus(c, [x.float() for x in D[lain[0]][0]] if lain else e, s, 50+n)
             z += cv2.GaussianBlur(c, (0, 0), 40)-cv2.GaussianBlur(z, (0, 0), 40); z = cv2.resize(.55*besar(np.clip(z, 0, 255).astype(np.uint8))+.45*cv2.resize(z, None, fx=4, fy=4, interpolation=cv2.INTER_CUBIC), (cw, ch), interpolation=cv2.INTER_AREA)
             b = int(ch*.09); m = np.ones((ch, cw), np.float32); r = np.arange(b)/b
             if x0 > 0: m[:, :b] *= r
