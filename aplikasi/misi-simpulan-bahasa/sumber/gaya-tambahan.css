@@ -1,0 +1,5 @@
+/* kad simpulan bahasa (kanan skrin) */
+.sb{left:55%;right:2.6%;top:5%;height:31%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--w);color:#fff;border-radius:2.4em}
+.sb h2{margin:0;font-weight:800;font-size:5.5em;line-height:1.05;white-space:nowrap}.sb .no{font-weight:800;font-size:2.6em;line-height:1;width:1.7em;height:1.7em;border-radius:50%;background:#fff;color:var(--w);display:grid;place-items:center;padding-top:.12em;margin-bottom:.12em}
+.kad2{position:absolute;left:55%;right:2.6%;background:var(--krim,#fff8e8);color:#1d1747;border-radius:1.8em;border:.5em solid #fff;box-shadow:0 .8em 2em rgba(20,12,60,.32);padding:1.1em 1.8em .9em;min-height:22%;display:flex;flex-direction:column;justify-content:center}
+.kad2 small{font-weight:800;font-size:1.9em;color:var(--w);line-height:1.15}.kad2 p{margin:0;font-weight:800;font-size:3.1em;line-height:1.14;text-wrap:balance}.kad2 p.ay{font-size:2.65em;font-weight:700}.kad2 b{color:var(--w);font-weight:800}

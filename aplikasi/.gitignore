@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+enjin/public/model/
+*.log
+*.tmp*
+**/sumber/frames/
+**/sumber/pratonton/
