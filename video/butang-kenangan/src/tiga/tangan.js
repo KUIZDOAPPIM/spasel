@@ -4,6 +4,8 @@ let A=null;export const muatTangan=async()=>A||(A=await(await fetch(staticFile('
 const geo=o=>{const g=new T.BufferGeometry();for(const[n,k]of[['position','P'],['normal','N'],['color','C']])g.setAttribute(n,new T.Float32BufferAttribute(o[k],3));g.setIndex(o.I);return g};
 export async function tangan(warna=0x2f86e6){const D=await muatTangan(),g=new T.Group(),mm=(q,m)=>{const o=new T.Mesh(q,m);o.castShadow=o.receiveShadow=true;o.frustumCulled=false;g.add(o);return o};
  mm(geo(D.kulit),new T.MeshPhysicalMaterial({vertexColors:true,roughness:.5,sheen:.4,sheenColor:new T.Color(0xff9a80),emissive:0x5a2412,emissiveIntensity:.18}));mm(geo(D.lengan),bahanO('kain',warna));
+ // sambungan lengan baju supaya hujungnya sentiasa di luar skrin walaupun menulis di bahagian atas halaman
+ const tb=new T.TubeGeometry(new T.CatmullRomCurve3([[10.6,3.03,12.5],[11.6,3.2,14.2],[13.1,3.45,17.2],[14.2,3.7,21],[14.9,3.9,26],[15.4,4,32]].map(v=>new T.Vector3(...v))),50,1.75,28);tb.setAttribute('color',new T.Float32BufferAttribute(new Float32Array(tb.attributes.position.count*3).fill(1),3));mm(tb,bahanO('kain',warna));
  // kuku
  for(const[n,r]of[['telunjuk',.30],['ibu',.36],['hantu',.27]]){const p=D.jari[n][0],a=new T.Vector3(...p[3]),b=new T.Vector3(...p[2]),d=a.clone().sub(b).normalize(),up=n==='ibu'?new T.Vector3(-.15,.55,.75):new T.Vector3(-.25,.85,-.25);up.addScaledVector(d,-up.dot(d)).normalize();const k=sph(r,mat(0xffd9c4,{roughness:.22}),0,0,0,[.82,.26,1.15],20),x=new T.Vector3().crossVectors(up,d);k.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,up,d));k.position.copy(a).addScaledVector(d,.10).addScaledVector(up,D.jari[n][1][3]-.10);g.add(k)}
  // pensel heksagon sepanjang paksi
