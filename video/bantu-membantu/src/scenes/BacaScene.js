@@ -1,0 +1,15 @@
+// Babak 7 (102-184.8 s): JOM MEMBACA! setiap ayat ditemani aksi yang menggambarkannya
+import {org,W,diam,G,S1,mix,ss,PI,clamp,kaunter,meja,letak,campur,dp,dulangPenuh,KL,lap} from './pentas.js';import {ibuBasuh,nabilaBangku,ayahLetak,nabilaPeti,ibuPeti} from './AdeganDapur.js';import {jalan} from './pentas.js';import {tenaga} from './VitaminScene.js';
+const o={sh:[0,1,-2,13],baca:1},L={...o,larut:.45};
+export const barisan=(t,tp=0,z=3.4)=>[['ayah',-2.55,2],['nabila',-.85,3],['nasri',.75,4],['ibu',2.35,1]].forEach(([n,x,s],i)=>org(n,t,{...diam(t,s),x,z,ry:-x*.08,senyum:1,...(tp===1?{L:G.lambai(-1,t+i*.3)}:tp===2?{L:G.tepuk(-1,t+i*.1),R:G.tepuk(1,t+i*.1)}:{})}));
+export default [
+[102,109.8,'dapur',[.6,3.4,14.2,0,3.35,2,35],[-.4,3.3,13.4,0,3.35,2,35],t=>{kaunter();meja({semua:1});barisan(t,t>103&&t<105?1:0)},{sh:[0,1,0,14],larut:.6,baca:0}],
+[109.8,118.4,'dapur',[-4.2,2.3,3.0,-6.3,1.25,-4.6,38],[-4.4,2.3,2.6,-6.2,1.25,-4.6,37],t=>{dp.meja(false);const u=t-112.4,k=clamp(u/3.0),a=u<0?0:k;org('nabila',t,{...(k>0&&k<1?jalan(W.nabila,t,1.7):diam(t,3)),x:mix(-7.2,-6.0,a),z:mix(-8.0,-3.6,a),ry:mix(.2,.55,ss(.8,1,a)),senyum:1,...(k>=1?{R:G.lambai(1,t)}:{})})},L],
+[118.4,125.4,'dapur',[-4.8,3.2,6.0,-4.6,2.45,-1.8,38],[-4.7,3.2,5.6,-4.6,2.45,-1.8,38],t=>{const u=t-118.4;ayahLetak(t,u,{kepala:[.1,.25,0]});letak('begHijau',-3.1,1.76,-.55,.1,.75);const q=((u*.5)%1),s=Math.floor(u*.5);const n=['susu','kacang','jagung','susu'][s%4];['susu','kacang','jagung'].slice(0,Math.min(3,s)).forEach((m,i)=>letak(m,-4.15+i*.0+(i-1)*.36,1.76,-.15));if(s<3)letak(n,mix(-3.7,-4.15+(s-1)*.36,q),1.76+.72*Math.sin(PI*Math.min(1,.2+q*.8)),mix(-.9,-.15,q));org('nasri',t,{...diam(t,4),x:-3.95,z:-2.2,ry:.05,senyum:1,L:{v:[-.2,.12+.06*S1(t*3),.8],pol:[-1,-.4,-.2],tapak:[1,0,.2],b:'buka'},R:{v:[.05,.12+.06*S1(t*3),.8],pol:[1,-.4,-.2],tapak:[-1,0,.2],b:'buka'},kepala:[.08,-.15,0]})},L],
+[125.4,131.9,'dapur',[3.5,3.3,5.0,3.9,2.85,-.8,37],[3.6,3.3,4.6,3.9,2.85,-.8,37],t=>{kaunter();org('ibu',t,{...diam(t,1),x:4.2,z:-.80,ry:-.12,senyum:1,kepala:[.03,.05*S1(t),.07*S1(t*1.2)],L:G.dada(-1),R:G.dada(1)})},L],
+[131.9,141.6,'dapur',[2.4,3.4,7.6,3.4,2.10,-.7,38],[2.8,3.4,7.2,3.5,2.10,-.7,38],t=>{kaunter();ibuBasuh(t,'ikan');nabilaBangku(t,{ry:.75,kepala:[.05,.15,0],R:G.dada(1),senyum:1})},L],
+[141.6,149.9,'dapur',[5.0,3.4,6.4,3.8,2.15,-.5,39],[4.6,3.4,6.1,3.8,2.15,-.5,39],t=>{kaunter({sawi:0});ibuBasuh(t,'sayur');nabilaBangku(t,{ry:.75,kepala:[.05,.15,0],R:G.dada(1),senyum:1})},o],
+[149.9,161.4,'ilmu',[-1.6,2.5,9.8,0,1.55,0,38],[1.4,2.5,9.4,0,1.55,0,38],t=>tenaga(t,1),{sh:[0,2,0,8],baca:1,larut:.45}],
+[161.4,172.6,'dapur',[2.4,3.4,7.6,3.4,2.05,-.7,38],[2.8,3.4,7.2,3.5,2.05,-.7,38],t=>{const a=t<165;kaunter(a?{}:{sawi:0});ibuBasuh(t,a?'ikan':'sayur');nabilaBangku(t,{ry:.75,kepala:[.05,.15,0],senyum:1})},L],
+[172.6,178.8,'dapur',[-3.8,3.1,.4,.0,1.55,-4.8,42],[-3.5,3.1,.0,.0,1.55,-4.8,42],t=>{dp.peti(1.95);nabilaPeti(t,t-173.4,'dulang')},L],
+[178.8,184.8,'dapur',[-3.8,3.4,.9,.0,2.15,-4.9,46],[-3.5,3.4,.5,.0,2.15,-4.9,46],t=>{dp.peti(1.95);dulangPenuh(-.34,2.09,-5.22,.72,0);nabilaPeti(t,t-179.0,'kubis');ibuPeti(t,t-179.0)},o]];

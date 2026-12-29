@@ -1,0 +1,3 @@
+// Babak 1 (0-14 s): pagi di rumah keluarga Nabila
+import {org,W,diam,G,S1,C1,mix,ss,PI,jalan} from './pentas.js';
+export default [[0,14,'laman',null,null,t=>{const k=ss(0,13.5,t);org('ibu',t,{...diam(t,1),x:-.55,y:2.2,z:-.9,ry:.05,R:G.lambai(1,t),senyum:.95});org('nabila',t,{...diam(t,3),x:.55,y:2.2,z:-.6,ry:0,L:G.lambai(-1,t+.4),senyum:.95});org('ayah',t,{...diam(t,2),x:-2.6,y:0,z:6.2,ry:.12,senyum:.9,R:G.pinggang(1)});org('nasri',t,{...diam(t,4),x:2.5,y:0,z:6.4,ry:-.12,senyum:.95,R:G.lambai(1,t+.2)});return[mix(-9,0,k),mix(13,4.4,k),mix(31,20.5,k),mix(1,0,k),mix(5.2,6.35,k),mix(-6,-2,k),mix(44,37,k)]},{sh:[0,2,0,19],sinar:.10}]];
