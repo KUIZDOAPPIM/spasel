@@ -1,0 +1,169 @@
+{
+ "no": 24,
+ "slug": "duit-raya",
+ "tajuk": "Duit Raya",
+ "tutup": [
+  "Kaya tu, bukan dalam sampul.",
+  "*Dalam hati.*"
+ ],
+ "sumber": "Bukhari 6446",
+ "baris": [
+  {
+   "t": "Raya ni, adik pilih *baju*,|ikut saiz *poket*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.5
+  },
+  {
+   "t": "Dia ada *strategi*.||Rumah Pak Long, *dulu*.|Rumah Mak Ngah, *kedua*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.45
+  },
+  {
+   "t": "Rumah *Pak Din*?|*Tak payah*. Sampul dia *nipis*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "*Salam*. *Senyum*. *Sampul*.||*Salam*. *Senyum*. *Sampul*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.5
+  },
+  {
+   "t": "Dia cium tangan,|lagi laju daripada *kaunter tol*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "Malam tu, dia *kira*.|Sekali. *Dua kali*. Tiga kali.",
+   "k": 6,
+   "n": -3,
+   "j": 0.5
+  },
+  {
+   "t": "Sampul Pak Long, *tebal*.|Adik kata, Pak Long *baik*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.45
+  },
+  {
+   "t": "Sampul Mak Ngah, *nipis*.|Adik kata, Mak Ngah, *ekonomi*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "*Kucing* pun dapat sampul.|Isi dia, *ikan bilis*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.7
+  },
+  {
+   "t": "Esoknya, *ayah* ajak,|rumah *Pak Din*.|Adik *mengeluh*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "Rumah dia, *kecil*.|Kuih dia, *satu* balang.",
+   "k": -1,
+   "n": -7,
+   "j": 0.6
+  },
+  {
+   "t": "Pak Din *hulur* sampul.|Tangan dia, *menggigil* sikit.",
+   "k": -1,
+   "n": -7,
+   "j": 0.7
+  },
+  {
+   "t": "Adik *buka*, belakang pintu.||Dalam tu, *seringgit*.|Dilipat, *empat kali*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "Dengan satu *kertas*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.5
+  },
+  {
+   "t": "“Adik. *Maaf*, sikit je.||Pak Din *simpan* ni,|sejak *awal Ramadan*.”",
+   "k": -6,
+   "n": -9,
+   "j": 1.1
+  },
+  {
+   "t": "Adik *diam*.||Dia pandang *selipar* Pak Din.|Diikat, *tali rafia*.",
+   "k": -1,
+   "n": -7,
+   "j": 1.0
+  },
+  {
+   "t": "Nabi ﷺ *pesan*:||Kaya tu, bukan banyak *harta*.||Kaya tu, kaya *hati*.",
+   "k": 1,
+   "n": -7,
+   "j": 0.8,
+   "r": "HADIS · BUKHARI 6446"
+  },
+  {
+   "t": "Malam tu, dia *kira* lagi.||Sampul paling *tebal*,|dia letak *tepi*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "Yang *seringgit* tu,|dia letak bawah *bantal*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.8
+  },
+  {
+   "t": "Esok pagi, Pak Din *buka pintu*.|Ada satu *kotak*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "*Selipar* baru.|Dengan satu *sampul*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.5
+  },
+  {
+   "t": "“Pak Din. *Maaf*, sikit je.||Adik *simpan* ni,|sejak *semalam*.”",
+   "k": 3,
+   "n": 16,
+   "j": 0.8
+  },
+  {
+   "t": "Pak Din *gelak*.|Lepas tu, dia lap *mata*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.9
+  },
+  {
+   "t": "Duit raya adik, *habis*.||Tapi tahun tu,|dia rasa paling *kaya*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.7
+  },
+  {
+   "t": "Nilai sampul, bukan pada *isi*.||Pada tangan,|yang *menyimpannya*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.7
+  },
+  {
+   "t": "Raya ni, *salam* elok-elok.||Tangan tu,|mungkin dah lama *menabung*.",
+   "k": 3,
+   "n": -4,
+   "j": 0
+  }
+ ]
+}

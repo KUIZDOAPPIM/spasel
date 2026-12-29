@@ -1,0 +1,182 @@
+{
+ "no": 25,
+ "slug": "kucing-surau",
+ "tajuk": "Kucing Surau",
+ "tutup": [
+  "Kecil bagi kita.",
+  "*Besar bagi dia.*"
+ ],
+ "sumber": "Abu Daud 75  ·  Bukhari 2363",
+ "baris": [
+  {
+   "t": "Surau ni, ada seekor *kucing*.|Nama dia, *Oyen*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "Dia tak pernah *ponteng* tarawih.",
+   "k": 6,
+   "n": -3,
+   "j": 0.5
+  },
+  {
+   "t": "Orang *berdiri*, dia lalu.|Orang *duduk*, dia baring.",
+   "k": 6,
+   "n": -3,
+   "j": 0.4
+  },
+  {
+   "t": "Masa *moreh*,|dia paling *khusyuk*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "Ada seorang, *tak suka*.|Nama dia, *Angah*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.4
+  },
+  {
+   "t": "“*Syuh!*”",
+   "k": 5,
+   "n": 1,
+   "j": 0.5
+  },
+  {
+   "t": "Oyen *pandang* dia.|Oyen, tak faham *bahasa*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "Malam kedua, Angah tutup *pintu*.|Oyen masuk, ikut *tingkap*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.45
+  },
+  {
+   "t": "Malam ketiga, Angah tutup *tingkap*.|Oyen, dah ada kat *dalam*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "Malam keempat, Angah *angkat* dia.|Hantar jauh, *hujung kampung*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "Malam tu, surau *senyap*.|Angah *senyum*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.8
+  },
+  {
+   "t": "Lepas tu, *hujan*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.7
+  },
+  {
+   "t": "Tok Imam *keluar*.|Bawa *mangkuk*. Bawa *lampu*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.4
+  },
+  {
+   "t": "“*Oyen*…|*Oyen*…”",
+   "k": -6,
+   "n": -9,
+   "j": 0.8
+  },
+  {
+   "t": "Dia *cari*, dalam hujan.|Sampai *tengah malam*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.5
+  },
+  {
+   "t": "“Tok. *Kucing* je.”",
+   "k": 5,
+   "n": 1,
+   "j": 0.7
+  },
+  {
+   "t": "“Masa semua orang *balik*,|dia yang *teman* Tok,|kunci pintu.”",
+   "k": -6,
+   "n": -9,
+   "j": 1.1
+  },
+  {
+   "t": "Sahabat Nabi, *Abu Qatadah*,||pernah *condongkan* bekas air,|supaya *kucing* boleh minum.",
+   "k": 1,
+   "n": -7,
+   "j": 0.6,
+   "r": "HADIS · ABU DAUD 75"
+  },
+  {
+   "t": "Dan Nabi ﷺ pernah *cerita*,||seorang lelaki, bagi *minum*,|seekor anjing yang *kehausan*.||Allah *ampunkan* dia.",
+   "k": 1,
+   "n": -7,
+   "j": 0.9,
+   "r": "HADIS · BUKHARI 2363"
+  },
+  {
+   "t": "Angah *diam*.|Dia ambil *payung*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "Hujung kampung, *gelap*.|Bawah pokok, ada dua biji *mata*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.5
+  },
+  {
+   "t": "“Oyen. Jom *balik*.”",
+   "k": 5,
+   "n": 1,
+   "j": 0.6
+  },
+  {
+   "t": "Oyen *pandang* dia.|Kali ni, dia *faham*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.8
+  },
+  {
+   "t": "Malam esoknya, saf *penuh*.|Oyen *masuk*.||Dia pilih satu *sejadah*.|Sejadah *Angah*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "Angah, *geser* sikit.",
+   "k": -1,
+   "n": -7,
+   "j": 0.8
+  },
+  {
+   "t": "Dekat pintu surau,|ada satu *mangkuk* baru.||Tulis, *Oyen*.|Tetamu *tetap*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.8
+  },
+  {
+   "t": "*Rahmat* tu, luas.||Kadang-kadang, dia datang,|dengan *empat kaki*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.6
+  },
+  {
+   "t": "Malam ni, letak satu *mangkuk* air.|Depan *rumah* kau.",
+   "k": 3,
+   "n": -4,
+   "j": 0
+  }
+ ]
+}

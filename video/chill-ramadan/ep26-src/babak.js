@@ -1,0 +1,91 @@
+// Babak Episod 26 "Selipar Surau". Kiri dan Kanan ialah selipar bermuka; tuan rumah surau rekaan. Komen "// i: ..." dipakai untuk jadual skrip.
+const LMs=(o={})=>LM(o);
+const kiri=(t,x,z,s=1,ry=0,o={},y=0,rz=0)=>{const g=letak('skri',x,y,z,s,ry,0,rz);g.set({t,buka:kelip(t,4),...o});return g},kanan=(t,x,z,s=1,ry=0,o={},y=0,rz=0)=>{const g=letak('skan',x,y,z,s,ry,0,rz);g.set({t:t+1,buka:kelip(t,2),...o});return g};
+Object.assign(PB,{kain:()=>{const k=new K();k.a(new T.SphereGeometry(.42,18,12),0xffe08a,0,.06,0,{s:[1.2,.35,.9],r:.95});return k.jadi()},
+sbl1:()=>{const k=new K();PBR.selipar1(k,0,0,0,PI,0x3f86c8,1,-1,0xeaf4ff);return k.jadi()},sbl2:()=>{const k=new K();PBR.selipar1(k,0,0,0,PI,0x3f86c8,1,1,0xeaf4ff);return k.jadi()},
+sbB:()=>{const k=new K();PBR.selipar1(k,0,0,0,PI,0x4a4a5a,.78,-1,0xe8e4ee);return k.jadi()},sbK:()=>{const k=new K();PBR.selipar1(k,0,0,0,PI,0xf08ab0,.34,1,0xfff0f6);return k.jadi()},
+sbR:()=>{const k=new K();PBR.pasang(k,0,0,0,PI,1,.5);return k.jadi()}});
+const terbang=(n,t,a,d,A,Z,h,s)=>{const v=clamp((t-a)/d),o=letak(n,mix(A[0],Z[0],v),mix(A[1],Z[1],v)+h*4*v*(1-v),mix(A[2],Z[2],v),s,.4,-6.5*v,3*v);o.set({t,buka:1,mul:.8,brow:1.2,aL:2.4,aR:2.4});return v};
+// satu-satu selipar disusun: baris dari bersepah ke tersusun
+const susun=(t,a,d,n=8,z=5.0)=>{const R=rng(5);for(let i=0;i<n;i++){const k=ss(a+i*d/n,a+(i+.8)*d/n,t),X=(i-(n-1)/2)*1.35,rx=(R()-.5)*7,rz=z+(R()-.5)*3,ry=R()*6;letak((['slp','sbR'][i%2])+(i+1),mix(rx,X,k),.05+.8*S1(PI*k),mix(rz,z,k),1,mix(ry,0,k))}};
+const tunduk=(n,t,x,z,ry,p={})=>org(n,t,{x,z,ry,bow:.34,hL:[-.30,.72,1.15],hR:[.30,.72+.10*S1(t*5),1.15],hx:.10,look:[0,-.6],...p});
+const Laf=(o={})=>LM({lp:[lw(0,8,10,W2,26,30),lw(0,5,-5,W1,30,24),lw(-9,7,6,0x9a90ff,18,36)],...o});
+const SR=(o={})=>({sh:[0,3,3,18],bl:[.16,.40,-1],br:.045,lp:LS2,...o});
+const gd=()=>({cam:[[3.5,10,-20,0,21,-100,45],[1.4,10.3,-23,0,22,-100,44]],sh:[0,6,-90,50],bl:[.17,.30,-1],br:.042,g:t=>({bayu:.45}),lp:[lw(0,12,-66,W2,80,60),lw(-22,8,-70,W1,44,50),lw(22,8,-70,W1,44,50)]});
+export default [
+['T','laman',t=>{kiri(t,-1.0,5.6,.9,.15,{mul:.2,aL:.6+.5*Math.abs(S1(t*4))});kanan(t,1.0,5.6,.9,-.15,{mul:.2,aR:.6+.5*Math.abs(S1(t*4+1))});return cam3(t,0,3.5,[-1.2,6.2,17.6,0,4.2,4,45],[.3,5.8,16.4,0,4.0,4,45])},LM()],
+// 0: Kiri dan Kanan, sepasang selipar
+[0,'laman',(t,u)=>{const p=t>m(0,'Ni#2')-.1,q=lam(t,m(0,'Mereka'),.3);kiri(t,-1.15,5.2,1,.12,{mul:q>.5?.5:p?.05:.45,aL:p?.3:2.3+.3*S1(t*9),aR:.4+1.0*q,look:[.3,0],brow:.8},p?0:.12*Math.abs(S1(t*8)));kanan(t,1.15,5.2,1,-.12,{mul:q>.5?.5:p?.45:.05,aR:p?2.3+.3*S1(t*9):.3,aL:.4+1.0*q,look:[-.3,0],brow:.8},p&&q<.5?.12*Math.abs(S1(t*8)):0);return kam(u,[1.4,5.0,15.0,0,2.9,5,42],[.1,4.7,13.8,0,2.8,5,42])},LM()],
+// 1: Tuan mereka Angah, selalu lambat
+[1,'halaman',(t,u)=>{org('L',t,{x:mix(-2.4,1.2,u),z:mix(1.5,5.0,u),ry:.55,...jalan(t,13),mouth:.55,marah:-.4,brow:1.2,hL:[-.7,1.8,.5],hR:[.7,1.4,-.2],lean:.12});return kam(u,[1.6,6.0,17.4,0,3.9,2,44],[.3,5.6,16.6,0,3.9,2,44])},HM(1.1)],
+// 2: Dia baling selipar: Kiri dekat tangga, Kanan dalam longkang
+[2,'laman',(t,u)=>{org('L',t,{x:0,z:4.4,ry:PI*.0+.25,hR:[.8,2.3-1.4*lam(t,m(2,'baling'),.15),.4+.8*lam(t,m(2,'baling'),.15)],pR:[1,-.2,0],hL:[-.7,1.3,.4],mouth:.5,brow:1,marah:-.2,y:.08*Math.abs(S1(t*11))});if(t>m(2,'baling')-.05){terbang('skri',t,m(2,'baling'),.9,[1.0,2.6,5.2],[-3.4,3.5,7.0],1.4,.55);terbang('skan',t,m(2,'baling')+.12,.9,[1.0,2.6,5.2],[3.6,2.5,8.0],1.8,.55)}return kam(u,[-1.2,5.8,15.8,0,3.9,4.4,43],[-.1,5.5,14.8,0,3.9,4.4,43])},LM()],
+[[2,'Kiri'],'laman',(t,u,a)=>{const v=clamp((t-a)/.55);kiri(t,0,2.4,1.0,.5,{buka:v<1?1:.0,mul:.7,marah:-.2,brow:1,aL:2.2,aR:1.9},mix(5.5,.35,v*v),mix(-4,1.15,v));letak('slb',0,.5,1.0,.8);if(v>=1)for(let i=0;i<3;i++)letak('bt'+(i+1),.95*Math.cos(t*4+i*2.1)+.6,2.9,2.8+.6*S1(t*4+i*2.1),.14,t*2);return kam(u,[1.2,5.4,11.4,.2,2.3,2.4,42],[.2,5.1,10.6,.2,2.2,2.4,42])},LM()],
+[[2,'Kanan'],'laman',(t,u,a)=>{const v=clamp((t-a)/.6);letak('lkg',0,0,5.4);kanan(t,0,5.4,1.05,-.1,{buka:v<1?1:.35,mul:v<1?.8:.25,mm:.8,marah:v<1?0:.35,brow:.8,aL:2.3,aR:2.3},mix(6,-.15,v*v),mix(3,.12,v));if(v>=1)for(let i=0;i<7;i++){const q=clamp((t-a-.6)/.6);if(q<1)letak('nur'+(i+1),(i-3)*.45*(1+q),1.0+2.4*q-3.2*q*q+.3*(i%2),6.0,.07).set(t,1-q,.5)}return kam(u,[-1.2,5.4,14.2,0,2.4,5.4,42],[-.1,5.2,13.2,0,2.3,5.4,42])},LM()],
+// 3: Dekat tangga semua bertindih
+[3,'laman',(t,u)=>{letak('slb',0,0,3.0,1.0);letak('slb1',.6,.35,2.6,.75,1.3);kiri(t,-.1,3.7,.72,.1,{buka:.55+.45*kelip(t,1),mul:.3,mm:.8,marah:.2,brow:1,aL:1.6,aR:1.6,hz:.06*S1(t*9)},.25);return kam(u,[-1.8,7.2,13.0,0,2.3,3,43],[-.3,6.6,11.8,0,2.2,3,43])},LM()],
+// 4: Kiri dibawa Pak Long, Kanan dibawa budak tadika
+[4,'laman',(t,u)=>{letak('slb',0,0,4.6,1.0);[['AY',-2.2,2.6,.4],['L',0,1.9,0],['G',2.3,2.6,-.4]].forEach(([n,x,z,r],i)=>org(n,t+i,{x,z,ry:r,look:[S1(t*3+i)*.6,-.5],hx:.16,mouth:.3,marah:-.4,brow:1.1,hL:[-.7,1.4+.3*S1(t*7+i),.6],hR:[.7,1.4-.3*S1(t*7+i),.6]}));return kam(u,[1.6,6.6,16.2,0,3.4,3,44],[.3,6.2,15.0,0,3.4,3,44])},LM()],
+[[4,'Kiri'],'halaman',(t,u)=>{const z=mix(-.4,2.6,u);org('PL',t,{x:.2,z,ry:.15,...jalan(t,6),mouth:.2,brow:.7});kiri(t,-.45,z+1.0,.42,.2,{buka:1,mul:.6,mm:.6,marah:-.4,brow:1.2,aL:2.4+.3*S1(t*12),aR:2.4},.08*Math.abs(S1(t*6)));return kam(u,[1.4,5.0,14.2,0,3.2,2,43],[.3,4.8,13.8,0,3.2,2.4,43])},HM(1)],
+[[4,'Kanan'],'taman',(t,u)=>{const z=mix(-1.0,2.2,u);org('D',t,{x:-.2,z,ry:-.1,...jalan(t,9),mouth:.55,brow:1,y:.12*Math.abs(S1(t*9))});kanan(t,.55,z+.9,.42,-.2,{buka:1,mul:.6,mm:.6,marah:-.4,brow:1.2,aL:2.4,aR:2.4+.3*S1(t*12)},.12*Math.abs(S1(t*9)));return kam(u,[-1.4,4.8,12.6,0,3.0,1,43],[-.3,4.6,12.2,0,3.0,1.6,43])},{sh:[0,2,-1,14],bl:[-.3,.6,-1],br:.05,lp:TL(1.1)}],
+// 5: Angah balik dengan selipar sebelah besar sebelah kecil
+[5,'halaman',(t,u)=>{const k=t>m(5,'sebelah');org('L',t,{x:0,z:3.2,ry:0,hL:[-.75,1.7,.5],hR:[.75,1.7,.5],mouth:0,marah:-.4,brow:1,look:[.3*S1(t*3),-.7],hx:.18});letak('sbB',-.62,.02,5.2,1.35,.12);letak('sbK',.72,.02,5.2,1.35,-.1);return kam(u,[1.2,6.6,15.0,0,2.2,3.8,43],[.1,6.3,14.0,0,2.1,3.8,43])},HM(1.1)],
+// 6: Malam kesepuluh, benda pelik
+[6,'laman',(t,u)=>{org('L',t,{x:0,z:mix(-.4,1.2,u),y:0,ry:0,...jalan(t,4),mouth:.05,brow:mix(.4,1.4,lam(t,m(6,'pelik')-.2,.3)),look:[0,-.4]});letak('slt',0,.02,5.4,1);return kam(u,[1.8,8.4,18.0,0,3.6,2,44],[.3,7.8,16.4,0,3.4,2.6,44])},LM()],
+// 7: Selipar dah tersusun: Kiri, Kanan, menghadap jalan balik
+[7,'laman',(t,u)=>{org('L',t,{x:0,z:2.2,ry:0,mouth:.5,brow:1.3,look:[0,-.6],hx:.12,hL:[-.8,1.9,.4],hR:[.8,1.9,.4]});letak('slt',0,.02,6.2,.8);return kam(u,[-1.2,6.2,13.6,0,3.5,3,43],[-.1,5.9,12.6,0,3.4,3,43])},LM()],
+[[7,'Kiri'],'laman',(t,u)=>{const b=t>m(7,'Kanan')-.05,c=lam(t,m(7,'Menghadap'),.3);letak('slt',0,.0,2.6,.75);kiri(t,-.95,5.6,1,.08,{mul:b?.1:.5,blink:0,aL:b?.3:2.4,brow:.9,buka:c>.5?0:1},b?0:.10*Math.abs(S1(t*9)));kanan(t,.95,5.6,1,-.08,{mul:b?.5:.05,aR:b?2.4:.3,brow:.9,buka:c>.5?0:1},b&&c<.5?.10*Math.abs(S1(t*9)):0);return kam(u,[1.2,5.2,14.8,0,2.8,5,42],[.1,5.0,13.8,0,2.8,5,42])},LM()],
+// 8: Bukan dia sorang, semua orang
+[8,'laman',(t,u)=>{letak('slt',0,.02,5.6,1.05);[['AY',-3.0],['PL',-1.0],['L',1.0],['PD',3.0]].forEach(([n,x],i)=>org(n,t+i,{x,z:1.6+.2*(i%2),ry:-x*.06,mouth:.45,brow:1.2,look:[0,-.5],hx:.08,...(i%2?{hR:[.7,1.9,.5]}:{hL:[-.7,1.9,.5]})}));return kam(u,[2.2,8.0,17.6,0,3.3,2.6,44],[.3,7.4,16.0,0,3.3,2.6,44])},LM()],
+// 9: Malam esok sama, malam lusa sama; Tok tak tahu
+[9,'laman',(t,u)=>{letak('slt',0,.02,5.0,1.1);const k=t>m(9,'Malam#2')-.1;jm(0,7.6,-1.8,.9,{t,jam:9+(k?.9:.5),buka:1});letak('kuc',k?1.8:-1.8,0,7.0,.6,k?-.5:.5).set({t,buka:1,look:[0,-.2]});return kam(u,[k?-1.6:1.6,7.6,17.0,0,3.6,3,44],[k?-.4:.4,7.2,16.2,0,3.6,3,44])},LM()],
+[[9,'Angah'],'laman',(t,u)=>{const k=lam(t,m(9,'Tok#2')-.1,.25);org('L',t,{x:-1.35,z:4.2,ry:.6,mouth:k>.5?0:.35,brow:1,look:[.5,.05],hR:[.55,1.7,1.0],pR:[1,-.4,0]});org('G',t,{x:1.4,z:4.0,ry:-.5,mouth:.15+.2*k,brow:.7+.6*k,marah:-.3*k,look:[-.4,0],hL:[mix(-.4,-.95,k),mix(1.1,1.75,k),.55],hR:[mix(.4,.95,k),mix(1.1,1.75,k),.55],hz:.12*S1(t*7)*k});return kam(u,[-1.4,5.4,13.2,0,3.8,4,43],[-.2,5.2,12.2,0,3.8,4,43])},LM()],
+// 10: Kiri dan Kanan tahu, tapi selipar tak boleh cakap
+[10,'laman',(t,u)=>{const k=t>m(10,'Tapi')-.1,q=lam(t,m(10,'Tak')-.1,.2);kiri(t,-1.05,5.4,1,.35,{mul:q>.5?0:k?.05:.4,look:[.7,0],brow:1,marah:q*.0,aL:.4,aR:q*2.5+.3,buka:q>.5?1:kelip(t,2),hz:-.05},0);kanan(t,1.05,5.4,1,-.35,{mul:q>.5?0:k?.05:.4,look:[-.7,0],brow:1,aR:.4,aL:q*2.5+.3,buka:q>.5?1:kelip(t,3),hz:.05},0);return kam(u,[-1.2,5.0,14.4,0,2.8,5,42],[-.1,4.8,13.2,0,2.8,5,42])},LM()],
+// 11: Malam ketujuh belas, Angah mengintai
+[11,'surau',(t,u)=>{saf([-6.4,-2.6],7,(i,j)=>j&&i===3?0:1);org('L',t,{x:mix(0,2.6,ss(.2,1,u)),z:mix(-1.4,3.6,ss(.1,1,u)),ry:.45,...jalan(t,4),mouth:0,brow:1,look:[.5,0],hx:.06});return kam(u,[-2.2,7.2,14.2,0,3.4,.4,43],[-.6,6.8,13.4,.2,3.4,.8,43])},SR()],
+[[11,'Dia'],'surau',(t,u)=>{letak('pt',0,0,-.8,1).set(1);org('L',t,{x:1.05,z:.2,ry:-.75,mouth:.1,brow:1.2,look:[-.8,-.1],hL:[-.45,1.9,.95],pL:[-1,-.3,0],lean:.06});return kam(u,[-1.4,5.4,9.4,.2,3.7,0,42],[-.4,5.1,8.4,.2,3.7,0,42])},SR()],
+// 12: Seorang tunduk menyusun selipar satu-satu, dilap satu-satu
+[12,'laman',(t,u)=>{letak('slb',.8,0,4.6,1);const x=-1.3;tunduk('N',t,x,2.9,.35,{mouth:0});letak('sbR',-3.0,.02,4.8,1);letak('sbR1',-1.65,.02,4.9,1);return kam(u,[2.2,8.4,18.2,0,3.4,2.6,44],[.6,7.6,16.0,0,3.2,3,44])},Laf()],
+[[12,'Satu-satu'],'laman',(t,u,a,z)=>{susun(t,a-.6,z-a+1.0,7,5.2);tunduk('N',t,mix(-2.6,1.4,u),3.3,.1,{mouth:.05,brow:.6});return kam(u,[-1.4,7.0,14.4,0,2.6,4,43],[.4,6.6,13.4,0,2.6,4,43])},Laf()],
+[[12,'Satu-satu#2'],'laman',(t,u)=>{org('N',t,{...duduk,x:0,z:4.0,ry:.05,hL:[-.22,1.05,1.2],hR:[.18+.16*S1(t*9),1.32,1.22],pR:[1,-.4,0],hx:.24,look:[0,-.7],mouth:.05,brow:.6});letak('sbl1',-.05,.98,5.35,.62,.2,.35);letak('kain',.18+.16*S1(t*9),1.42,5.55,.5);kanan(t,1.45,5.4,.55,-.5,{look:[-.6,.2],mul:.2,brow:1});return kam(u,[1.2,5.2,12.4,0,2.6,4.2,42],[.2,4.9,11.4,0,2.6,4.2,42])},Laf()],
+// 13: Naim, budak hujung kampung
+[13,'laman',(t,u)=>{const k=lam(t,m(13)-.05,.3);org('N',t,{x:0,z:4.4,ry:.1,hL:[-.35,1.2,.8],hR:[.35,1.2,.8],mouth:.2,brow:mix(.6,1.1,k),look:[mix(0,-.2,k),mix(-.6,.1,k)],hx:.16*(1-k)});letak('slt',0,.0,7.2,.55);return kam(u,[1.0,4.8,10.8,0,3.0,4.4,42],[.1,4.6,9.8,0,3.0,4.4,42])},Laf()],
+// 14: "Mak saya pernah jatuh sini. Tersadung selipar."
+[14,'laman',(t,u)=>{org('N',t,{x:0,z:4.4,ry:.25,mouth:ucap(t,14),marah:-.5,brow:.8,look:[.4,0],hL:[-.35,1.2,.7],hR:[.35,1.2,.7]});return kam(u,[-1.0,4.7,10.6,0,3.0,4.4,42],[-.1,4.5,9.6,0,3.0,4.4,42])},Laf()],
+[[14,'Tersadung'],'laman',(t,u)=>{const v=ss(0,.45,u);letak('slb',0,0,4.6,.7);org('MK',t,{...duduk,x:.2,z:2.8,ry:-.15,hR:[.6,.7,.95],hL:[-.5,.9,.7],mouth:.2,mm:.7,marah:-.8,brow:.9,blink:.5,look:[.4,-.6],lean:-.06});org('N',t,{x:-1.6,z:2.6,ry:.75,hR:[.5,1.5,.95],hL:[-.3,1.3,.9],mouth:.3,marah:-.9,brow:1});return kam(u,[1.4,5.6,12.6,-.2,2.9,3,43],[.2,5.3,11.6,-.2,2.9,3,43])},LM({lp:[lw(0,8,9,0xbcb4ff,26,30),lw(0,6,-8,W1,18,26),lw(-9,7,6,0x9a90ff,18,36)]})],
+// 15: "Kenapa buat sorok-sorok?"
+[15,'laman',(t,u)=>{org('L',t,{x:-1.25,z:4.2,ry:.6,mouth:ucap(t,15),brow:.9,marah:-.2,look:[.5,-.1],hR:[.5,1.5,1.0],pR:[1,-.4,0]});org('N',t,{x:1.35,z:4.4,ry:-.6,mouth:0,brow:.7,look:[-.4,.2]});return kam(u,[1.2,5.4,13.0,0,3.6,4,43],[.2,5.1,12.0,0,3.6,4,43])},Laf()],
+// 16: "Kalau orang nampak, nanti saya buat untuk orang."
+[16,'laman',(t,u)=>{org('N',t,{x:0,z:4.5,ry:-.2,mouth:ucap(t,16),brow:.8,marah:-.1,look:[-.3,.15],hL:[-.12,1.4,.7],hR:[.12,1.4,.7]});return kam(u,[1.0,4.6,10.2,0,3.0,4.5,42],[.1,4.5,9.2,0,3.0,4.5,42])},Laf()],
+// 17: Kubah hijau; iman lebih tujuh puluh cabang; buang gangguan dari jalan
+[17,'gurun',()=>{},gd()],
+[[17,'Iman'],'gelap',(t,u)=>{const k=lam(t,m(17,'Iman')-.1,2.6);letak('pohon',0,0,-3.4,1).set(t,k);nurI(1,t,0,.9,-3.0,.6,.3,.35);return kam(u,[.9,4.6,8.4,0,4.0,-3.4,44],[0,4.4,6.8,0,4.0,-3.4,44])},{sh:[0,3,-2,10],bl:[.2,.5,-1],br:.06,lp:[lw(0,5,3,W2,30,22),lw(-4,4,0,0x9a90ff,18,20),lw(4,4,0,0xffa860,16,20)]}],
+[[17,'Yang'],'taman',(t,u)=>{const k=ss(m(17,'buang')-.2,m(17,'buang')+.8,t);org('N',t,{x:mix(-1.3,.35,k),z:1,ry:mix(.7,1.0,k),bow:mix(.4,.05,k),hL:[mix(-.1,-.3,k),mix(.7,1.35,k),1.2],hR:[.3,mix(.7,1.35,k),1.2],hx:.08,mouth:.05,brow:.7,look:[0,-.4]});const h=dunia(mix(-1.3,.35,k),1,mix(.7,1.0,k),TG.N||1,[.1,mix(.55,1.4,k),1.4]);letak('ranting',h[0],h[1],h[2],.8,.4);return kam(u,[1.4,5.6,12.6,0,3.0,1,43],[.3,5.3,11.6,0,3.0,1,43])},{sh:[0,2,-1,14],bl:[-.3,.6,-1],br:.05,lp:TL(1.15)}],
+// 18: Sedekah sorok-sorok: tangan kiri tak tahu
+[18,'gurun',()=>{},gd()],
+[[18,'orang'],'laman',(t,u)=>{letak('tbg',0,0,4.6,1.0);const k=clamp((t-m(18,'bersedekah'))/1.2);letak('syt',0,mix(4.2,2.3,k*k),4.75,.45*(k<1?1:0)+.001,0,.6,.3);nurI(1,t,0,3.0,4.4,.5,.2,.4);return kam(u,[1.0,5.0,12.6,0,2.6,4.6,42],[.1,4.8,11.6,0,2.6,4.6,42])},Laf()],
+[[18,'sampai'],'laman',(t,u)=>{const b=t>m(18,'apa')-.1;kiri(t,-1.1,5.3,1,.1,{buka:0,mul:.1,brow:.7,look:[0,0],aL:.3,aR:.3});kanan(t,1.1,5.3,1,-.12,{buka:1,mul:b?.25:.05,brow:.8,look:[.4,-.2],aR:1.2,fR:.8});letak('syt',2.05,.95,6.2,.45);return kam(u,[-1.0,5.0,14.2,0,2.7,5,42],[-.1,4.8,13.2,0,2.7,5,42])},Laf()],
+// 19: "Aku tak cakap pun."
+[19,'laman',(t,u)=>{const k=lam(t,m(19,'Kiri'),.3),c=t>m(19,'Aku')-.1;kiri(t,-1.05,5.4,1.05,mix(0,.7,k),{look:[.8,0],brow:.4,marah:.35,mul:0,aL:.9,aR:.3,hz:-.05});kanan(t,1.05,5.4,1.05,-.1,{look:[c?-.5:.7,c?0:.6],mul:c?ucap(t,19,'Aku'):.0,brow:1.3,aL:c?1.7:.3,aR:c?1.7:.3,hz:c?.04*S1(t*9):0});return kam(u,[1.0,4.9,14.0,0,2.9,5,42],[.1,4.7,12.8,0,2.9,5,42])},LM()],
+// 20: Malam terakhir Naim demam; selipar bersepah balik
+[20,'dalam',(t,u)=>{letak('td',1.2,.05,-4.6,.9);baring('N',1.2-.54*.9,.05+1.02*.9,-4.6,{s:1.1,blink:0,marah:-.4,mouth:0});org('MK',t,{...duduk,x:.6,z:-6.6,ry:0,hR:[-.15,1.02,1.15],hL:[-.55,1.0,.8],hx:.26,look:[-.2,-.7],mouth:.04,marah:-.3,brow:.6});return kam(u,[-1.0,6.6,5.0,-.35,2.7,-5.4,43],[-.3,6.2,4.2,-.35,2.7,-5.4,43])},DK()],
+[[20,'Selipar'],'laman',(t,u)=>{letak('slb',0,0,4.4,1.15);letak('slb1',-.6,.02,6.0,.9,2.0);return kam(u,[1.6,7.6,16.2,0,2.6,4,44],[.3,7.0,14.8,0,2.4,4,44])},Laf()],
+// 21: Angah keluar masa orang witir
+[21,'surau',(t,u)=>{saf([-6.4,-2.6],7,(i,j)=>j&&i===3?0:1);org('L',t,{x:mix(0,.4,u),z:mix(-1.0,4.2,u),ry:.05,...jalan(t,4.4),mouth:0,brow:.7,marah:-.1,look:[0,0]});return kam(u,[1.8,6.6,14.6,0,3.5,1,43],[.4,6.2,14.0,0,3.5,2,43])},SR()],
+// 22: Satu-satu dia susun, satu-satu dia lap
+[22,'laman',(t,u,a,z)=>{susun(t,a-.2,z-a+.3,7,5.2);tunduk('L',t,mix(-2.6,1.6,u),3.0,.1,{mouth:.05,brow:.6});return kam(u,[-1.4,7.2,15.0,0,2.9,4,43],[.4,6.8,14.0,0,2.9,4,43])},Laf()],
+[[22,'Satu-satu#2'],'laman',(t,u)=>{org('L',t,{...duduk,x:0,z:4.0,ry:.05,hL:[-.22,1.05,1.2],hR:[.18+.16*S1(t*9),1.32,1.22],pR:[1,-.4,0],hx:.2,look:[0,-.7],mouth:.1,brow:.6});letak('sbK',-.05,1.38,5.65,1.0,.2,.35);letak('kain',.18+.16*S1(t*9),1.80,5.75,.5);return kam(u,[1.2,5.4,12.8,0,3.0,4.2,42],[.2,5.1,11.8,0,3.0,4.2,42])},Laf()],
+// 23: Tak ada orang nampak
+[23,'laman',(t,u)=>{letak('slt',0,.02,4.8,1.0);org('L',t,{x:0,z:1.8,ry:0,mouth:.02,brow:.6,look:[.5*S1(t*1.4),0],hL:[-.35,1.15,.7],hR:[.35,1.15,.7]});return kam(u,[1.4,8.6,20.4,0,4.2,2,44],[.3,8.0,19.0,0,4.2,2,44])},Laf()],
+// 24: Allah nampak
+[24,'gurun',(t,u)=>{return kam(u,[0,9,-18,0,27,-100,46],[0,9.6,-22,0,30,-100,46])},{sh:[0,6,-90,50],bl:[.17,.36,-1],br:.05,g:t=>({bayu:.45}),lp:[lw(0,12,-66,W2,80,60),lw(-22,8,-70,W1,44,50)]}],
+// 25: Kebaikan yang tak perlu nama; orang balik dengan selamat
+[25,'laman',(t,u)=>{letak('slt',0,.02,5.6,1.0);kiri(t,-.75,7.4,.55,.1,{mul:.2,buka:0,aL:.4,aR:.9});kanan(t,.75,7.4,.55,-.1,{mul:.2,buka:0,aR:.4,aL:.9});return kam(u,[-1.4,7.4,18.0,0,2.9,5,43],[-.2,6.8,16.4,0,2.8,5,43])},Laf()],
+[[25,'Cukup'],'taman',(t,u)=>{const z=mix(-1.4,2.4,u);[['NN',-1.35,0],['MK',1.2,.4],['N',0,1.9]].forEach(([n,x,d],i)=>org(n,t+i,{x,z:z+d,ry:0,...jalan(t+i*.3,5.4),mouth:.35,brow:.8}));return kam(u,[1.4,5.8,15.6,0,3.8,1,43],[.3,5.5,15.0,0,3.8,1.6,43])},{sh:[0,2,-1,14],bl:[-.3,.6,-1],br:.05,lp:TL(1.15)}],
+['X','laman',(t,u)=>{const v=ss(0,.8,u);letak('slt',0,.02,2.4,.8);kiri(t,-1.05,5.4,.95,.1,{mul:.3,aL:.6+1.6*(v>.3)+.3*S1(t*8),brow:.8});kanan(t,1.05,5.4,.95,-.1,{mul:.3,aR:.6+1.6*(v>.3)+.3*S1(t*8+1),brow:.8});return kam(v,[1.2,5.8,17.0,0,3.6,5,44],[0,6.6,20.0,0,5.0,5,44])},LM()]
+];
+Object.assign(PB,{pohon:()=>{const g=new T.Group(),k=new K(),R=rng(11),P=[],w=0x8a5a38;k.tb([[0,0,0],[.06,1.2,0],[-.04,2.4,0],[0,3.4,0]],.20,w,{r:.9},16,10);for(let i=0;i<24;i++){const f=i/24,a=-1.45+2.9*((i*.618)%1),y=1.5+1.7*((i*.37)%1),l=1.1+1.25*((i*.73)%1),z=(R()-.5)*1.3,e=[Math.sin(a)*l*.88,y+Math.cos(a)*l*.95+.25,z];k.tb([[0,y,0],[e[0]*.5,y+(e[1]-y)*.35,z*.5],e],.05,w,{r:.9},10,6);for(let j=0;j<3;j++)P.push([e[0]*(1-.24*j)+(R()-.5)*.25,e[1]-(e[1]-y)*.22*j+(R()-.5)*.25,z*(1-.24*j)+.12])}g.add(k.jadi());const M=new T.InstancedMesh(new T.SphereGeometry(.10,12,9),new T.MeshBasicMaterial({color:0xffd890,fog:false}),72),o=new T.Object3D();g.add(M);g.set=(t,v)=>{P.forEach((p,i)=>{const q=clamp(v*72-i);o.position.set(...p);o.scale.setScalar(Math.max(.001,back(q)*(.95+.15*S1(t*3+i))));o.updateMatrix();M.setMatrixAt(i,o.matrix)});M.instanceMatrix.needsUpdate=true};g.set(0,0);return g},
+ranting:()=>{const k=new K();k.tb([[-1.2,0,0],[-.4,.12,.1],[.4,.02,0],[1.2,.18,-.1]],.10,0x7a5030,{r:.95},18,8);k.tb([[-.2,.1,.05],[.1,.5,.1],[.2,.8,.05]],.06,0x7a5030,{r:.95},10,6);k.tb([[.5,.04,0],[.8,-.3,.1],[1.1,-.5,.15]],.05,0x7a5030,{r:.95},10,6);for(const[x,y]of[[.2,.85],[.32,.7],[1.15,-.5]])k.a(new T.SphereGeometry(.13,10,8),0x5a9a4a,x,y,.08,{s:[1.4,.4,.9],rz:.6,r:.8});return k.jadi()},
+tbg:()=>{const k=new K();k.b(2.2,2.4,1.8,0x2f8f6a,0,0,0,{r:.5});k.b(2.36,.24,1.96,0xf3cf7a,0,2.3,0,{m:.35,r:.35});k.b(1.0,.05,.26,0x182038,0,2.53,0,{r:.9});const s=new T.Shape();s.absarc(0,0,.5,.6,5.7);s.absarc(.18,0,.40,5.4,.9,true);k.a(new T.ExtrudeGeometry(s,{depth:.06,bevelEnabled:false}),0xf3cf7a,0,1.25,.90,{m:.35,r:.35});return k.jadi()},
+pt:()=>{const g=new T.Group(),k=new K(),c=0x9a5a34,w=0xf2e4d0;for(const u of[-1,1]){k.b(4,11,.3,w,u*4.1,0,-.2,{r:.85});k.b(.3,7.2,.5,c,u*2.0,0,0,{r:.6})}k.b(4.3,3.9,.3,w,0,7.2,-.2,{r:.85});k.b(4.3,.3,.6,c,0,7.0,0,{r:.6});k.b(4,7,.05,0x241a50,0,0,-.9,{e:.5,r:1});g.add(k.jadi());g.set=()=>{};return g}});

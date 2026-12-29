@@ -1,0 +1,177 @@
+{
+ "no": 29,
+ "slug": "hutang-lima-ringgit",
+ "tajuk": "Hutang Lima Ringgit",
+ "tutup": [
+  "Kau ada hutang siapa?",
+  "*Bayar malam ni.*"
+ ],
+ "sumber": "Bukhari 2287  ·  al-Baqarah 2:280",
+ "saizTajuk": 92,
+ "baris": [
+  {
+   "t": "Ini *Lima Ringgit*.||Dia patut *balik* rumah,|*tiga* Ramadan lepas.",
+   "k": 6,
+   "n": -3,
+   "j": 0.5
+  },
+  {
+   "t": "Masa tu, kat *bazar*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.3
+  },
+  {
+   "t": "“Naim. *Pinjam* lima ringgit.|*Esok*, aku bayar.”",
+   "k": 5,
+   "n": 1,
+   "j": 0.6
+  },
+  {
+   "t": "Esok, dia *lupa*. Lusa, dia *lupa*.||Minggu depan,|dia *lupa*, yang dia lupa.",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "Naim *segan* nak minta.|Jadi, dia bagi *bayang*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.4
+  },
+  {
+   "t": "“Angah. Cantik *nombor lima*, kan?”",
+   "k": 5,
+   "n": 1,
+   "j": 0.4
+  },
+  {
+   "t": "“Angah. Hari ni, *lima* hari bulan.”",
+   "k": 5,
+   "n": 1,
+   "j": 0.4
+  },
+  {
+   "t": "“Angah. Solat kita, *lima* waktu.”",
+   "k": 5,
+   "n": 1,
+   "j": 0.5
+  },
+  {
+   "t": "Angah *angguk*.|“Betul. *Dalam* maksud tu.”",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "Lima Ringgit, *tepuk dahi*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.7
+  },
+  {
+   "t": "Satu hari, Angah beli *kasut* baru.|*Dua ratus*.||Naim nampak.|Naim, *senyum* je.",
+   "k": 3,
+   "n": -4,
+   "j": 0.8
+  },
+  {
+   "t": "Malam tu, Naim kira *syiling*.|Untuk *ubat* mak dia.||*Kurang*.|Lima ringgit.",
+   "k": -1,
+   "n": -7,
+   "j": 0.9
+  },
+  {
+   "t": "Dia pergi rumah *Angah*.|Dia angkat *tangan*.||Dia *tak jadi* ketuk.",
+   "k": -1,
+   "n": -7,
+   "j": 0.7
+  },
+  {
+   "t": "Lima Ringgit nampak.|Dari *tingkap*.",
+   "k": -1,
+   "n": -7,
+   "j": 1.0
+  },
+  {
+   "t": "Nabi ﷺ *pesan*:||Orang yang *mampu*,|tapi *tangguh* bayar hutang,||itu satu *kezaliman*.",
+   "k": 1,
+   "n": -7,
+   "j": 0.7,
+   "r": "HADIS · BUKHARI 2287"
+  },
+  {
+   "t": "Bukan sebab *lima ringgit*.||Sebab ada orang,|yang *menunggu*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.8
+  },
+  {
+   "t": "Malam tu, Angah kemas *laci*.|Jumpa satu *kertas*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.4
+  },
+  {
+   "t": "“*Hutang* Naim. RM5~lima_ringgit.|*Esok* bayar.”",
+   "k": 5,
+   "n": 1,
+   "j": 0.6
+  },
+  {
+   "t": "Tarikh dia,|*tiga tahun* lepas.",
+   "k": -1,
+   "n": -7,
+   "j": 0.8
+  },
+  {
+   "t": "Angah *lari*.|Tak pakai *selipar* pun.",
+   "k": 3,
+   "n": -4,
+   "j": 0.4
+  },
+  {
+   "t": "“Naim! *Maaf!*|Kenapa kau *tak minta*?”",
+   "k": 5,
+   "n": 1,
+   "j": 0.6
+  },
+  {
+   "t": "“Aku *segan*.|Takut, *kau* pun susah.”",
+   "k": 3,
+   "n": 16,
+   "j": 0.9
+  },
+  {
+   "t": "Lima Ringgit, *balik* rumah.|Dan esoknya, *ubat* pun sampai.",
+   "k": 3,
+   "n": -4,
+   "j": 0.8
+  },
+  {
+   "t": "Allah pun *pesan*, pada yang *menunggu*:||Kalau dia *susah*,|*tangguhkan*, sampai dia *senang*.",
+   "k": 1,
+   "n": -7,
+   "j": 0.7,
+   "r": "SURAH AL-BAQARAH · 2:280"
+  },
+  {
+   "t": "Tapi kalau kau dah *senang*,|jangan tunggu dia *minta*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.7
+  },
+  {
+   "t": "Malam ni, buka *laci* kau.|Buka mesej *lama*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "Mana tahu, ada orang,|tengah *senyum*. *Menunggu*.",
+   "k": -1,
+   "n": -7,
+   "j": 0
+  }
+ ]
+}

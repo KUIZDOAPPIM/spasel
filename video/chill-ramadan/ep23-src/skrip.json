@@ -1,0 +1,188 @@
+{
+ "no": 23,
+ "slug": "grup-whatsapp-keluarga",
+ "tajuk": "Grup WhatsApp Keluarga",
+ "tutup": [
+  "Buka grup tu.",
+  "*Hantar bunga.*"
+ ],
+ "sumber": "Bukhari 5986",
+ "saizTajuk": 84,
+ "baris": [
+  {
+   "t": "Setiap *keluarga*,|ada satu *grup*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.4
+  },
+  {
+   "t": "Nama dia, *Keluarga Bahagia*.|Ahli, *empat puluh tujuh* orang.",
+   "k": 6,
+   "n": -3,
+   "j": 0.45
+  },
+  {
+   "t": "Pukul *enam pagi*.|Mak Ngah hantar *bunga*.||*Dua puluh tiga* orang jawab.|Dengan *bunga* juga.",
+   "k": 6,
+   "n": -3,
+   "j": 0.45
+  },
+  {
+   "t": "Pak Long hantar *nasihat*.|*Panjang*.||Sampai bateri, tinggal *separuh*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.45
+  },
+  {
+   "t": "Adik hantar *kucing*.|*Empat puluh* keping.",
+   "k": 6,
+   "n": -3,
+   "j": 0.45
+  },
+  {
+   "t": "Nenek hantar *suara*.|*Tiga minit*.||Isi dia, bunyi *kipas*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.8
+  },
+  {
+   "t": "Angah *rimas*.|Dia tekan, *senyapkan*. Setahun.",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "*Aman*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.9
+  },
+  {
+   "t": "Masuk Ramadan, *aman*.|Minggu kedua pun, *aman*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "Minggu *ketiga*,|dia jumpa Pak Long, di *bazar*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.4
+  },
+  {
+   "t": "“Kau *okay* ke, Angah?|Kami *risau*.”",
+   "k": -6,
+   "n": -9,
+   "j": 0.8
+  },
+  {
+   "t": "Malam tu, dia *buka* grup.|*Seribu dua ratus* mesej.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "*Bunga*. *Bunga*. *Kucing*. *Bunga*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.7
+  },
+  {
+   "t": "Lepas tu, dia *berhenti*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.6
+  },
+  {
+   "t": "Nenek *tulis*. Satu-satu huruf.|*Dua minggu* lepas.",
+   "k": -1,
+   "n": -7,
+   "j": 0.6
+  },
+  {
+   "t": "“Angah *demam*, dah baik?|Nenek buat *bubur*.”",
+   "k": -4,
+   "n": 8,
+   "j": 0.7
+  },
+  {
+   "t": "“*Berbuka* rumah nenek, boleh?”",
+   "k": -4,
+   "n": 8,
+   "j": 0.8
+  },
+  {
+   "t": "“*Tak apa*. Angah sibuk.”",
+   "k": -4,
+   "n": 8,
+   "j": 1.1
+  },
+  {
+   "t": "Bawah tu, ada satu *suara*.|*Tiga minit*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.6
+  },
+  {
+   "t": "Dia *dengar*.|Bunyi *kipas*.||Dan *perlahan* je,|nenek tengah *berdoa*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.6
+  },
+  {
+   "t": "Satu-satu *nama*.|Semua, *empat puluh tujuh*.||Nama Angah,|*paling lama*.",
+   "k": -1,
+   "n": -7,
+   "j": 1.1
+  },
+  {
+   "t": "Nabi ﷺ *pesan*:||Siapa suka *rezekinya* diluaskan,|dan umurnya *dipanjangkan*,||sambunglah *silaturahim*.",
+   "k": 1,
+   "n": -7,
+   "j": 0.8,
+   "r": "HADIS · BUKHARI 5986"
+  },
+  {
+   "t": "Rupanya, *bunga* tu, bukan bunga.||Tu cara mereka kata,|*aku ingat kau*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.8
+  },
+  {
+   "t": "Angah *taip*. Padam.|*Taip* lagi.||Akhirnya, dia *hantar*.|Satu gambar *bunga*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "*Empat puluh enam* orang, jawab.",
+   "k": 6,
+   "n": -3,
+   "j": 0.5
+  },
+  {
+   "t": "Nenek hantar *suara*.|Kali ni, *lima saat*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.4
+  },
+  {
+   "t": "“Angah. *Bubur* dah siap.”",
+   "k": -4,
+   "n": 8,
+   "j": 0.8
+  },
+  {
+   "t": "Petang tu, dia *sampai*.|Telefon, dalam *poket*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.7
+  },
+  {
+   "t": "Grup kau tu, *bising*.||Tapi satu hari nanti,|kau akan *rindu* bising tu.",
+   "k": 3,
+   "n": -4,
+   "j": 0
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "no": 22,
+ "slug": "resipi-mak",
+ "tajuk": "Resipi Mak",
+ "tutup": [
+  "Mak dah makan?",
+  "*Tanya dia.*"
+ ],
+ "sumber": "Bukhari 5971",
+ "baris": [
+  {
+   "t": "Bila mak masak *rendang*,|satu kampung *datang*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "Angah pun nak *belajar*.|Dia bawa *buku*. Dia bawa *pen*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "“Mak. *Santan*, berapa?”",
+   "k": 5,
+   "n": 1,
+   "j": 0.3
+  },
+  {
+   "t": "“*Agak-agak* lah.”",
+   "k": -4,
+   "n": 8,
+   "j": 0.5
+  },
+  {
+   "t": "“*Garam*, berapa?”",
+   "k": 5,
+   "n": 1,
+   "j": 0.3
+  },
+  {
+   "t": "“*Secukup rasa*.”",
+   "k": -4,
+   "n": 8,
+   "j": 0.5
+  },
+  {
+   "t": "“Masak, *berapa lama*?”",
+   "k": 5,
+   "n": 1,
+   "j": 0.3
+  },
+  {
+   "t": "“Sampai *jadi*.”",
+   "k": -4,
+   "n": 8,
+   "j": 0.6
+  },
+  {
+   "t": "Buku Angah, *penuh*.|Tapi satu *nombor* pun, tak ada.",
+   "k": 6,
+   "n": -3,
+   "j": 0.7
+  },
+  {
+   "t": "Dia cuba *sendiri*.||Kali *pertama*. *Masin*.|Kucing pun *lari*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.45
+  },
+  {
+   "t": "Kali *kedua*. *Hangus*.|Jiran datang, bawa *baldi*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.6
+  },
+  {
+   "t": "Kali *ketiga*.|Rupa dah *sama*. Bau dah *sama*.||Tapi *rasa*, tak sama.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "“Mak *sorok* satu bahan, kan?”",
+   "k": 5,
+   "n": 1,
+   "j": 0.5
+  },
+  {
+   "t": "“Datang esok.|Pukul *empat pagi*.”",
+   "k": -4,
+   "n": 8,
+   "j": 0.8
+  },
+  {
+   "t": "Pukul *empat*.|Dapur dah *menyala*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.6
+  },
+  {
+   "t": "“Ni untuk *Along*.|Dia tak tahan *pedas*.|Mak *asingkan*.”",
+   "k": -4,
+   "n": 8,
+   "j": 0.5
+  },
+  {
+   "t": "“Ni untuk *adik*.|Dia suka *kuah* lebih.”",
+   "k": -4,
+   "n": 8,
+   "j": 0.5
+  },
+  {
+   "t": "“Yang paling *empuk* ni,|untuk *Angah*.||Dari kecil,|Angah kuat *tersedak*.”",
+   "k": -4,
+   "n": 8,
+   "j": 0.9
+  },
+  {
+   "t": "Angah *berhenti* menulis.",
+   "k": -1,
+   "n": -7,
+   "j": 0.6
+  },
+  {
+   "t": "Dua puluh tahun, dia *makan*.|Baru hari ni, dia *nampak*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.7
+  },
+  {
+   "t": "Pinggan mak, *paling akhir*.|Tinggal *kuah*.",
+   "k": -1,
+   "n": -7,
+   "j": 1.0
+  },
+  {
+   "t": "Ada orang tanya *Nabi* ﷺ:||Siapa paling *berhak*,|aku layan dengan *baik*?",
+   "k": 1,
+   "n": -7,
+   "j": 0.6,
+   "r": "HADIS · BUKHARI 5971"
+  },
+  {
+   "t": "“*Ibumu.*”||Kemudian *siapa*?|“*Ibumu.*”||Kemudian *siapa*?|“*Ibumu.*”||Kemudian, baru *ayahmu*.",
+   "k": 1,
+   "n": -7,
+   "j": 0.8,
+   "r": "HADIS · BUKHARI 5971"
+  },
+  {
+   "t": "Malam tu, *Angah* masak.|*Mak*, duduk.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "Rasa dia, *masin* sikit.",
+   "k": 6,
+   "n": -3,
+   "j": 0.4
+  },
+  {
+   "t": "Mak *tambah*, dua kali.",
+   "k": -1,
+   "n": -7,
+   "j": 0.7
+  },
+  {
+   "t": "Angah buka *buku*.|Dia tulis, *bahan terakhir*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "“*Ingat* orang,|sebelum ingat *diri*.”",
+   "k": -1,
+   "n": -7,
+   "j": 0.9
+  },
+  {
+   "t": "Kalau mak kau *masih ada*,|pergi *dapur* dia. *Hari ni*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "Jangan tanya *resipi* je.||Tanya. *Mak* dah makan?",
+   "k": -1,
+   "n": -7,
+   "j": 0
+  }
+ ]
+}

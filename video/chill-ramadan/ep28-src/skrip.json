@@ -1,0 +1,173 @@
+{
+ "no": 28,
+ "slug": "bateri-lima-peratus",
+ "tajuk": "Bateri Lima Peratus",
+ "tutup": [
+  "Hati kau, berapa peratus?",
+  "*Cas malam ni.*"
+ ],
+ "sumber": "ar-Ra‘d 13:28  ·  Bukhari 6407",
+ "saizTajuk": 96,
+ "baris": [
+  {
+   "t": "Ini *Bateri*.|Kerja dia, *penat*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.4
+  },
+  {
+   "t": "Pagi, dia *seratus*.|Tengah hari, dia *lima*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.5
+  },
+  {
+   "t": "“*Lima peratus!*”",
+   "k": 5,
+   "n": 1,
+   "j": 0.4
+  },
+  {
+   "t": "Angah *menjerit*.|Macam rumah *terbakar*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.45
+  },
+  {
+   "t": "Dia cari *wayar*.||Bawah *bantal*. Bawah *meja*.|Bawah *kucing*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.5
+  },
+  {
+   "t": "Kat *bazar*, dia cari soket.|Kat *klinik*, dia cari soket.||Kat *surau*…||*pun*, dia cari soket.",
+   "k": 6,
+   "n": -3,
+   "j": 0.7
+  },
+  {
+   "t": "Orang *tadarus*.|Dia, *mengecas*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.7
+  },
+  {
+   "t": "Tiba-tiba, Bateri *nampak* sesuatu.||Dalam dada Angah,|ada *bateri* juga.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "Kecil je. Kelip *merah*.|*Lima peratus*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "“Kau, bila kali *terakhir* dicas?”",
+   "k": 5,
+   "n": 1,
+   "j": 0.4
+  },
+  {
+   "t": "“Masa *Ramadan*…|Tahun lepas.”",
+   "k": -6,
+   "n": -9,
+   "j": 0.9
+  },
+  {
+   "t": "Angah *tak dengar*.|Dia cuma rasa, *penat*.||Tidur dah *cukup*. Makan dah *kenyang*.|Tapi dada dia, *malap*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.7
+  },
+  {
+   "t": "Malam tu, *elektrik* terputus.|Satu kampung, *gelap*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "Telefon, *mati*.|Soket, *tak guna*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.6
+  },
+  {
+   "t": "Angah duduk. *Lama*.|Lepas tu, dia *dengar*.||Suara *mak*.|Mengaji. *Perlahan*.",
+   "k": -1,
+   "n": -7,
+   "j": 0.6
+  },
+  {
+   "t": "Dia duduk, *tepi* mak.",
+   "k": -1,
+   "n": -7,
+   "j": 0.9
+  },
+  {
+   "t": "Allah *berfirman*:||*Ketahuilah*,|dengan *mengingati* Allah,|hati menjadi *tenang*.",
+   "k": 1,
+   "n": -7,
+   "j": 0.9,
+   "r": "SURAH AR-RA‘D · 13:28",
+   "ar": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+   "arc": 1
+  },
+  {
+   "t": "Satu *ayat*.|Satu lagi *ayat*.||Bateri kecil tu,|*menyala*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "Tak ada *wayar*.|Tak ada *soket*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.7
+  },
+  {
+   "t": "Nabi ﷺ *pesan*:||orang yang *ingat* Tuhannya,|dengan yang *tidak*,||macam yang *hidup*,|dengan yang *mati*.",
+   "k": 1,
+   "n": -7,
+   "j": 0.8,
+   "r": "HADIS · BUKHARI 6407"
+  },
+  {
+   "t": "Elektrik *hidup* balik.|Satu kampung, *sorak*.",
+   "k": 6,
+   "n": -3,
+   "j": 0.5
+  },
+  {
+   "t": "Telefon *menyala*.|*Lima puluh* mesej.",
+   "k": 3,
+   "n": -4,
+   "j": 0.5
+  },
+  {
+   "t": "“*Kejap*. Satu *muka* lagi.”",
+   "k": 5,
+   "n": 1,
+   "j": 0.9
+  },
+  {
+   "t": "Sejak tu, dia ada *dua* tempat cas.||Satu, tepi *katil*.|Satu lagi, atas *sejadah*.",
+   "k": 3,
+   "n": -4,
+   "j": 0.8
+  },
+  {
+   "t": "Telefon kau,|kau *tahu* berapa peratus.",
+   "k": -1,
+   "n": -7,
+   "j": 0.5
+  },
+  {
+   "t": "*Hati* kau?",
+   "k": -1,
+   "n": -7,
+   "j": 0
+  }
+ ]
+}
