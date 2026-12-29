@@ -10,7 +10,7 @@ const P=$('#pentas'),V=[...P.querySelectorAll('video')],LP=$('#lapisan'),SR=$('#
 const letak=()=>{const p=innerHeight>innerWidth,ind=p?RG:P;if(KZ.parentNode!==ind){ind.append(KZ,PP);if(!p)P.append(HS)}const w=RG.clientWidth,h=RG.clientHeight,W=Math.min(w,h*16/9);P.style.width=W+'px';P.style.height=W*9/16+'px';P.style.fontSize=W/100+'px';RG.style.setProperty('--p',had(w/53,6,14)+'px');if(!p){KZ.style.fontSize=PP.style.fontSize=''}};
 addEventListener('resize',letak);addEventListener('orientationchange',()=>setTimeout(letak,250));
 // ---------- fail (versi satu fail menyimpan media sebagai base64) ----------
-const blob={},F=n=>{const s=document.getElementById('f:'+n);if(!s)return'media/'+n;if(!blob[n]){const b=atob(s.textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);blob[n]=URL.createObjectURL(new Blob([u],{type:n.endsWith('mp4')?'video/mp4':n.endsWith('mp3')?'audio/mpeg':'image/jpeg'}));s.remove()}return blob[n]};
+const blob={},F=n=>{if(blob[n])return blob[n];const s=document.getElementById('f:'+n);if(!s)return'media/'+n;if(!blob[n]){const b=atob(s.textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);blob[n]=URL.createObjectURL(new Blob([u],{type:n.endsWith('mp4')?'video/mp4':n.endsWith('mp3')?'audio/mpeg':'image/jpeg'}));s.remove()}return blob[n]};
 $('#mula').style.backgroundImage=`url("${F('muka.jpg')}")`;
 // ---------- bunyi ----------
 const bunyi=(()=>{const buat=()=>{const a=new Audio();a.preload='auto';return a},su=buat(),kolam=[buat(),buat(),buat()],mz=buat();mz.loop=true;let n=0,mHidup=true,kini='',duk=1,vol=0,giliran=0;try{mHidup=localStorage.getItem('muzik')!=='0'}catch{}
