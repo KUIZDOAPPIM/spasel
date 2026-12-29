@@ -17,7 +17,7 @@ B += [("k0", P, "Sekarang, masa untuk bermain! Siapa pantas? Pilih jawapan yang 
 Q = [("Apakah maksud simpulan bahasa dalam tangan?",), ("Nabila mempunyai kebolehan membina bangunan yang cantik. Apakah simpulan bahasa yang sesuai?",), ("Apakah maksud ambil hati?",), ("Nabila tidak berputus asa walaupun binaannya runtuh. Apakah simpulan bahasa yang sesuai?",), ("Apakah maksud besar hati?",), ("Apakah maksud air muka?",), ("Nabila dan Nasri ialah orang yang sangat dikasihi oleh ibu dan ayah. Apakah simpulan bahasa yang sesuai?",)]
 LEPAS = [(f"q{i}", P, q[0]) for i, q in enumerate(Q, 1)] + [(f"p{i}", P, f"{s} bermaksud {m[0].lower()+m[1:]}.") for i, (s, m, a) in enumerate(S, 1)] + [
 ("betul1", "nabila", "Betul! Syabas!"), ("betul2", "nasri", "Hebat! Jawapan kamu betul!"), ("betul3", "nabila", "Tahniah! Pandainya kamu!"), ("salah1", "nasri", "Belum tepat."), ("salah2", "nabila", "Tidak mengapa, cuba lagi nanti."),
-("t0", P, "Teruskan usaha!"), ("t1", P, "Bagus!"), ("t2", P, "Hebat!"), ("t3", P, "Tahniah! Kamu Juara Simpulan Bahasa!")]
+("kira", P, "Berapa jawapan kamu betul? Beri tepukan untuk diri sendiri!"), ("t0", P, "Teruskan usaha!"), ("t1", P, "Bagus!"), ("t2", P, "Hebat!"), ("t3", P, "Tahniah! Kamu Juara Simpulan Bahasa!")]
 def susun(g):
     c, w, b, v, D = g.cakap, g.tunggu, g.babak, g.video, g.D
     v("buka"); b("b1"); c("n1", 2.2); w(.3); b("b2"); c("n2", .35); w(.3); b("b3"); c("n3", .35); w(1.6)

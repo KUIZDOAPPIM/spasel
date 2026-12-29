@@ -10,6 +10,10 @@ Aplikasi video pembelajaran interaktif **Bahasa Melayu Tahun 3 KSSR** (Kata Nama
 
 Untuk pautan awam, hidupkan GitHub Pages (Settings → Pages) dan buka `aplikasi/misi-pengembaraan/`.
 
+## Versi video
+
+`output/misi_pengembaraan.mp4` ialah versi tayangan (1080p). Kuiz tidak boleh ditekan: soalan dipaparkan, kira detik, kemudian jawapan ditunjukkan.
+
 ## Isi
 
 | Babak | Kandungan |

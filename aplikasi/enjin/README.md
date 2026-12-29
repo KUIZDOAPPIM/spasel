@@ -24,3 +24,12 @@ cd .. && node bina.mjs misi-pengembaraan               # ubah teks sahaja? Langk
 ```
 
 `node bina.mjs <aplikasi> --satu fail.html` menghasilkan satu fail HTML lengkap (semua media di dalamnya).
+
+## Versi MP4 (tayangan)
+
+Teks dan bunyi yang sama dengan aplikasi, tetapi kuiz berjalan sendiri: soalan, kira detik, kemudian jawapan.
+
+```bash
+node video.mjs misi-pengembaraan /tmp/video            # boleh disambung semula; perlukan sumber/frames daripada rakam.mjs
+python audio/5_video.py ../misi-pengembaraan /tmp/video ../misi-pengembaraan/output/misi_pengembaraan.mp4
+```

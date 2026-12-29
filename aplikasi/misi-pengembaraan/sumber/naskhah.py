@@ -16,7 +16,7 @@ Q = [("Kereta", 0, "benda"), ("Proton Saga", 1, "kereta"), ("Harimau", 0, "haiwa
 Y = [("Kereta", "Ayah memandu kereta."), ("Proton Saga", "Ayah memandu kereta Proton Saga."), ("Masjid", "Kami melawat masjid."), ("Masjid Sultan Abu Bakar", "Kami melawat Masjid Sultan Abu Bakar di Johor.")]
 LEPAS = [(f"q{i}", P, w+"?", w) for i, (w, k, j) in enumerate(Q, 1)] + [(f"p{i}", P, f"{w} ialah kata nama khas kerana merujuk nama khusus bagi {'seekor '+j if j == 'haiwan' else 'seseorang' if j == 'orang' else 'sebuah '+j if j != 'sungai' else 'sebatang '+j}." if k else f"{w} ialah kata nama am kerana merujuk {j} secara umum.") for i, (w, k, j) in enumerate(Q, 1)] + [(f"y{i}", P, a) for i, (w, a) in enumerate(Y, 1)] + [
 ("betul1", "nabila", "Betul! Syabas!"), ("betul2", "nasri", "Hebat! Jawapan kamu betul!"), ("betul3", "nabila", "Tahniah! Pandainya kamu!"), ("salah1", "nasri", "Belum tepat."), ("salah2", "nabila", "Tidak mengapa, cuba lagi nanti."),
-("t0", P, "Teruskan usaha!"), ("t1", P, "Bagus!"), ("t2", P, "Hebat!"), ("t3", P, "Syabas! Kamu Detektif Bahasa terbaik!"), ("ya", P, "Syabas! Ayat kamu bagus!"), ("semak", P, "Cuba semak semula ayat kamu."), ("ajak", P, "Tulis ayat kamu sendiri.")]
+("kira", P, "Berapa jawapan kamu betul? Beri tepukan untuk diri sendiri!"), ("t0", P, "Teruskan usaha!"), ("t1", P, "Bagus!"), ("t2", P, "Hebat!"), ("t3", P, "Syabas! Kamu Detektif Bahasa terbaik!"), ("ya", P, "Syabas! Ayat kamu bagus!"), ("semak", P, "Cuba semak semula ayat kamu."), ("ajak", P, "Tulis ayat kamu sendiri.")]
 def susun(g):
     c, w, b, v, D = g.cakap, g.tunggu, g.babak, g.video, g.D
     v("buka"); b("b1"); c("n1", 1.6); w(.3); b("b2"); c("n2", .3); w(.3); b("b3"); c("n3", .4); w(3.6)

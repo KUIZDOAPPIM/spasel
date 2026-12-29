@@ -10,6 +10,10 @@ Aplikasi video pembelajaran interaktif **Bahasa Melayu Tahun 3 KSSR**, saluran *
 
 Untuk pautan awam, hidupkan GitHub Pages (Settings → Pages) dan buka `aplikasi/misi-simpulan-bahasa/`.
 
+## Versi video
+
+`output/misi_simpulan_bahasa.mp4` ialah versi tayangan (1080p). Kuiz tidak boleh ditekan: soalan dipaparkan, kira detik, kemudian jawapan ditunjukkan.
+
 ## Isi
 
 | Bahagian | Kandungan |
