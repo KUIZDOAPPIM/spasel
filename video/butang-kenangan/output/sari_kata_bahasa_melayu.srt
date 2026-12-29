@@ -1,0 +1,391 @@
+1
+00:00:01,500 --> 00:00:05,751
+Selamat datang ke Kota A Famosa, Melaka!
+
+2
+00:00:06,101 --> 00:00:12,598
+Bahasa Melayu Tahun 3. Unit 1: Keluarga Cergas.
+
+3
+00:00:12,618 --> 00:00:17,523
+Kemahiran menulis. Butang Kenangan.
+
+4
+00:00:18,973 --> 00:00:26,712
+Ketika melawat ke Kota A Famosa, Nabila tertarik
+akan keunikan bentuk huruf pada butang yang dijual.
+
+5
+00:00:27,012 --> 00:00:32,431
+Selamat datang! Silakan lihat butang huruf ini.
+
+6
+00:00:32,731 --> 00:00:35,489
+Cantiknya butang huruf ini!
+
+7
+00:00:36,289 --> 00:00:39,373
+Pilihlah huruf yang kamu suka.
+
+8
+00:00:40,923 --> 00:00:43,612
+Terima kasih, ibu.
+
+9
+00:00:45,162 --> 00:00:52,175
+Hai murid-murid! Hari ini kita akan belajar
+menulis huruf menggunakan tulisan berangkai.
+
+10
+00:00:52,425 --> 00:00:56,312
+Tulisan berangkai mempunyai bentuk huruf yang bersambung.
+
+11
+00:00:56,332 --> 00:01:02,821
+Lihat! Huruf i, b dan u disambungkan
+menjadi perkataan ibu.
+
+12
+00:01:07,971 --> 00:01:12,972
+Jom mulakan misi kita! Kumpulkan semua butang huruf!
+
+13
+00:01:14,022 --> 00:01:19,458
+Misi pertama, huruf kecil. Perhatikan gerakan pensel.
+
+14
+00:01:19,528 --> 00:01:21,356
+Huruf kecil a
+
+15
+00:01:21,376 --> 00:01:23,329
+Huruf kecil b
+
+16
+00:01:23,622 --> 00:01:25,372
+Huruf kecil c
+
+17
+00:01:25,392 --> 00:01:27,287
+Huruf kecil d
+
+18
+00:01:27,718 --> 00:01:29,468
+Huruf kecil e
+
+19
+00:01:29,488 --> 00:01:31,442
+Huruf kecil f
+
+20
+00:01:32,150 --> 00:01:34,104
+Huruf kecil g
+
+21
+00:01:34,507 --> 00:01:36,502
+Huruf kecil h
+
+22
+00:01:36,892 --> 00:01:38,826
+Huruf kecil i
+
+23
+00:01:38,882 --> 00:01:40,897
+Huruf kecil j
+
+24
+00:01:41,130 --> 00:01:43,900
+Wah, sepuluh butang!
+
+25
+00:01:43,920 --> 00:01:45,878
+Huruf kecil k
+
+26
+00:01:46,369 --> 00:01:48,267
+Huruf kecil l
+
+27
+00:01:48,287 --> 00:01:50,208
+Huruf kecil m
+
+28
+00:01:50,615 --> 00:01:52,494
+Huruf kecil n
+
+29
+00:01:52,514 --> 00:01:54,264
+Huruf kecil o
+
+30
+00:01:54,284 --> 00:01:56,135
+Huruf kecil p
+
+31
+00:01:56,722 --> 00:01:58,736
+Huruf kecil q
+
+32
+00:01:59,042 --> 00:02:00,792
+Huruf kecil r
+
+33
+00:02:00,812 --> 00:02:02,662
+Huruf kecil s
+
+34
+00:02:02,682 --> 00:02:04,755
+Lagi tujuh butang!
+
+35
+00:02:04,775 --> 00:02:06,650
+Huruf kecil t
+
+36
+00:02:07,179 --> 00:02:09,042
+Huruf kecil u
+
+37
+00:02:09,062 --> 00:02:10,851
+Huruf kecil v
+
+38
+00:02:10,871 --> 00:02:12,997
+Huruf kecil w
+
+39
+00:02:13,017 --> 00:02:15,060
+Huruf kecil x
+
+40
+00:02:15,152 --> 00:02:17,142
+Huruf kecil y
+
+41
+00:02:17,374 --> 00:02:19,353
+Huruf kecil z
+
+42
+00:02:20,154 --> 00:02:24,997
+Syabas! Dua puluh enam huruf kecil sudah lengkap!
+
+43
+00:02:26,847 --> 00:02:34,066
+Misi kedua, huruf besar. Huruf besar tinggi,
+sampai ke garisan merah di atas.
+
+44
+00:02:34,136 --> 00:02:36,263
+Huruf besar A
+
+45
+00:02:36,530 --> 00:02:38,483
+Huruf besar B
+
+46
+00:02:39,058 --> 00:02:40,808
+Huruf besar C
+
+47
+00:02:40,828 --> 00:02:42,723
+Huruf besar D
+
+48
+00:02:43,012 --> 00:02:44,948
+Huruf besar E
+
+49
+00:02:45,108 --> 00:02:47,062
+Huruf besar F
+
+50
+00:02:47,381 --> 00:02:49,335
+Huruf besar G
+
+51
+00:02:49,982 --> 00:02:51,977
+Huruf besar H
+
+52
+00:02:52,772 --> 00:02:54,522
+Huruf besar I
+
+53
+00:02:54,542 --> 00:02:56,557
+Huruf besar J
+
+54
+00:02:56,987 --> 00:02:59,318
+Sepuluh huruf besar!
+
+55
+00:02:59,338 --> 00:03:01,296
+Huruf besar K
+
+56
+00:03:01,568 --> 00:03:03,500
+Huruf besar L
+
+57
+00:03:03,671 --> 00:03:05,592
+Huruf besar M
+
+58
+00:03:06,501 --> 00:03:08,444
+Huruf besar N
+
+59
+00:03:08,634 --> 00:03:10,586
+Huruf besar O
+
+60
+00:03:10,660 --> 00:03:12,511
+Huruf besar P
+
+61
+00:03:12,666 --> 00:03:14,680
+Huruf besar Q
+
+62
+00:03:14,887 --> 00:03:16,971
+Huruf besar R
+
+63
+00:03:17,401 --> 00:03:19,400
+Huruf besar S
+
+64
+00:03:19,818 --> 00:03:22,199
+Sikit sahaja lagi!
+
+65
+00:03:22,219 --> 00:03:24,053
+Huruf besar T
+
+66
+00:03:24,073 --> 00:03:26,008
+Huruf besar U
+
+67
+00:03:26,370 --> 00:03:28,276
+Huruf besar V
+
+68
+00:03:28,296 --> 00:03:30,433
+Huruf besar W
+
+69
+00:03:30,957 --> 00:03:33,000
+Huruf besar X
+
+70
+00:03:33,531 --> 00:03:35,521
+Huruf besar Y
+
+71
+00:03:36,311 --> 00:03:38,290
+Huruf besar Z
+
+72
+00:03:39,618 --> 00:03:44,039
+Hebat! Semua butang huruf sudah dikumpulkan!
+
+73
+00:03:45,789 --> 00:03:48,951
+Sekarang, mari kita lihat dengan lebih dekat.
+
+74
+00:03:49,001 --> 00:03:55,574
+Garisan merah ialah panduan atas dan bawah.
+Garisan biru ialah panduan tengah.
+
+75
+00:03:55,594 --> 00:03:59,090
+Ikut arah anak panah, satu demi satu.
+
+76
+00:03:59,190 --> 00:04:03,244
+Huruf a ditulis di antara dua garisan biru.
+
+77
+00:04:04,833 --> 00:04:08,667
+Huruf b naik hingga ke garisan merah di atas.
+
+78
+00:04:10,561 --> 00:04:14,381
+Huruf g turun hingga ke garisan merah di bawah.
+
+79
+00:04:16,449 --> 00:04:21,790
+Huruf besar A bermula dari garisan biru,
+naik ke garisan merah.
+
+80
+00:04:24,653 --> 00:04:29,093
+Masa untuk bermain! Cari huruf yang betul!
+
+81
+00:04:29,543 --> 00:04:35,635
+Soalan 1: Pilih huruf kecil tulisan berangkai bagi huruf A.
+
+82
+00:04:40,785 --> 00:04:45,378
+Tahniah! Jawapan anda betul!
+
+83
+00:04:46,478 --> 00:04:52,261
+Soalan 2: Pilih huruf besar tulisan berangkai bagi huruf b.
+
+84
+00:04:57,411 --> 00:05:01,742
+Cuba lagi! Anda pasti boleh!
+
+85
+00:05:02,642 --> 00:05:07,235
+Tahniah! Jawapan anda betul!
+
+86
+00:05:08,335 --> 00:05:13,383
+Soalan 3: Padankan huruf besar dengan huruf kecil.
+
+87
+00:05:18,533 --> 00:05:22,068
+Tahniah! Jawapan anda betul!
+
+88
+00:05:23,168 --> 00:05:28,079
+Soalan 4: Cari huruf yang sama seperti contoh.
+
+89
+00:05:33,229 --> 00:05:36,764
+Tahniah! Jawapan anda betul!
+
+90
+00:05:38,264 --> 00:05:43,193
+Jom cuba tulis! Sediakan pensel dan buku kamu.
+
+91
+00:05:43,543 --> 00:05:48,170
+Tulis huruf kecil a, b, c, d, e.
+
+92
+00:06:02,533 --> 00:06:09,616
+Bagus! Sekarang, tulis huruf besar A, B, C, D, E.
+
+93
+00:06:25,145 --> 00:06:28,477
+Hebat! Kamu sudah mencuba.
+
+94
+00:06:29,427 --> 00:06:35,967
+Tahniah! Hari ini kita sudah belajar menulis huruf
+menggunakan tulisan berangkai.
+
+95
+00:06:35,987 --> 00:06:40,329
+Teruskan berlatih supaya tulisan kamu
+semakin cantik dan kemas!
+
+96
+00:06:40,580 --> 00:06:43,075
+Saya pandai menulis!

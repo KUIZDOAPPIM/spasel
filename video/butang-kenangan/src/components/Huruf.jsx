@@ -1,0 +1,11 @@
+// Komponen SVG: huruf berangkai yang ditulis mengikut strok, anak panah bernombor dan garisan buku latihan
+import React from 'react';import {info,pensel,panah} from '../huruf.js';
+export const WARNA={merah:'#e8323c',biru:'#2f8fe8',dakwat:'#1b2f9e',hantu:'#c9cfdd',anak:'#ff7a12',siap:'#12a05c'};
+// strok siap ditunjuk dengan stroke-dashoffset supaya tulisan muncul mengikut mata pensel
+export function Huruf({c,u=1,warna=WARNA.dakwat,tebal=9,hantu=0}){const I=info(c),P=pensel(c,u);return <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+ {hantu>0&&I.S.map((s,i)=><path key={'h'+i} d={s.d} stroke={WARNA.hantu} strokeWidth={s.titik?tebal*1.4:tebal} opacity={hantu}/>)}
+ {I.S.map((s,i)=>{const k=P.siap[i];if(k<=0)return null;return s.titik?<circle key={i} cx={s.p[0][0]} cy={s.p[0][1]} r={tebal*.72} fill={warna}/>:<path key={i} d={s.d} stroke={warna} strokeWidth={tebal} strokeDasharray={k>=1?undefined:`${s.len*k} ${s.len+50}`}/>})}</g>}
+export function Panah({c,o=1,aktif=-1}){return <g opacity={o}>{panah(c).map((a,i)=>{const kl='#fff';if(a.titik)return <g key={i}><circle cx={a.titik[0]+19} cy={a.titik[1]-8} r={9} fill={WARNA.anak}/><text x={a.titik[0]+19} y={a.titik[1]-3.6} fontSize={13} fontWeight={800} fontFamily="Baloo" textAnchor="middle" fill={kl}>{a.n}</text></g>;
+ const p=a.p,z=p.at(-1),y=p.at(-4),an=Math.atan2(z[1]-y[1],z[0]-y[0]),h=11,s=(q)=>[z[0]-Math.cos(an+q)*h,z[1]-Math.sin(an+q)*h];return <g key={i}><path d={'M'+p.map(q=>q.join(' ')).join('L')} fill="none" stroke={WARNA.anak} strokeWidth={4} strokeLinecap="round"/><path d={`M${z[0]+Math.cos(an)*5} ${z[1]+Math.sin(an)*5}L${s(.55).join(' ')}L${s(-.55).join(' ')}Z`} fill={WARNA.anak} stroke={WARNA.anak} strokeWidth={2} strokeLinejoin="round"/><circle cx={a.nomb[0]} cy={a.nomb[1]} r={9} fill={WARNA.anak}/><text x={a.nomb[0]} y={a.nomb[1]+4.4} fontSize={13} fontWeight={800} fontFamily="Baloo" textAnchor="middle" fill={kl}>{a.n}</text></g>})}</g>}
+// set garisan: merah atas, dua biru, merah bawah
+export const Garis=({x0,x1,t=2.6,o=1})=><g opacity={o}>{[[0,WARNA.merah],[100,WARNA.biru],[200,WARNA.biru],[300,WARNA.merah]].map(([y,w])=><line key={y} x1={x0} x2={x1} y1={y} y2={y} stroke={w} strokeWidth={t}/>)}</g>;

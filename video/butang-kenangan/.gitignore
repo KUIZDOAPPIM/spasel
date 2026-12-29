@@ -1,0 +1,6 @@
+node_modules/
+frames/
+pratonton/
+public/fonts/
+public/model/
+*.log

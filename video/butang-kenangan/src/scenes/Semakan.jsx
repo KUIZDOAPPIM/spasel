@@ -1,0 +1,3 @@
+// Helaian semakan: semua 52 huruf dengan anak panah (tidak masuk video)
+import React from 'react';import {AbsoluteFill} from 'remotion';import {Huruf,Panah,Garis} from '../components/Huruf.jsx';import {NAMA,info} from '../huruf.js';
+export const Semakan=({set='kecil'})=><AbsoluteFill style={{background:'#fff'}}><svg width={1920} height={1080}>{(set==='ibu'?['ibu']:NAMA[set]).map((c,i)=><g key={c} transform={`translate(${(i%7)*272+138},${Math.floor(i/7)*268+22}) scale(${set==='ibu'?2:.74})`}><Garis x0={-165} x1={165}/><g transform={`translate(${-info(c).cx+(set==='ibu'?300:0)},0)`}><Huruf c={c}/>{set!=='ibu'&&<Panah c={c}/>}</g></g>)}</svg></AbsoluteFill>;

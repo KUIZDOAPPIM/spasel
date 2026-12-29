@@ -1,0 +1,22 @@
+// Babak 3: Cikgu Syazone memperkenalkan tulisan berangkai di kelas
+import React from 'react';import {AbsoluteFill} from 'remotion';import {Syot} from '../components/Syot.jsx';import {useT} from '../components/Dunia.jsx';import {mix,ss,clamp,S1} from '../tiga/dunia.js';import {diam,G,campur,lompat} from '../tiga/gerak.js';import {lukisHuruf,info} from '../huruf.js';import {Pil,Teks,Lencana,pop,BB,KL as K,J,WB,Kilau} from '../components/Ui.jsx';
+const a=BB.kenal,b=BB.kenal2,c=BB.kenal3,z=BB.kecil,[I0,ID]=J.ibu,kt=(i,n)=>K[i].kata[n][1];
+export const garis=(g,x0,x1,y,k,o=1)=>{[['#e8323c',0],['#2f8fe8',100],['#2f8fe8',200],['#e8323c',300]].forEach(([w,q])=>{g.strokeStyle=w;g.globalAlpha=o;g.lineWidth=3.4;g.beginPath();g.moveTo(x0,y+q*k);g.lineTo(x1,y+q*k);g.stroke()});g.globalAlpha=1};
+const huruf=(g,c,x,y,k,u,w='#1b2f9e',tb=9)=>{if(u<=0)return;const I=info(c);g.save();g.translate(x,y);g.scale(k,k);g.translate(-I.cx,0);lukisHuruf(g,c,u,{warna:w,tebal:tb});g.restore()};
+const tajuk=(g,s,y=88)=>{g.fillStyle='#1c1a4f';g.textAlign='center';g.textBaseline='middle';g.font='800 84px Baloo';g.fillText(s,740,y)};
+// papan 1480 x 832
+const papanA=(D,t)=>{const u=clamp((t-a-1.2)/5.4),n=Math.round(u*120);D.set.kelas.papan('A'+n,g=>{tajuk(g,'Tulisan Berangkai');garis(g,60,1420,230,1.7);['A','a','B','b','C','c'].forEach((h,i)=>huruf(g,h,[180,400,640,850,1090,1300][i],230,1.7,clamp(n/120*6-i)))})};
+const papanB=(D,t)=>{const w=K.c3.kata,cari=s=>w.find(q=>q[0].toLowerCase().startsWith(s))?.[1]||K.c3.mula+1,T1=[cari('ai'),cari('bi'),cari('yu')],pisah=t<I0-.15,u=pisah?0:clamp((t-I0)/(ID*.80)),n=Math.round(u*200),st=T1.map(q=>Math.round(clamp((t-q)/.6)*20));
+ D.set.kelas.papan('B'+pisah+n+st.join()+(t>I0+ID*.8+.2)+Math.round(clamp((t-b-.6)/3)*30),g=>{if(t<K.c3.mula-.2){tajuk(g,'Bentuk huruf yang bersambung');garis(g,60,1420,230,1.7);const q=clamp((t-b-.6)/3);huruf(g,'m',400,230,1.7,q*1.4);huruf(g,'n',830,230,1.7,q*1.4-.2);huruf(g,'u',1160,230,1.7,q*1.4-.4);return}
+  tajuk(g,pisah?'i  +  b  +  u':'ibu');garis(g,60,1420,205,1.9);if(pisah)['i','b','u'].forEach((h,i)=>huruf(g,h,[300,740,1180][i],205,1.9,st[i]/20,['#e8354f','#1ba58c','#2f7fe6'][i],10));else{huruf(g,'ibu',740,205,1.9,1,'#d5d9e6');huruf(g,'ibu',740,205,1.9,n/200,'#1b2f9e',10)}})};
+const cikgu=(D,t,p={})=>D.org('cikgu',t,{...diam(t,3),x:3.1,z:.2,ry:-.12,senyum:.85,...p});
+const tun=(t,q=0)=>({v:[-.80,.10+q,.10],pol:[-.4,-1,-.2],tapak:[0,.2,1],arah:[-1,.25,-.1],b:'tunjuk'});
+const L=[
+ [a,b,[2.6,3.9,12.6,1.2,3.7,-2,38],[2.4,3.7,10.0,1.5,3.75,-2,38],(D,t)=>{papanA(D,t);const h=lompat((t-a-.25)/.8,.35),w=ss(3.4,3.9,t-a);cikgu(D,t,{y:h.y,naik:h.naik,R:campur(G.lambai(1,t),G.buka(1),w),L:campur(diam(t).L,tun(t),w),kepala:[.02,mix(0,-.12,w),.03*S1(t*2)]})},{sh:[1,2,0,9]}],
+ [b,K.c3.mula-.2,[1.6,3.8,9.6,1.0,3.9,-2,38],[1.2,3.9,8.9,.7,3.95,-2,38],(D,t)=>{papanB(D,t);cikgu(D,t,{ry:-.28,L:tun(t,.04*S1(t*2)),R:G.pinggang(1),kepala:[0,-.12+.2*S1(t*.8),.03]})},{sh:[1,2,0,9]}],
+ [K.c3.mula-.2,I0-.15,[0.2,4.0,8.0,-.5,4.0,-3,38],[-.1,4.0,7.4,-.8,4.0,-3,38],(D,t)=>{papanB(D,t);cikgu(D,t,{x:2.75,z:-1.2,ry:-.35,L:tun(t,.05*S1(t*2.4)),R:G.pinggang(1),kepala:[0,-.15,0]})},{sh:[1,2,0,9]}],
+ [I0-.15,c,[-2.0,4.0,5.3,-2.2,4.0,-3.9,38],[-2.2,4.0,3.9,-2.3,4.0,-3.9,38],(D,t)=>{papanB(D,t);cikgu(D,t,{x:3.1,z:-1.6,ry:-.5})},{sh:[1,2,0,9],larut:.3}],
+ [c,z+.01,[3.6,3.5,9.8,3.2,3.35,-1,36],[3.5,3.4,8.9,3.2,3.4,-1,36],(D,t)=>{D.set.kelas.papan('C',g=>{garis(g,60,1420,230,1.7);['a','b','c'].forEach((h,i)=>huruf(g,h,[330,740,1150][i],230,1.7,1,'#c3cbe4'))});const h=lompat((t-c-1.9)/.8,.4);cikgu(D,t,{x:2.4,z:.3,ry:.05,R:G.sorak(1,t),L:G.kuat(-1),y:h.y,naik:h.naik});D.org('nabila',t,{...diam(t,1),x:4.75,z:.6,ry:-.1,senyum:1,kening:.5,L:G.sorak(-1,t+.4),R:G.sorak(1,t),y:lompat(((t-c)%1.1)/.9,.3).y})},{sh:[3,2,0,9]}]];
+export const Kenal=()=>{const t=useT(),sb=t>c;return <AbsoluteFill><Syot set="kelas" watak={['cikgu','nabila']} senarai={L}/><svg width={1920} height={1080} style={{position:'absolute'}}>
+ {t>I0+ID*.8&&t<c&&['i','b','u'].map((q,i)=><Kilau key={q} t={t} a={I0+ID*.8+i*.15} x={620+i*330} y={520} r={170}/>)}
+ {sb&&<g><Pil x={960} y={140} w={1290} h={140} s={78} f="#e8354f" c="#ffe14a" k={pop(t,c+.15,.5)}>MISI: KUMPUL BUTANG HURUF!</Pil>{['a','B','m','K','s','G','r','Q'].map((h,i)=><Lencana key={h} c={h} x={i<4?130+(i%2)*180:1770-(i%2)*180} y={360+Math.floor((i%4)/2)*190+(i%2)*95+12*S1(t*2.2+i)} r={74} w={WB[i]} rot={12*S1(t*1.7+i)} k={pop(t,c+.5+i*.08,.45)}/>)}</g>}</svg></AbsoluteFill>};

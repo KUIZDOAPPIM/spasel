@@ -1,0 +1,16 @@
+// Kota A Famosa (Porta de Santiago) dan meriam, dalam meter (daripada projek Gah Malaysiaku)
+import {T,K,PI,rng,fbm} from './bina.js';
+export function aFamosa(runtuhan=true){const k=new K(),B={c:4,r:.95},s=new T.Shape(),R=rng(5);const W=7.6;s.moveTo(-W,0);s.lineTo(-W-.0,0);const kiri=[[-W,0],[-W+.35,3],[-W+.7,6],[-W+.95,8.4],[-5.6,9.3],[-4.1,9.45],[-3.6,9.0],[3.7,8.7],[4.0,7.6],[5.0,7.4],[5.25,6.6],[W-.2,5.6],[W,0]];s.setFromPoints(kiri.map(q=>new T.Vector2(...q)));const p=new T.Path(),a=2.15,m=2.7;p.moveTo(-a,0);p.lineTo(-a,m);p.absarc(0,m,a,PI,0,true);p.lineTo(a,0);s.holes.push(p);
+ let g=new T.ExtrudeGeometry(s,{depth:7.4,bevelEnabled:true,bevelSize:.12,bevelThickness:.12,bevelSegments:2,curveSegments:20,steps:6}).translate(0,0,-7.4);const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),e=(fbm(x*.8,y*.8,z*.8+9)-.45)*.36;P.setXYZ(i,x+e*.6,y+e*.5*(y>.3),z+e*.5)}g.computeVertexNormals();k.a(g,0xffffff,0,0,0,B);
+ // pilaster, kapital, entablatur
+ const PL=0xf1e4ca,pp={c:4,r:.95};for(const d of[-1,1]){k.b(1.15,.7,.7,PL,d*3.15,0,.2,pp).b(.86,4.5,.55,PL,d*3.15,.7,.2,pp).b(1.2,.28,.75,PL,d*3.15,5.1,.22,pp).b(1.05,.24,.66,PL,d*3.15,4.82,.2,pp);k.b(.8,2.35,.45,PL,d*3.05,5.95,.18,pp).b(1.05,.25,.6,PL,d*3.05,8.25,.2,pp)}
+ k.b(8.1,.32,.95,PL,0,5.38,.22,pp).b(7.6,.24,.75,PL,0,5.68,.18,pp).b(7.4,.3,.8,PL,0,8.5,.16,pp);
+ for(let i=0;i<13;i++){const q=PI*i/12,r=2.42;k.a(new T.BoxGeometry(.56,.6,.5),i===6?0xffffff:PL,Math.cos(q)*r,2.7+Math.sin(q)*r,.16,{rz:q-PI/2,...pp})}for(const d of[-1,1])for(let i=0;i<4;i++)k.b(.52,.62,.45,PL,d*2.42,.05+i*.66,.14,pp);
+ // panel jata: timbul am (kapal/perisai) tanpa salinan tepat
+ k.b(4.7,2.1,.2,0xf6ecd6,0,6.05,.1,{r:.95}).b(4.9,.14,.3,PL,0,6.0,.14,{r:.95}).b(4.9,.14,.3,PL,0,8.1,.14,{r:.95});const pr=new T.Shape();pr.moveTo(-.55,.75);pr.lineTo(.55,.75);pr.lineTo(.55,.05);pr.quadraticCurveTo(.5,-.55,0,-.8);pr.quadraticCurveTo(-.5,-.55,-.55,.05);k.a(new T.ExtrudeGeometry(pr,{depth:.12,bevelSize:.05,bevelThickness:.05}),0xe6d4b2,0,7.12,.2,{r:.95});for(const d of[-1,1]){for(let i=0;i<7;i++){const q=i*.5;k.a(new T.SphereGeometry(.17,8,6),0xe0cda9,d*(.95+.62*Math.abs(Math.sin(q))),6.45+i*.21,.22,{r:.95})}k.a(new T.SphereGeometry(.3,10,8),0xe0cda9,d*1.85,7.1,.2,{s:[1,1.7,.5],r:.95})}
+ // gerbang loceng + turet bulat
+ for(const d of[-1,1])k.b(.55,2.1,1,PL,d*.78,8.95,-1,pp);k.a(new T.TorusGeometry(.78,.29,8,18,PI),PL,0,11,-1,{s:[1,1,1.7],...pp});k.b(2.5,.35,1.4,PL,0,8.7,-1,pp);k.a(new T.CylinderGeometry(.95,1.2,6.6,18),PL,6.7,3.3,-1.2,pp);k.a(new T.SphereGeometry(.97,18,10,0,7,0,PI/2),PL,6.7,6.6,-1.2,pp);
+ // runtuhan dinding kiri
+ if(runtuhan)for(let i=0;i<16;i++){const h=1+R()*2.4*(1-i/18);k.b(1.3,h,1.6,0xffffff,-8.6-i*1.15,0,-2.8+R()*.5,B)}
+ return k.jadi()}
+export function meriam(){const k=new K(),G=0x4c5148,W=0x5b3a22;const pr=[[.0,0],[.3,.0],[.34,.15],[.3,.3],[.27,1.1],[.24,1.9],[.29,2.05],[.29,2.2],[.16,2.2],[.15,1.7]];k.a(new T.LatheGeometry(pr.map(q=>new T.Vector2(...q)),20),G,0,.95,-.9,{rx:PI/2-.12,r:.42,m:.7});k.a(new T.SphereGeometry(.13,10,8),G,0,.95,-1.02,{r:.4,m:.7});for(const d of[-1,1]){k.b(.2,.6,2,W,d*.42,.45,0);for(const[z,r]of[[.7,.42],[-.6,.32]]){k.a(new T.CylinderGeometry(r,r,.16,18).rotateZ(PI/2),W,d*.62,r,z);k.a(new T.TorusGeometry(r,.05,6,18).rotateY(PI/2),0x2e2e2e,d*.62,r,z,{m:.6})}}return k.jadi()}

@@ -1,0 +1,20 @@
+{
+  "name": "butang-kenangan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sedia": "bash alat/ambil-fon.sh && node alat/pahat.mjs && node alat/pahat-tangan.mjs",
+    "studio": "remotion studio",
+    "render": "remotion render ButangKenangan output/butang_kenangan.mp4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.552",
+    "@remotion/cli": "4.0.552",
+    "@remotion/renderer": "4.0.552",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.552",
+    "three": "^0.180.0"
+  }
+}
