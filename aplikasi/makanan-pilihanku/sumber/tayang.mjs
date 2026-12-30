@@ -8,7 +8,7 @@ const hujanB=(n,b)=>{let s=b*7919+5,o='';const r=()=>(s=(s*16807)%2147483647)/21
 const titik=(n,N,ok)=>`<span class="titik">${Array.from({length:N},(_,i)=>`<i class="${i<n||(ok&&i===n)?'b':i===n?'k':''}"></i>`).join('')}</span>`,soal=(k,t,u='')=>`<div class="soal ${k} pop"><div class="tx"><p>${t}</p>${u?`<small>${u}</small>`:''}</div></div>`;
 ['buka','waktu','sarapan','menuS','tengah','menuT','malam','menuM','pilih'].forEach(i=>klip(i));
 // ---------- Aktiviti 1: tangan menyeret setiap kad ke menu ----------
-{const KX=i=>2.2+i*(95.6-9.2)/8,KY=43,W3=(95.6-2.6)/3,SX=(m,k)=>2.2+m*(W3+1.3)+(W3-(9.2*3+1.4))/2+(k%3)*9.9,SY=k=>8.8+.5+.2+6.4+Math.floor(k/3)*12.15;
+{const KX=i=>2.2+i*(95.6-9.2)/8,KY=43,W3=(95.6-2.6)/3,SX=(m,k)=>2.2+m*(W3+1.3)+(W3-(9.2*3+1.4))/2+(k%3)*9.9,SY=k=>8.8+.5+.2+6.4*1.17+Math.floor(k/3)*12.15;
  const ke={lemak:0,canai:0,mi:0,sandwic:0,kuih:0,ayam:1,sayur:1,sup:2,ikan:2},bil=[0,0,0],suara=[['seret',.5]],kesan=[],L=[],SL=[];let t=bk(.5+dur('seret')+.4);const teks=(a,k,s)=>SL.push([a,k,s]);teks(0,'','Seret gambar makanan ke menu yang betul.');
  const tgn='<svg viewBox="0 0 64 64" class="tgn"><path d="M24 6c3 0 5 2 5 5v17l3-1c3-1 5 0 6 2 3-2 6-1 7 2 4-1 7 1 7 5v9c0 9-6 15-15 15h-4c-5 0-9-2-12-6L9 41c-2-3-1-6 1-7s5-1 7 1l2 3V11c0-3 2-5 5-5z" fill="#fff" stroke="#7a1f12" stroke-width="3.4" stroke-linejoin="round"/></svg>';let kad='',tn='',mati='';
  APL.kad.forEach((q,i)=>{const m=ke[q.i],k=bil[m]++,dx=(SX(m,k)-KX(i)).toFixed(2),dy=(SY(k)-KY).toFixed(2),an=[];
