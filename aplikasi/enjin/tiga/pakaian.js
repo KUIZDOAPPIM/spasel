@@ -5,6 +5,8 @@ const bahuT=(c,h)=>`{float k=smoothstep(SR-${h}-.01,SR-${h}+.01,vB.y)*(1.-smooth
 const kemeja=b=>`{float f=step(.25,vNb.z);c=mix(c,c*.6,f*gr(abs(vB.x)-.034,.004)*step(SR-.42,vB.y));float b=fract((vB.y-SR+.05)/.13)-.5;c=mix(c,vec3(.96),f*step(SR-.40,vB.y)*step(vB.y,SR-.05)*(1.-smoothstep(.013,.017,length(vec2(vB.x,b*.13)))));${b}}`;
 const zigzag=(a,b)=>`{float x=atan(vB.x,vB.z)*.9+vB.x*.4;float z=abs(fract(x*3.2)-.5)*.17;float q=fract((vB.y+z)*5.2);c=mix(${a},${b},smoothstep(.46,.50,q)*(1.-smoothstep(.96,1.,q)));}`;
 const bintikT=c=>`{vec2 pp=vec2(atan(vB.x,vB.z)*1.1,vB.y)*4.2;pp.x+=step(.5,fract(pp.y*.5))*.5;vec2 f=fract(pp)-.5;float a=atan(f.y,f.x),d=length(f);c=mix(c,${c},(1.-smoothstep(.15,.18,d/(1.+.30*cos(a*5.))))*.8);}`;
+const SEK=`{vec2 q=abs(vec2(vB.x-.115,vB.y-(SR-.30)))-vec2(.070,.024);c=mix(c,vec3(.03,.07,.25),step(.25,vNb.z)*step(max(q.x,q.y),0.));}`;
+const APR=(a,b)=>`{float f=step(-.12,vNb.z);float bib=(1.-smoothstep(.21,.22,abs(vB.x)))*step(vB.y,SR-.13);float bwh=step(vB.y,SR-.42);float str=gr(abs(vB.x)-.17,.030)*step(SR-.15,vB.y)*step(vB.y,SR+.03);c=mix(c,${a},max(f*max(bib,bwh),str));vec2 q=abs(vec2(vB.x,vB.y-(SR-.62)))-vec2(.17,.09);c=mix(c,${b},step(.2,vNb.z)*step(max(q.x,q.y),0.));vec2 r=vec2(abs(vB.x)-.10,vB.y-(SR-.30));c=mix(c,${b},step(.2,vNb.z)*(1.-smoothstep(.030,.036,length(r))));}`;
 export const PAKAI={
  nabila:['nabila',{baju:0x8a5fd0,pBaju:bahuT(L(0xb79be6),'.27')+`c=mix(c,vec3(.75,.62,.95),gr(vB.y-(HP-.21),.012));`,seluar:0xa53cc0,jalurS:0,tudung:0xb79be6,pTudung:bintikT(L(0xe9ddfb)),kasut:0xf27fa8,ayam:1}],
  nasri:['nasri',{baju:0x7fd08a,pBaju:`c=mix(c,vec3(.93,1.,.93),smoothstep(SR+.022,SR+.032,vB.y));{float e=length(vec2(vB.x,vB.y-(SR-.40)));float a=atan(vB.x,vB.y-(SR-.40));c=mix(c,vec3(1.,.80,.15),step(.25,vNb.z)*(1.-smoothstep(.115,.122,e/(.72+.28*cos(a*5.)))));}`,seluar:0x5b4a40,jalurS:0,kulit:0xefb98c,kasut:0x2458c8,ayam:1}],
@@ -34,6 +36,11 @@ export const PAKAI={
  kakakH:['nabila',{baju:0xec6fa2,pBaju:bintikT('vec3(1.,.82,.90)'),seluar:0xdb5c92,jalurS:0,tudung:0xee5a38,kasut:0xe8508a}],
  abangH:['nasri',{baju:0xf7d02c,pBaju:`c=mix(c,vec3(.88,.58,.10),smoothstep(SR+.022,SR+.032,vB.y));`,seluar:0x7d4b33,jalurS:0,kulit:0xefb98c,kasut:0x9fd0ea}],
  adikH:['nasri',{baju:0x5f9bdc,pBaju:`c=mix(c,vec3(.98,.55,.68),gr(vB.y-(SR-.36),.075));`,seluar:0xa83468,jalurS:0,kulit:0xefb98c,kasut:0xe0524a}],
+ // ---- Teroka Angin: pakaian sekolah (S) dan apron studio seni (A) ----
+ danishS:['nasri',{baju:0xffffff,pBaju:SEK+`{float f=step(.25,vNb.z);float b=fract((vB.y-SR+.02)/.13)-.5;c=mix(c,c*.72,f*gr(abs(vB.x)-.030,.004));c=mix(c,vec3(.80,.84,.92),f*step(vB.y,SR-.05)*(1.-smoothstep(.012,.016,length(vec2(vB.x,b*.13)))));c=mix(c,vec3(.86,.90,.97),smoothstep(SR+.022,SR+.032,vB.y));}`,seluar:0x24386e,jalurS:0,kulit:0xefb98c,kasut:0x23262e,kasut2:0x23262e}],
+ alyaS:['nabila',{baju:0xffffff,pBaju:SEK,seluar:0x24386e,jalurS:0,tudung:0xffffff,kasut:0x23262e,kasut2:0x23262e}],
+ danishA:['nasri',{baju:0xffffff,pBaju:APR(L(0x2fa866),L(0xffd23a)),seluar:0x24386e,jalurS:0,kulit:0xefb98c,kasut:0x23262e,kasut2:0x23262e}],
+ alyaA:['nabila',{baju:0xffffff,pBaju:APR(L(0xf0568c),L(0xffe27a)),seluar:0x24386e,jalurS:0,tudung:0xffffff,kasut:0x23262e,kasut2:0x23262e}],
  // ---- Misteri Cuaca ----
  aiman:['nasriT',{baju:0x3aa0ea,pBaju:`{float f=step(.25,vNb.z);float v=smoothstep(.115,.125,abs(vB.x)-(SR-vB.y)*.10);float inn=step(vB.y,SR+.02);c=mix(c,vec3(.80,.52,.22),max(v*f,1.-f)*inn);c=mix(c,vec3(.55,.33,.12),f*inn*gr(abs(vB.x)-(SR-vB.y)*.10-.12,.010));float a=atan(vB.x-.24,vB.y-(SR-.24));float e=length(vec2(vB.x-.24,vB.y-(SR-.24)));c=mix(c,vec3(1.,.83,.18),f*(1.-smoothstep(.072,.078,e/(.74+.26*cos(a*5.)))));vec2 q=abs(vec2(abs(vB.x)-.26,vB.y-(SR-.60)))-vec2(.09,.07);c=mix(c,vec3(.62,.38,.15),f*gr(max(q.x,q.y),.009));}`,seluar:0x4a5a86,jalurS:0,kulit:0xefb98c,kasut:0xe0524a,detektif:0xc98a3c}],
  alya:['nabila',{baju:0xe8404a,pBaju:`c=mix(c,vec3(1.,.80,.20),step(.25,vNb.z)*gr(vB.x,.022));c=mix(c,vec3(1.,.80,.20),gr(vB.y-(HP-.22),.030));`,seluar:0xf0a03a,jalurS:0,tudung:0xffd95a,kasut:0xffd21f}],

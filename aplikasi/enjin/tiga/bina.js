@@ -5,7 +5,7 @@ export const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t
 const hs=(x,y,z=0)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
 export const ns=(x,y,z=0)=>{const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),f=q=>q*q*(3-2*q),u=f(x-i),v=f(y-j),w=f(z-k),l=(a,b,t)=>a+(b-a)*t;return l(l(l(hs(i,j,k),hs(i+1,j,k),u),l(hs(i,j+1,k),hs(i+1,j+1,k),u),v),l(l(hs(i,j,k+1),hs(i+1,j,k+1),u),l(hs(i,j+1,k+1),hs(i+1,j+1,k+1),u),v),w)};
 export const fbm=(x,y,z=0,o=4)=>{let s=0,a=.5;for(;o--;){s+=a*ns(x,y,z);x=x*2.03+1.7;y=y*2.03+9.2;z=z*2.03+3.1;a*=.5}return s};
-export const U={a:{value:0},m:{value:0},t:{value:0},sk:{value:new T.Color(0xffffff)}}; // m = malam 0..1
+export const U={a:{value:0},g:{value:0},m:{value:0},t:{value:0},sk:{value:new T.Color(0xffffff)}}; // m = malam 0..1; a = angin pada pokok; g = angin pada rambut dan pakaian watak
 const FN=`float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float vz(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}float fz(vec2 p){return .5*vz(p)+.27*vz(p*2.1+3.)+.15*vz(p*4.3+9.)+.08*vz(p*8.7);}`;
 // corak: 0 rata, 1 KLCC (jalur keluli+kaca), 2 tingkap bangunan, 3 kubah kristal, 4 batu kota, 5 dinding cermin, 6 batu kapur
 const POLA=`float eM=vP.x;vec3 eC=diffuseColor.rgb;float rF=vP.y,mF=vP.z;float ty=vP.w;vec2 tg=normalize(vec2(-vON.z,vON.x)+1e-5);float uu=dot(vOP.xz,tg);
