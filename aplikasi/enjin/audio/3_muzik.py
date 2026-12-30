@@ -1,4 +1,4 @@
-"""Muzik latar gelung (asal, instrumental) + kesan bunyi aplikasi. python 3_muzik.py KERJA SOUNDFONT.sf2 APLIKASI [ceria|kembara]
+"""Muzik latar gelung (asal, instrumental) + kesan bunyi aplikasi. python 3_muzik.py KERJA SOUNDFONT.sf2 APLIKASI [ceria|kembara|cuaca|makanan]
 -> APLIKASI/media/muzik/{cerita,kuiz}.mp3, APLIKASI/media/kesan/*.mp3 (FluidR3 GM, lesen MIT)"""
 import subprocess, sys, os, mido, numpy as np, soundfile as sf
 import bunyi as Y
@@ -12,6 +12,8 @@ L = dict(ceria=(["C", "Am", "F", "G", "C", "Em", "F", "G"], ["G5:.5 E5:.5 G5:.5 
              ["C5:1 E5:1 G5:1.5 E5:.5", "E5:1 C5:1 A4:2", "A4:1 C5:1 F5:1.5 E5:.5", "D5:1 B4:1 G4:2", "C5:1 E5:1 G5:1.5 A5:.5", "G5:1 E5:1 B4:2", "A4:.5 C5:.5 F5:1 E5:1 D5:1", "D5:1 B4:1 C5:2"], .5),
   kembara=(["C", "F", "G", "C", "Am", "Dm", "G", "C"], ["E5:1 G5:.5 E5:.5 C5:1 G4:1", "A4:.5 C5:.5 F5:1 A5:1.5 G5:.5", "F5:.5 E5:.5 D5:1 B4:1 D5:1", "E5:1.5 D5:.5 C5:2", "A5:1 G5:.5 E5:.5 C5:1 E5:1", "F5:.5 E5:.5 D5:1 A4:1 D5:1", "G5:1 F5:.5 D5:.5 B4:1 D5:1", "C5:1 E5:1 C5:2"],
              ["G5:1.5 E5:.5 G5:1 C6:1", "A5:1.5 F5:.5 C5:2", "B4:1 D5:1 G5:1.5 F5:.5", "E5:1 G5:1 E5:2", "C6:1.5 A5:.5 E5:1 A5:1", "F5:1 A5:1 D5:2", "D5:.5 E5:.5 F5:1 G5:1 B5:1", "C6:1 G5:1 C5:2"], .52),
+  makanan=(["C", "F", "C", "G", "Am", "F", "G", "C"], ["C5:.5 E5:.5 G5:.5 E5:.5 C6:1 G5:1", "A5:.5 F5:.5 A5:.5 C6:.5 A5:1 F5:1", "G5:.5 G5:.5 E5:.5 C5:.5 E5:1 G5:1", "D5:.5 E5:.5 D5:.5 B4:.5 G4:1 D5:1", "C6:.5 A5:.5 E5:.5 A5:.5 C6:1 A5:1", "F5:.5 A5:.5 C6:.5 A5:.5 F5:1 A5:1", "G5:.5 F5:.5 E5:.5 D5:.5 B4:1 G5:1", "E5:.5 G5:.5 C6:1 C5:2"],
+             ["G4:.5 C5:.5 E5:1 G5:1 E5:1", "A5:1 G5:.5 F5:.5 C5:2", "E5:1 C5:.5 E5:.5 G5:2", "B4:.5 D5:.5 G5:1 D5:2", "E5:1 A5:1 C6:1.5 B5:.5", "A5:1 F5:.5 A5:.5 C5:2", "D5:1 G5:.5 F5:.5 D5:1 B4:1", "C5:1 G5:.5 E5:.5 C5:2"], .5),
   cuaca=(["C", "G", "Am", "Em", "F", "C", "Dm", "G"], ["E5:.5 G5:.5 C6:1 G5:.5 E5:.5 C5:1", "D5:.5 G5:.5 B5:1 G5:1 D5:1", "C5:.5 E5:.5 A5:1 E5:.5 C5:.5 A4:1", "B4:.5 E5:.5 G5:1 E5:2", "A5:.5 G5:.5 F5:.5 E5:.5 F5:1 A5:1", "G5:.5 F5:.5 E5:.5 D5:.5 E5:1 G5:1", "F5:.5 E5:.5 D5:.5 C5:.5 D5:1 F5:1", "G5:1 B5:.5 A5:.5 G5:2"],
              ["E5:1.5 D5:.5 C5:1 G4:1", "D5:1.5 C5:.5 B4:2", "C5:1.5 B4:.5 A4:1 E4:1", "G4:1 B4:1 E5:2", "F5:1.5 E5:.5 C5:1 A4:1", "E5:1 G5:1 E5:2", "F5:1 D5:1 A4:1 D5:1", "B4:1 D5:1 G5:2"], .5))[GAYA]
 JLN, TA, TB, B = L; rng = np.random.default_rng(5)

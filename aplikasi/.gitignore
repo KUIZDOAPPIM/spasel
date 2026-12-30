@@ -17,3 +17,9 @@ alam-rimba/gaya.css
 alam-rimba/pemain.js
 alam-rimba/data.js
 alam-rimba/papan.js
+# makanan-pilihanku: sama seperti alam-rimba
+makanan-pilihanku/media/*.mp4
+makanan-pilihanku/gaya.css
+makanan-pilihanku/pemain.js
+makanan-pilihanku/data.js
+makanan-pilihanku/papan.js
