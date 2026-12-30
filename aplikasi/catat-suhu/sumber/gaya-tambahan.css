@@ -119,4 +119,4 @@
 @media not all and (orientation:portrait) and (max-width:599px){.bdg.adaP .jdl{font-size:.93em}.bdg.adaP .tghJ{padding-left:5em}}
 @media not all and (orientation:portrait) and (max-width:599px){.kananP:has(.kecilJ){justify-content:flex-end}.kecilJ .jdl{font-size:.55em}}
 #papan .sasar{pointer-events:auto}
-@media not all and (orientation:portrait) and (max-width:599px){.jdp .tghJ,.bdg .tghJ,.bdg.adaP .tghJ,.ms2 .tghJ{justify-content:flex-end;padding:0 .4em 0 0}.bdg .tghJ,.ms2 .tghJ{padding-right:2.4em!important}.ms1 .kwsS{justify-content:flex-end;gap:1.6em;padding-right:.6em}.ms1 .ruangS{padding:.8em;gap:.5em}.ms1 .tmK{width:10.6em}.ms1 .slot{width:12.6em}.bza .tghK .atas{top:auto;bottom:0}}
+@media (orientation:landscape){.jdp .tghJ,.bdg .tghJ,.bdg.adaP .tghJ,.ms2 .tghJ{justify-content:flex-end;padding:0 .4em 0 0}.bdg .tghJ,.ms2 .tghJ{padding-right:2.4em!important}.ms1 .kwsS{justify-content:flex-end;gap:1.6em;padding-right:.6em}.ms1 .ruangS{padding:.8em;gap:.5em}.ms1 .tmK{width:10.6em}.ms1 .slot{width:12.6em}.bza .tghK .atas{top:auto;bottom:0}}

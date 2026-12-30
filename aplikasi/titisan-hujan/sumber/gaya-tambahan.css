@@ -106,3 +106,4 @@
 .interaktif .taliB{grid-template-columns:repeat(5,1fr);gap:.9em;margin:.4em 1em 0}.interaktif .rakT{display:grid;grid-template-columns:repeat(6,1fr);gap:1.6em;flex:none;padding:2em 1em}.interaktif .rakT .kadH{grid-column:span 2;width:100%}.interaktif .rakT .kadH:nth-last-child(1):nth-child(5),.interaktif .rakT .kadH:nth-last-child(2):nth-child(4){grid-column:span 3;justify-self:center;width:66%}.interaktif .siapK{grid-column:1/-1;justify-content:center;flex-wrap:wrap}
 .interaktif .pdt>.atas,.interaktif .ssn>.atas{position:static;align-self:center}.interaktif .lorong{grid-template-columns:repeat(5,1fr);align-self:stretch;gap:1em}.interaktif .rakN{grid-template-columns:repeat(5,1fr);gap:1.4em;flex:none}.interaktif .rakN .kadN{width:100%}#papan .hasil h2{white-space:normal}#papan.ada{min-height:0}}
 #papan .sasar{pointer-events:auto}
+@media (orientation:landscape){.taliB{justify-content:end;gap:2.4em}.rakT{justify-content:flex-end;padding-right:1.2em}}
