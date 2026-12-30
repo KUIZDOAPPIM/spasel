@@ -24,5 +24,5 @@ klip('ladang');['bahan','L1','L2','L3','L4','L5','cubaV'].forEach(i=>klip(i));
 klip('kuizV','kuiz');APL.soalan.forEach((q,n)=>soalan('soal'+(n+1),{kls:'kzz',nama:'Soalan',h:q.h,p:q.p,j:q.j,masa:3,baca:[q.s,q.v],r:[q.r],puji:q.puji,u:q.u},n,APL.soalan.length,'kuiz'));
 klip('tutup')};
 export const css=`.detik .ang{opacity:0;animation:angka2 1s linear forwards}@keyframes angka2{0%{opacity:1;transform:scale(1.3)}20%{transform:scale(1)}98%{opacity:1;transform:scale(1)}100%{opacity:0}}
-.tyg .soal{padding-left:2.8em!important;padding-right:2.8em!important}.detik.tpD{left:auto;right:23em;top:16.4em;width:12.8em;height:12.8em}.detik.kzD{right:2.4em;top:14em;width:12em;height:12em}
+.tyg .soal{padding-left:2.8em!important;padding-right:2.8em!important}.detik.tpD{left:auto;right:13em;top:16.4em;width:12.8em;height:12.8em}.detik.kzD{right:2.4em;top:14em;width:12em;height:12em}
 @keyframes lukisG{from{stroke-dashoffset:100.5}to{stroke-dashoffset:0}}@keyframes isiG{from{opacity:0}to{opacity:.3}}.lkr{align-items:center}.lkr .soal{padding-left:2.8em!important;padding-right:2.8em!important}.kertasL{flex:1;min-height:0;aspect-ratio:1.6;border:.9em solid #8a5a2c;border-radius:1.8em;overflow:hidden;box-shadow:0 1em 2.6em rgba(6,40,22,.45)}.kertasL svg{width:100%;height:100%;display:block}`;
