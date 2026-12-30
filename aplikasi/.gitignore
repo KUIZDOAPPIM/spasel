@@ -5,3 +5,9 @@ enjin/public/model/
 *.tmp*
 **/sumber/frames/
 **/sumber/pratonton/
+# teroka-angin ialah satu fail index.html; fail di bawah dijana semasa membina
+teroka-angin/media/*.mp4
+teroka-angin/gaya.css
+teroka-angin/pemain.js
+teroka-angin/data.js
+teroka-angin/papan.js
