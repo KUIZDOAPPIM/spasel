@@ -11,7 +11,7 @@ Untuk pautan awam, hidupkan GitHub Pages (Settings → Pages) dan buka `aplikasi
 
 ## Versi video
 
-`output/makanan_pilihanku.mp4` ialah versi tayangan (1080p, @MASA@) dengan demo seret kad dan kuiz bermasa.
+`output/makanan_pilihanku.mp4` ialah versi tayangan (1080p, 5 minit 41 saat) dengan demo seret kad dan kuiz bermasa.
 
 ## Isi
 
