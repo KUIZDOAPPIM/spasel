@@ -35,6 +35,8 @@ export function rimba(){const s=babak(),R=rng(41);s.cahaya={hi:1.12,si:1.10,ei:1
  for(const[x,z,h,r,q]of[[-7.6,-4.6,13,.95,2],[8.2,-5.0,13,1.05,5],[-11.5,-10,14,1.1,9],[12,-11.5,14,1.0,12],[-5.4,-15.5,14,.9,15],[5.8,-16.5,14,.95,18]]){const p=pokokBesar(h,r,q,[0x7d5836,0x86603c,0x6f4f34][q%3]);p.position.set(x,0,z);s.add(p)}
  // tajuk daun rendah di atas (bingkai atas)
  pokok(s,[[-7.6,8.4,-4.8,1.05],[8.4,8.6,-5.2,1.1],[-12,9,-10,1.2],[12.4,9,-11.5,1.2]],1,2);
+ // pucuk pada hujung batang besar (nampak pada syot luas sahaja); tanpa bayang supaya denai kekal terang
+ pokok(s,[[-7.4,9.4,-4.6,1.05],[8.4,9.4,-5,1.1],[-11.3,10.2,-10,1.1],[12.2,10.2,-11.5,1.1],[-5.2,10.4,-15.5,1.0],[6,10.4,-16.5,1.05]],0,2).castShadow=false;
  paku(s,[[-4.6,-4.2,1.25],[4.9,-4.6,1.3],[-6.2,-2.0,1.1],[6.6,-2.4,1.15],[-9.2,-1.2,1.3],[9.4,-1.6,1.3],[-3.6,-8.6,1.1],[4.0,-9.2,1.1],[-6.4,2.2,.95],[7.0,2.0,1.0],[-10,3,1.2],[10.6,2.6,1.2],[-5,-12,1.3],[6,-12.6,1.3]]);
  for(const[x,z,k,c]of[[-5.4,-3.0,1.5,0xe8343c],[-6.0,-3.3,.9,0xe8343c],[-4.95,-2.7,.7,0xff8a2a],[5.9,-3.6,1.7,0xe8343c],[5.2,-3.3,.9,0x8a5ae0],[6.5,-3.1,.8,0xe8343c],[-8.2,.6,1.2,0x8a5ae0],[8.6,.4,1.3,0xff8a2a],[-3.3,-6.6,.9,0xe8343c],[3.4,-7.0,1.0,0x8a5ae0]]){const c0=cendawan(k,c);c0.position.set(x,0,z);s.add(c0)}
  const k=new K(),WB=[0xff5a7a,0xffd23a,0xffffff,0xb06bff,0xff8a2a,0x5ab4ff],LB=[];for(let i=0;i<150;i++){const x=(R()-.5)*30,z=-12+R()*20;if(Math.abs(x-denai(z))<2.3||Math.abs(x)<3.4&&z>-1)continue;LB.push([x,z,WB[i%6],.9+R()*.6])}bungaK(k,LB);
