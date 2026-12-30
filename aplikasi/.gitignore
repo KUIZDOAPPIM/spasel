@@ -23,3 +23,24 @@ makanan-pilihanku/gaya.css
 makanan-pilihanku/pemain.js
 makanan-pilihanku/data.js
 makanan-pilihanku/papan.js
+# badan-saya: sama seperti makanan-pilihanku
+badan-saya/media/*.mp4
+badan-saya/gaya.css
+badan-saya/pemain.js
+badan-saya/data.js
+badan-saya/papan.js
+mystery-weather/media/*.mp4
+mystery-weather/gaya.css
+mystery-weather/pemain.js
+mystery-weather/data.js
+mystery-weather/papan.js
+titisan-hujan/media/*.mp4
+titisan-hujan/gaya.css
+titisan-hujan/pemain.js
+titisan-hujan/data.js
+titisan-hujan/papan.js
+catat-suhu/media/*.mp4
+catat-suhu/gaya.css
+catat-suhu/pemain.js
+catat-suhu/data.js
+catat-suhu/papan.js
