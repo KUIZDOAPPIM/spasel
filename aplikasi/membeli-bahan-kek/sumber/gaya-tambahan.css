@@ -67,7 +67,7 @@
 @media (orientation:portrait){.interaktif .tabM{position:static;justify-content:center;flex-wrap:wrap}.interaktif .tabM button{padding:1em 1.8em .8em 1.3em}.interaktif .muka{flex:none;padding:1.6em 1.8em}.interaktif .muka p{font-size:3em}.interaktif .kadC{position:static;height:auto;min-height:26em;margin:1em 0 2em;flex-wrap:wrap;gap:1em}.interaktif .atasC{position:static;margin-bottom:1em}.interaktif .tk.teksP{gap:1.4em}.interaktif #papan .teksP h2{font-size:4em}}
 @media (max-width:1500px){#btg .utama button{font-size:16px!important;padding:0 11px!important}#btg #bMula span{display:none}}
 @media (max-width:1100px){#btg .isi{display:none}#btg{justify-content:space-between}}
-@media (max-width:1000px) and (min-width:821px){#btg .utama button{font-size:14px!important;padding:0 8px!important;gap:4px}#btg button{min-width:44px;padding:0 9px}}
+@media (max-width:1100px) and (min-width:821px) and (min-height:481px){#btg .utama button{font-size:14px!important;padding:0 8px!important;gap:4px}#btg .utama button span{display:inline}#btg button{min-width:44px;padding:0 9px}}
 @media (max-width:820px){#btg .utama button{font-size:13px!important;padding:0 4px!important;gap:3px}}
 @media (max-width:560px){#btg .utama button{flex-direction:column!important;gap:0;font-size:11px!important;height:52px;line-height:1.1}#btg .utama button svg{display:block!important;width:20px;height:20px}}
 @media (max-height:480px){#btg .utama button{flex-direction:row!important;height:38px}}
