@@ -1,0 +1,24 @@
+/* TAPAK: bentuk tapak kaki lima haiwan. Satu takrif (jarak bertanda) dipakai oleh tanah 3D (rimba.js), aktiviti lakar dan gambar kuiz (pemain.js).
+   Koordinat: x -.5..0.5, y -.5..0.5 (y ke atas = arah jari ke hadapan). Negatif = di dalam tapak. */
+(()=>{const H=Math.hypot,mn=Math.min,mx=Math.max,ab=Math.abs,bul=(x,y,a,b,r)=>H(x-a,y-b)-r;
+const el=(x,y,a,b,p,q,s=0)=>{x-=a;y-=b;const c=Math.cos(s),d=Math.sin(s),u=x*c+y*d,v=-x*d+y*c,k=H(u/p,v/q);return(k-1)*mn(p,q)*(k<1?1:1)};
+const kap=(x,y,a,b,c,d,r0,r1)=>{const e=c-a,f=d-b,t=mx(0,mn(1,((x-a)*e+(y-b)*f)/(e*e+f*f)));return H(x-a-e*t,y-b-f*t)-(r0+(r1-r0)*t)};
+const sm=(a,b,k)=>{const h=mx(0,mn(1,.5+.5*(b-a)/k));return b+(a-b)*h-k*h*(1-h)};
+const F={
+ beruang(x,y){let d=sm(sm(el(x,y,0,-.17,.33,.17),bul(x,y,-.17,-.24,.13),.08),bul(x,y,.17,-.24,.13),.08);[[-.33,.03,.072,.45],[-.175,.135,.080,.2],[0,.170,.084,0],[.175,.135,.080,-.2],[.33,.03,.072,-.45]].forEach(([a,b,r,s])=>{d=mn(d,el(x,y,a,b,r*.92,r*1.15,s));const p=-Math.sin(s),q=Math.cos(s);d=mn(d,kap(x,y,a+p*r*1.62,b+q*r*1.62,a+p*(r*1.62+.115),b+q*(r*1.62+.115),.026,.006))});return d},
+ kambing(x,y){const u=ab(x);const d=sm(el(u,y,.150,-.18,.122,.225,-.02),kap(u,y,.150,-.10,.085,.36,.115,.030),.10);return mx(d,.022-u)},
+ ayam(x,y){let d=9;for(const a of[-.80,0,.80]){const s=Math.sin(a),c=Math.cos(a),L=a?.44:.52;d=mn(d,kap(x,y,0,-.13,s*L,-.13+c*L,.048,.034));for(const q of[.30,.62,.93])d=sm(d,bul(x,y,s*L*q,-.13+c*L*q,.046),.03);d=mn(d,kap(x,y,s*(L+.03),-.13+c*(L+.03),s*(L+.105),-.13+c*(L+.105),.022,.005))}d=sm(d,bul(x,y,0,-.13,.075),.05);d=sm(d,kap(x,y,0,-.13,.03,-.36,.044,.030),.03);return mn(d,kap(x,y,.034,-.395,.044,-.455,.020,.005))},
+ itik(x,y){let d=9;const A=[-.62,0,.62],L=[.60,.70,.60],o=-.32,T=A.map((a,i)=>[Math.sin(a)*L[i],o+Math.cos(a)*L[i]]);A.forEach((a,i)=>{d=mn(d,kap(x,y,0,o,T[i][0],T[i][1],.050,.036));d=mn(d,kap(x,y,T[i][0]*1.03,o+(T[i][1]-o)*1.03,T[i][0]*1.15,o+(T[i][1]-o)*1.15,.020,.005))});
+  // selaput: antara jari, tepi hadapan melengkung ke dalam
+  const r=H(x,y-o),a=Math.atan2(x,y-o),u=ab(a)/.62;if(ab(a)<=.80){const v=ab(u-.5)*2,lim=.505+.125*v*v+(.06*(1-u));d=mn(d,mx(r-lim,(ab(a)-.62)*r))}d=sm(d,bul(x,y,0,o,.070),.05);return mn(d,kap(x,y,.05,o-.05,.085,o-.12,.026,.010))},
+ kuda(x,y){const d=sm(el(x,y,0,.03,.355,.375),el(x,y,0,-.12,.33,.25),.10);const v=kap(ab(x),y,.0,.02,.135,-.40,.012,.030);return mx(d,-v)}};
+F.itik.jari=(x,y)=>{let d=9;for(const[a,L]of[[-.60,.56],[0,.66],[.60,.56]])d=mn(d,kap(x,y,0,-.32,Math.sin(a)*L,-.32+Math.cos(a)*L,.040,.026));return d};
+// garis luar (marching squares) sebagai gelung titik
+const simpan={};function garis(j,n=180){if(simpan[j])return simpan[j];const f=F[j],s=1.16/n,g=[];for(let b=0;b<=n;b++)for(let a=0;a<=n;a++)g.push(f(-.58+a*s,-.58+b*s));const V=(a,b)=>g[b*(n+1)+a],nk=(a,b,c,d)=>a+','+b+','+c+','+d,pt=(a,b,c,d)=>{const p=V(a,b),q=V(c,d),t=p/(p-q);return[-.58+(a+(c-a)*t)*s,-.58+(b+(d-b)*t)*s]},S=new Map;
+ for(let b=0;b<n;b++)for(let a=0;a<n;a++){const A=V(a,b)<0,B=V(a+1,b)<0,C=V(a+1,b+1)<0,D=V(a,b+1)<0,e=[];if(A!==B)e.push([a,b,a+1,b]);if(B!==C)e.push([a+1,b,a+1,b+1]);if(D!==C)e.push([a,b+1,a+1,b+1]);if(A!==D)e.push([a,b,a,b+1]);for(let i=0;i+1<e.length;i+=2){const p=nk(...e[i]),q=nk(...e[i+1]);for(const[u,w]of[[p,q],[q,p]]){if(!S.has(u))S.set(u,[]);S.get(u).push(w)}}}
+ const L=[],dah=new Set;for(const k0 of S.keys()){if(dah.has(k0))continue;const P=[];let k=k0;while(k&&!dah.has(k)){dah.add(k);P.push(pt(...k.split(',').map(Number)));k=S.get(k).find(q=>!dah.has(q))}if(P.length>8)L.push(P)}return simpan[j]=L.sort((a,b)=>b.length-a.length)}
+// laluan kanvas: pusat (cx,cy), tinggi penuh h
+const laluan=(c,j,cx,cy,h)=>{c.beginPath();for(const P of garis(j)){P.forEach((p,i)=>c[i?'lineTo':'moveTo'](cx+p[0]*h,cy-p[1]*h));c.closePath()}};
+// gambar tapak pada kad: tompok tanah + tapak gelap dengan bayang dalam
+function kad(c,j,w,h,o={}){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#e9bd84');g.addColorStop(1,'#cf9455');c.fillStyle=g;c.fillRect(0,0,w,h);let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<w*h/900;i++){c.fillStyle=R()<.5?'rgba(255,240,205,.35)':'rgba(120,70,30,.16)';c.beginPath();c.arc(R()*w,R()*h,1+R()*2.6,0,7);c.fill()}const z=mn(w,h)*(o.z||.80);c.save();c.shadowColor='rgba(255,240,205,.95)';c.shadowBlur=z*.03;c.shadowOffsetY=z*.014;laluan(c,j,w/2,h/2,z);c.fillStyle='#7a4520';c.fill('evenodd');c.restore();c.save();laluan(c,j,w/2,h/2,z);c.clip('evenodd');c.shadowColor='rgba(50,22,6,.85)';c.shadowBlur=z*.05;c.shadowOffsetY=z*.03;c.lineWidth=z*.02;c.strokeStyle='#5a3014';laluan(c,j,w/2,h/2,z);c.stroke();if(j==='itik'){c.shadowColor='transparent';c.lineCap='round';c.lineWidth=z*.045;c.strokeStyle='rgba(60,26,8,.55)';for(const[a,L]of[[-.60,.56],[0,.66],[.60,.56]]){c.beginPath();c.moveTo(w/2,h/2+.32*z);c.lineTo(w/2+Math.sin(a)*L*z,h/2-(-.32+Math.cos(a)*L)*z);c.stroke()}}c.restore()}
+globalThis.TAPAK={F,garis,laluan,kad,JENIS:['beruang','kambing','ayam','itik','kuda']}})();

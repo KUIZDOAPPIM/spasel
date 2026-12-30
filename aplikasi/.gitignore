@@ -11,3 +11,9 @@ teroka-angin/gaya.css
 teroka-angin/pemain.js
 teroka-angin/data.js
 teroka-angin/papan.js
+# alam-rimba: sama seperti teroka-angin
+alam-rimba/media/*.mp4
+alam-rimba/gaya.css
+alam-rimba/pemain.js
+alam-rimba/data.js
+alam-rimba/papan.js

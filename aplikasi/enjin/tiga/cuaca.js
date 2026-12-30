@@ -59,7 +59,7 @@ export function padang(o={}){const s=babak(),k=new K(),R=rng(23);s.cahaya={hi:1.
  // rumah berbumbung merah (seperti gambar buku teks)
  if(!o.bangunan){const H=new T.Group(),h=new K();h.b(7.6,4.0,5.4,0xfff1cf,0,.35,0,{r:.8});h.b(8.0,.36,5.8,0xd9a066,0,0,0,{r:.8});h.b(1.5,2.9,.14,0x2f7fd0,0,.35,2.72,{r:.5});h.b(1.8,.14,.2,0xffffff,0,3.25,2.74,{r:.5});h.a(new T.SphereGeometry(.07,10,8),0xffd257,.5,1.75,2.84,{r:.3});for(const d of[-1,1]){h.b(1.7,1.6,.12,0xffffff,d*2.35,1.6,2.72,{r:.5});h.b(1.4,1.3,.10,0x9fdcff,d*2.35,1.75,2.76,{r:.15});h.b(.08,1.3,.12,0xffffff,d*2.35,1.75,2.80,{r:.5});h.b(1.4,.08,.12,0xffffff,d*2.35,2.36,2.80,{r:.5});h.b(1.9,.24,.42,0xb5713a,d*2.35,1.28,2.92,{r:.8});for(let i=0;i<7;i++)h.a(new T.IcosahedronGeometry(.15,1),[0xff5a7a,0xffd23a,0xffffff,0x5aa84a][i%4],d*2.35-.72+i*.24,1.62+.05*(i%2),2.98,{r:.8})}h.b(2.4,.18,1.2,0xe0b27a,0,0,3.3,{r:.8});H.add(h.jadi());H.add(atap({x0:-4.5,x1:4.5,z0:-3.6,z1:3.6,yk:4.35,yp:7.1,c:0xe84a3c,c2:0xc93428,tepi:0xffffff,dinding:0xfff1cf}));H.position.set(-9.6,0,-9.6);H.rotation.y=.22;s.add(H)}else s.add(o.bangunan);
  // bangunan tinggi di kanan jauh
- k.b(4.6,12,4.2,0x86a3cc,15.5,0,-21,{r:.7});k.b(5,.5,4.6,0xffffff,15.5,12,-21,{r:.6});for(let j=0;j<6;j++)for(let i=0;i<3;i++)k.b(.9,1.0,.1,0xd9f1ff,14.1+i*1.4,1.2+j*1.75,-18.88,{r:.2});k.b(3.8,8.4,3.8,0xf3c56a,20.6,0,-20,{r:.7});k.b(4.2,.4,4.2,0xffffff,20.6,8.4,-20,{r:.6});for(let j=0;j<4;j++)for(let i=0;i<2;i++)k.b(.9,1.0,.1,0xd9f1ff,19.8+i*1.6,1.2+j*1.75,-18.06,{r:.2});
+ if(o.bandar!==false){k.b(4.6,12,4.2,0x86a3cc,15.5,0,-21,{r:.7});k.b(5,.5,4.6,0xffffff,15.5,12,-21,{r:.6});for(let j=0;j<6;j++)for(let i=0;i<3;i++)k.b(.9,1.0,.1,0xd9f1ff,14.1+i*1.4,1.2+j*1.75,-18.88,{r:.2});k.b(3.8,8.4,3.8,0xf3c56a,20.6,0,-20,{r:.7});k.b(4.2,.4,4.2,0xffffff,20.6,8.4,-20,{r:.6});for(let j=0;j<4;j++)for(let i=0;i<2;i++)k.b(.9,1.0,.1,0xd9f1ff,19.8+i*1.6,1.2+j*1.75,-18.06,{r:.2});}
  // pagar putih
  if(!o.bangunan)for(let i=0;i<15;i++){const x=-4.4+i*.72;if(Math.abs(x+9)<0)continue;k.b(.16,1.15,.08,0xffffff,x,0,-8.2,{r:.6});k.a(new T.ConeGeometry(.115,.16,4).rotateY(PI/4),0xffffff,x,1.23,-8.2,{r:.6})}if(!o.bangunan)for(const y of[.35,.82])k.b(10.4,.13,.06,0xffffff,.64,y,-8.24,{r:.6});
  // bunga
@@ -67,7 +67,7 @@ export function padang(o={}){const s=babak(),k=new K(),R=rng(23);s.cahaya={hi:1.
  s.add(k.jadi());
  const PK=o.pokok||[[[8.8,0,-9.5,.72],[-17.5,0,-13,1.0],[24,0,-14,1.1],[-1.6,0,-21,.85]],[[12.4,0,-13,.78],[-26,0,-20,1.1],[31,0,-22,1.2],[4.6,0,-27,.95]],[[2.6,0,-14,.72],[-15.2,0,-6.4,.70],[18.5,0,-10,.8],[-5,0,-24,.95],[8,0,-24,1]]];PK.forEach((L,j)=>pokok(s,L,j,j===1?1:2));
  rumput(s,11000,r=>{let x,z;do{x=(r()-.5)*46;z=-15+r()*22}while(o.bangunan?o.larang(x,z)||(Math.abs(x)<6.5&&z>-1.5&&z<5.5&&r()<.6):(Math.abs(x+8.6)<2.2&&z>-6)||(Math.abs(x+9.6)<4.6&&z<-5.8)||(Math.abs(x)<5.5&&z>-1.5&&z<5.500&&r()<.6));return[x,0,z]},0xb4ec6a,.17);
- const kn=konAngin();kn.position.set(6.6,0,-5.4);s.add(kn);
+ const kn=konAngin();kn.position.set(6.6,0,-5.4);if(o.bandar!==false)s.add(kn);
  // awan putih melayang, watak cuaca dan kesan
  const aw=[[-9,10.5,-26,1.9],[7,12.5,-30,2.3],[19,9.5,-28,1.6]].map(q=>{const a=awan('putih');a.scale.setScalar(q[3]);a.userData.p=q;s.add(a);return a});
  s.mt=matahari();s.ah=awan('hujan');s.ar=awan('ribut');s.td=[titis(),titis(),titis()];s.awG=[[-8,9.5,-16,3.0],[0,11,-18,3.4],[8.5,9.8,-16,3.1],[-15,10,-20,3.4],[16,10.5,-20,3.4]].map(q=>{const a=awan('ribut');a.scale.set(q[3]*1.25,q[3]*.85,q[3]);a.position.set(q[0],q[1],q[2]);s.add(a);return a});
