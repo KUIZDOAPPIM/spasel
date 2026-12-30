@@ -27,4 +27,4 @@ for i, m in MULA.items():
     out[i] = dict(w=d["w"], fail=f, teks=d["teks"], mula=m, tamat=round(m+d["tempoh"], 3), kata=[[w, round(m+s, 3), round(m+s+u, 3)] for w, s, u in d["kata"]], mulut=[[round(float(a), 2), round(float(b), 2)] for a, b in zip(A, L)])
 q = sorted(out.items(), key=lambda v: v[1]["mula"])
 for (a, x), (b, y) in zip(q, q[1:]): assert x["tamat"] < y["mula"]+.02, ("bertindih", a, b, x["tamat"], y["mula"])
-json.dump(dict(tamat=TAMAT, babak=BB, video=VD, klip=out, **X), open(f"{APP}/sumber/jadual.json", "w"), ensure_ascii=False, separators=(",", ":")); print(BB); print([(a, round(z-m, 1)) for a, m, z in VD]); print("TAMAT", TAMAT, int(TAMAT//60), "min", round(TAMAT % 60, 1), "s")
+json.dump(dict(tamat=TAMAT, babak=BB, video=VD, klip=out, teks={i[0]: J[i[0]]["teks"] for i in N.LEPAS}, **X), open(f"{APP}/sumber/jadual.json", "w"), ensure_ascii=False, separators=(",", ":")); print(BB); print([(a, round(z-m, 1)) for a, m, z in VD]); print("TAMAT", TAMAT, int(TAMAT//60), "min", round(TAMAT % 60, 1), "s")

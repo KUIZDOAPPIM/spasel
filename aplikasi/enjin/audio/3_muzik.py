@@ -11,7 +11,9 @@ KORD = {"C": ("C2", "C4 E4 G4"), "Am": ("A1", "C4 E4 A4"), "F": ("F2", "C4 F4 A4
 L = dict(ceria=(["C", "Am", "F", "G", "C", "Em", "F", "G"], ["G5:.5 E5:.5 G5:.5 A5:.5 G5:1 E5:1", "A5:.5 G5:.5 E5:.5 C5:.5 E5:2", "F5:.5 F5:.5 A5:.5 F5:.5 C5:1 F5:1", "E5:.5 D5:.5 B4:.5 D5:.5 G5:2", "G5:.5 E5:.5 G5:.5 A5:.5 C6:1 G5:1", "B5:.5 G5:.5 E5:.5 G5:.5 B4:2", "A5:.5 G5:.5 F5:.5 E5:.5 D5:1 A4:1", "B4:.5 D5:.5 G5:1 C5:2"],
              ["C5:1 E5:1 G5:1.5 E5:.5", "E5:1 C5:1 A4:2", "A4:1 C5:1 F5:1.5 E5:.5", "D5:1 B4:1 G4:2", "C5:1 E5:1 G5:1.5 A5:.5", "G5:1 E5:1 B4:2", "A4:.5 C5:.5 F5:1 E5:1 D5:1", "D5:1 B4:1 C5:2"], .5),
   kembara=(["C", "F", "G", "C", "Am", "Dm", "G", "C"], ["E5:1 G5:.5 E5:.5 C5:1 G4:1", "A4:.5 C5:.5 F5:1 A5:1.5 G5:.5", "F5:.5 E5:.5 D5:1 B4:1 D5:1", "E5:1.5 D5:.5 C5:2", "A5:1 G5:.5 E5:.5 C5:1 E5:1", "F5:.5 E5:.5 D5:1 A4:1 D5:1", "G5:1 F5:.5 D5:.5 B4:1 D5:1", "C5:1 E5:1 C5:2"],
-             ["G5:1.5 E5:.5 G5:1 C6:1", "A5:1.5 F5:.5 C5:2", "B4:1 D5:1 G5:1.5 F5:.5", "E5:1 G5:1 E5:2", "C6:1.5 A5:.5 E5:1 A5:1", "F5:1 A5:1 D5:2", "D5:.5 E5:.5 F5:1 G5:1 B5:1", "C6:1 G5:1 C5:2"], .52))[GAYA]
+             ["G5:1.5 E5:.5 G5:1 C6:1", "A5:1.5 F5:.5 C5:2", "B4:1 D5:1 G5:1.5 F5:.5", "E5:1 G5:1 E5:2", "C6:1.5 A5:.5 E5:1 A5:1", "F5:1 A5:1 D5:2", "D5:.5 E5:.5 F5:1 G5:1 B5:1", "C6:1 G5:1 C5:2"], .52),
+  cuaca=(["C", "G", "Am", "Em", "F", "C", "Dm", "G"], ["E5:.5 G5:.5 C6:1 G5:.5 E5:.5 C5:1", "D5:.5 G5:.5 B5:1 G5:1 D5:1", "C5:.5 E5:.5 A5:1 E5:.5 C5:.5 A4:1", "B4:.5 E5:.5 G5:1 E5:2", "A5:.5 G5:.5 F5:.5 E5:.5 F5:1 A5:1", "G5:.5 F5:.5 E5:.5 D5:.5 E5:1 G5:1", "F5:.5 E5:.5 D5:.5 C5:.5 D5:1 F5:1", "G5:1 B5:.5 A5:.5 G5:2"],
+             ["E5:1.5 D5:.5 C5:1 G4:1", "D5:1.5 C5:.5 B4:2", "C5:1.5 B4:.5 A4:1 E4:1", "G4:1 B4:1 E5:2", "F5:1.5 E5:.5 C5:1 A4:1", "E5:1 G5:1 E5:2", "F5:1 D5:1 A4:1 D5:1", "B4:1 D5:1 G5:2"], .5))[GAYA]
 JLN, TA, TB, B = L; rng = np.random.default_rng(5)
 def lagu(nama, bahagian, bar=8):   # dimainkan dua kali; pusingan kedua dipotong supaya gelung bersambung
     E = []; tot = len(bahagian)*bar*4*B
@@ -23,7 +25,7 @@ def lagu(nama, bahagian, bar=8):   # dimainkan dua kali; pusingan kedua dipotong
                 if petik == "gitar": [m(t+j*B/2, "gitar", x, (62 if j % 4 == 0 else 48)*kk, .9) for j, x in enumerate([tr[0], tr[1], tr[2], tr[1], tr[0]+12, tr[2], tr[1], tr[2]])]
                 if petik == "pizi": [m(t+j*B/2, "pizi", x, 58*kk, .25) for j, x in enumerate([tr[0], tr[2], tr[1], tr[2], tr[0], tr[2], tr[1], tr[2]])]
                 if petik == "pizi": [m(t+j*B, "marimba", x+12, 52*kk, .3) for j, x in ((0, tr[0]), (1.5, tr[1]), (3, tr[2]))]
-                if dram > 1 or GAYA == "ceria": [m(t+j*B+z*.012, "ukulele", x+12, 54*kk, .2) for j in (1, 3) for z, x in enumerate(tr)]
+                if dram > 1 or GAYA != "kembara": [m(t+j*B+z*.012, "ukulele", x+12, 54*kk, .2) for j in (1, 3) for z, x in enumerate(tr)]
                 [m(t+j*B, "bes", r+12+o, v*kk, d) for j, o, v, d in ((0, 0, 76, .8), (2, 7 if JLN[b] != "F" else 0, 64, .7))]; [m(t, "gesek", x, 42*kk, 4*B*.98) for x in tr]
                 if GAYA == "kembara" and dram: [m(t+j*B, "akordion", x, 44*kk, .35) for j in (.5, 1.5, 2.5, 3.5) for x in tr]
                 for j in range(8 if dram else 0): m(t+j*B/2, "dram", 70, (34 if j % 2 else 46)*kk, .1)
@@ -39,8 +41,8 @@ def lagu(nama, bahagian, bar=8):   # dimainkan dua kali; pusingan kedua dipotong
     w = f"{K}/{nama}"; f.save(w+".mid"); subprocess.run(["fluidsynth", "-ni", "-g", "0.7", "-r", "48000", "-F", w+".wav", SF, w+".mid"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     x, fs = sf.read(w+".wav"); a = int(tot*fs); x = x[a:a*2]; sf.write(w+"_g.wav", x, fs); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", w+"_g.wav", "-af", f"volume={-24-lufs(w+'_g.wav'):.2f}dB", "-c:a", "libmp3lame", "-b:a", "112k", f"{APP}/media/muzik/{nama}.mp3"], check=True); print(nama, round(len(x)/fs, 1), "s")
 def lufs(f): e = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(e[e.rindex("I:")+2:].split()[0])
-P2 = "loceng" if GAYA == "ceria" else "seruling"
 lagu("cerita", [("seruling", TA, 2, "gitar", 1), ("marimba", TB, 1, "gitar", .9), ("siul", TA, 2, "gitar", .95), ("selesta", TB, 1, "gitar", .9)]); lagu("kuiz", [(None, TA, 1, "pizi", .95), ("pizi", TB, 2, "pizi", 1), (None, TA, 2, "pizi", 1), ("marimba", TA, 2, "pizi", .95)])
+if GAYA == "cuaca": lagu("tari", [("marimba", TA, 2, "gitar", 1), ("seruling", TB, 2, "pizi", 1), ("siul", TA, 2, "pizi", 1), ("selesta", TA, 2, "gitar", 1)])   # muzik iringan untuk menari
 def simpan(n, L, d, kuat=.7):
     x = Y.campur(int(d*Y.SR), L); x[-480:] *= np.linspace(1, 0, 480)[:, None]; x *= kuat/np.abs(x).max(); sf.write(f"{K}/k_{n}.wav", x, Y.SR); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{K}/k_{n}.wav", "-c:a", "libmp3lame", "-b:a", "112k", f"{APP}/media/kesan/{n}.mp3"], check=True)
 simpan("klik", [(Y.klik(), 0, 1), (Y.pop(520, .09), .01, .8)], .16, .45); simpan("betul", Y.tahniah(0, .3)+Y.tepukan(.35, 2.1, .30), 2.8); simpan("salah", [(Y.salah(), 0, .6), (Y.boing(), .5, .35)], 1.0, .42)

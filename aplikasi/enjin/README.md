@@ -5,7 +5,7 @@ Dikongsi oleh semua aplikasi dalam folder `aplikasi/`. Watak dan set 3D (three.j
 | Fail | Fungsi |
 |---|---|
 | `web/` | Pemain: `pemain.js`, `gaya.css` (aplikasi boleh guna pemain sendiri: `sumber/pemain.js`) |
-| `tiga/` | Watak, gerak, pakaian, set 3D |
+| `tiga/` | Watak, gerak, pakaian, set 3D (`cuaca.js`: matahari, awan, hujan, angin, layang-layang, buih) |
 | `audio/` | Suara (edge-tts), jadual masa, muzik, kesan bunyi |
 | `rakam.mjs` | Render klip dan gambar pratonton |
 | `bina.mjs`, `muka.mjs` | Bina `index.html` dan muka depan |
