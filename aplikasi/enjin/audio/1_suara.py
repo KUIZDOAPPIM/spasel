@@ -6,7 +6,7 @@ K = sys.argv[1]; os.makedirs(K, exist_ok=True); PX = os.environ.get("HTTPS_PROXY
 W = dict(pencerita=(Y, -10, 4, 1), ibu=(Y, -6, -4, .925), nabila=(Y, -25, 14, 1.17), ayah=(O, -10, -4, .97), nasri=(O, -24, 16, 1.24), cikgu=(O, -8, 3, 1))
 from importlib.util import spec_from_file_location as sf_, module_from_spec as mo
 def naskhah(app): p = sf_("naskhah", f"{app}/sumber/naskhah.py"); m = mo(p); p.loader.exec_module(m); return m
-N = naskhah(sys.argv[2]); B = N.B+N.LEPAS
+N = naskhah(sys.argv[2]); B = N.B+N.LEPAS; W.update(getattr(N, "SUARA", {}))
 B = [b if len(b) == 4 else (*b, b[2]) for b in B]
 G = asyncio.Semaphore(4)
 async def satu(i, w, t):

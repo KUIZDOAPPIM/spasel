@@ -9,6 +9,9 @@ muzik = []   # [nama, mula, tamat] bersambung
 for s in R["seg"]:
     t = s["f0"]/FP; e = t+s["n"]/FP
     if s.get("klip"): x = muat(f"{A}/media/{s['klip']}.mp4")[:round(s["asal"]/FP*SR)]; f = 480; x[-f:] *= np.linspace(1, 0, f)[:, None]; letak(x, t)
+    c = 0
+    for k, m, g in s.get("rantai", []):   # klip bergelung sebagai latar: [klip, bilangan bingkai, kuat]
+        x = muat(f"{A}/media/{k}.mp4"); m2 = round(m/FP*SR); y = np.tile(x[:len(x)//1600*1600], (m2//max(1, len(x)//1600*1600)+1, 1))[:m2].copy(); f = 960; y[:f] *= np.linspace(0, 1, f)[:, None]; y[-f:] *= np.linspace(1, 0, f)[:, None]; letak(y, t+c/FP, g); c += m
     for i, d in s["suara"]: letak(muat(f"{A}/media/suara/{i}.mp3"), t+d, 2**.5)   # mono -> stereo dalam ffmpeg turun 3 dB
     for i, d, g in s["kesan"]:
         if i not in kes: kes[i] = muat(f"{A}/media/kesan/{i}.mp3")

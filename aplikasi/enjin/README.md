@@ -4,7 +4,7 @@ Dikongsi oleh semua aplikasi dalam folder `aplikasi/`. Watak dan set 3D (three.j
 
 | Fail | Fungsi |
 |---|---|
-| `web/` | Pemain: `pemain.js`, `gaya.css` |
+| `web/` | Pemain: `pemain.js`, `gaya.css` (aplikasi boleh guna pemain sendiri: `sumber/pemain.js`) |
 | `tiga/` | Watak, gerak, pakaian, set 3D |
 | `audio/` | Suara (edge-tts), jadual masa, muzik, kesan bunyi |
 | `rakam.mjs` | Render klip dan gambar pratonton |
@@ -28,6 +28,8 @@ cd .. && node bina.mjs misi-pengembaraan               # ubah teks sahaja? Langk
 ## Versi MP4 (tayangan)
 
 Teks dan bunyi yang sama dengan aplikasi, tetapi kuiz berjalan sendiri: soalan, kira detik, kemudian jawapan.
+
+Aplikasi yang ada `sumber/tayang.mjs` menyusun versi MP4nya sendiri.
 
 ```bash
 node video.mjs misi-pengembaraan /tmp/video            # boleh disambung semula; perlukan sumber/frames daripada rakam.mjs
