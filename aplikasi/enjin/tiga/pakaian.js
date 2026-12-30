@@ -27,6 +27,13 @@ export const PAKAI={
  kakak:['nabila',{baju:0x58b9ea,pBaju:`c=mix(c,vec3(.92,.97,1.),gr(vB.y-(HP-.20),.012));`,seluar:0x3a4f9e,jalurS:0,tudung:0x3d4694,kasut:0x2f9a94,cermin:0x26284a}],
  adikP:['nabila',{baju:0xd9479f,pBaju:bintikT('vec3(1.,.80,.92)'),seluar:0xc23a8b,jalurS:0,tudung:0xf59ac2,kasut:0xffffff}],
  abang:['nasri',{baju:0xffffff,pBaju:`c=mix(c,vec3(.12,.40,.85),smoothstep(SR+.022,SR+.032,vB.y));`,seluar:0x2460b8,jalurS:0x9fe0ff,kulit:0xefb98c,kasut:0xd9574a}],
+ // ---- Membeli Bahan Kek (BM Tahun 2, muka surat 4) ----
+ jamil:['jamil',{baju:0x5fae4e,pBaju:`c=mix(c,${L(0xf2d33c)},smoothstep(SR+.022,SR+.032,vB.y));{float f=step(.25,vNb.z);c=mix(c,${L(0xf2d33c)},f*gr(abs(vB.x),.060)*step(SR-.30,vB.y)*step(vB.y,SR+.02));float b=fract((vB.y-SR+.02)/.12)-.5;c=mix(c,vec3(.45,.35,.08),f*step(SR-.27,vB.y)*step(vB.y,SR-.02)*(1.-smoothstep(.013,.018,length(vec2(vB.x,b*.12)))));}`,seluar:0x35578f,jalurS:0,kulit:0xefb98c,kasut:0x8a6f5c,kasut2:0x6d5646,jam:'L'}],
+ juruwang:['juruwang',{baju:0xd8404e,pBaju:`{float f=step(.15,vNb.z);float v=(SR+.04-vB.y);c=mix(c,vec3(.98),f*step(abs(vB.x),.15-v*.28)*step(0.,v)*step(v,.5));c=mix(c,c*.72,f*gr(abs(abs(vB.x)-(.17-v*.28)),.012)*step(0.,v)*step(v,.55));}`,seluar:0x2b2f3e,jalurS:0,kulit:0xf8cba6,rambut:0x1c1412,kasut:0x2a2a30,kasut2:0x2a2a30,cermin:0x2a2430}],
+ hana:['nabila',{baju:0xef6a2f,pBaju:`c=mix(c,vec3(1.,.72,.45),gr(vB.y-(HP-.20),.014));`,seluar:0x3b62b8,jalurS:0,tudung:0x9fd8c0,kasut:0xc9b8dc}],
+ kakakH:['nabila',{baju:0xec6fa2,pBaju:bintikT('vec3(1.,.82,.90)'),seluar:0xdb5c92,jalurS:0,tudung:0xee5a38,kasut:0xe8508a}],
+ abangH:['nasri',{baju:0xf7d02c,pBaju:`c=mix(c,vec3(.88,.58,.10),smoothstep(SR+.022,SR+.032,vB.y));`,seluar:0x7d4b33,jalurS:0,kulit:0xefb98c,kasut:0x9fd0ea}],
+ adikH:['nasri',{baju:0x5f9bdc,pBaju:`c=mix(c,vec3(.98,.55,.68),gr(vB.y-(SR-.36),.075));`,seluar:0xa83468,jalurS:0,kulit:0xefb98c,kasut:0xe0524a}],
  adik:['nasri',{baju:0xffd43a,pBaju:`c=mix(c,vec3(.90,.25,.20),gr(vB.y-(SR-.30),.035));`,seluar:0xd23a34,jalurS:0,kulit:0xefb98c,kasut:0x2f6fe0}]};
 // tambahan di kepala (ruang kepala, jejari 1): songkok, topi berkebun, cermin mata
 const hiasan=(k,w)=>{const H=k.HD,V=q=>new T.Vector2(...q);
