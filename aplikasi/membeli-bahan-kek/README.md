@@ -16,7 +16,7 @@ Untuk pautan awam, hidupkan GitHub Pages (Settings → Pages) dan buka `aplikasi
 
 ## Versi video
 
-`output/membeli_bahan_kek.mp4` ialah versi tayangan (1080p). Kuiz dan cabaran berjalan sendiri dengan kira detik.
+`output/membeli_bahan_kek.mp4` ialah versi tayangan (1080p, 9 minit 44 saat). Kuiz dan cabaran berjalan sendiri dengan kira detik.
 
 ## Isi
 
