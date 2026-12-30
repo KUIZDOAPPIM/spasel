@@ -13,7 +13,7 @@ Untuk pautan awam, hidupkan GitHub Pages (Settings → Pages) dan buka `aplikasi
 
 ## Versi video
 
-`output/misteri_cuaca.mp4` ialah versi tayangan (1080p). Buku log diisi sebagai contoh; padanan dan kuiz berjalan sendiri dengan kira detik.
+`output/misteri_cuaca.mp4` ialah versi tayangan (1080p, 7 minit 24 saat). Buku log diisi sebagai contoh; padanan dan kuiz berjalan sendiri dengan kira detik.
 
 ## Isi
 
