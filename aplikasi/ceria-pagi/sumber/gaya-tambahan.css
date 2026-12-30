@@ -18,8 +18,9 @@
 .ruj{position:absolute;left:3em;width:51em;top:0;bottom:0}.ruj .arah{position:absolute;top:1.7em;left:0;right:0;text-align:center}.ruj .lb{position:absolute;left:-1em;right:-1em;top:40.6em;text-align:center}.ruj .mk{position:absolute;left:0;right:0;top:50.2em}
 .mikS{display:flex;align-items:center;gap:1.2em;justify-content:center}.mikS svg{width:4.6em;height:4.6em;fill:#fff;background:var(--merah);border-radius:50%;padding:.8em;box-shadow:0 0 0 .4em #fff;animation:denyut .7s infinite}.mikS i{width:32em;height:1.8em;border-radius:9em;background:rgba(255,255,255,.75);overflow:hidden;border:.3em solid #fff}.mikS u{display:block;height:100%;background:var(--merah);animation:lebar 3.6s linear both;transform-origin:0 0}@keyframes lebar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 /* sentuh ahli keluarga */
-.titikK{position:absolute;width:11em;height:15em;margin:-7.5em 0 0 -5.5em;pointer-events:auto}.titikK i{position:absolute;left:50%;top:0;width:3em;height:3em;margin:-3.6em 0 0 -1.5em;border-radius:50%;background:var(--aksen);border:.45em solid #fff;box-shadow:0 .3em .7em rgba(20,12,60,.4);animation:denyut 1s infinite}.titikK.jumpa i{background:var(--hijau);animation:none}.titikK:focus-visible{border-radius:3em}
+.titikK{position:absolute;width:11em;height:14em;margin:-4.6em 0 0 -5.5em;pointer-events:auto}.titikK i{position:absolute;left:50%;top:0;width:3em;height:3em;margin:-3.6em 0 0 -1.5em;border-radius:50%;background:var(--aksen);border:.45em solid #fff;box-shadow:0 .3em .7em rgba(20,12,60,.4);animation:denyut 1s infinite}.titikK.jumpa i{background:var(--hijau);animation:none}.titikK:focus-visible{border-radius:3em}
 .namaK{position:absolute;transform:translate(-50%,-50%);z-index:3}
+.tamat .jenamaT{display:flex;justify-content:space-between;align-items:center;padding:0 2em}
 /* teka gambar */
 #papan.ada{pointer-events:none}#papan button,#papan input,#papan .hasil{pointer-events:auto}
 .tk{position:absolute;inset:1.4em 2.2em 1.8em;display:flex;flex-direction:column;gap:.9em}.tk .titik i{width:1.7em;height:1.7em}
