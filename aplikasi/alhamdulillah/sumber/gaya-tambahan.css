@@ -123,3 +123,5 @@
 @media (orientation:landscape){.jwi:has(#jT)>.atas{visibility:hidden}}#ruang:has(.doaT) .terbang{left:68em;top:29em;width:14em;height:14em}
 .bwhD .gilir .pil{font-size:3em}.bwhD .gilir{left:1.6em;top:auto;bottom:1.8em}.bwhD .kira5{top:auto;bottom:1.8em;right:3em}
 .nomM.m3{font-size:.84em}
+button,.ppn,#papan .soal{touch-action:manipulation}
+.jwi:has(#jT)>.atas{visibility:hidden}@media (orientation:portrait) and (min-width:600px){.interaktif .btD button{width:31em;padding-right:1.1em}.interaktif .btD{gap:.8em}}
