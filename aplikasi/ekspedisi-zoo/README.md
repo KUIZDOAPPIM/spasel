@@ -10,7 +10,7 @@ Untuk pautan awam, hidupkan GitHub Pages (Settings → Pages) dan buka `aplikasi
 
 ## Versi video
 
-`output/ekspedisi-zoo.mp4` ialah versi tayangan 1920×1080. Empat soalan dengan masa berfikir 5 saat sudah dimasukkan.
+`output/ekspedisi-zoo.mp4` ialah versi tayangan 1920×1080 (5 minit 5 saat). Empat soalan dengan masa berfikir 5 saat sudah dimasukkan.
 
 ## Isi
 
