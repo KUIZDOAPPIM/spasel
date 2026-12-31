@@ -2,7 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 FD = ("apple", "banana", "orange", "strawberry", "grapes", "carrot", "leaf"); XX = ("cat", "bird", "lion", "snake", "duck", "chicken")
-KUAT = dict(cat=.62, bird=.44, lion=.95, snake=.50, duck=.60, chicken=.66)   # so that every animal sounds about as loud as the voices
+KUAT = dict(cat=.52, bird=.32, lion=.76, snake=.48, duck=.52, chicken=.62)   # so that every animal sounds about as loud as the voices
 def kesan(J, Y):
     import numpy as np, soundfile as sf, haiwan_bunyi as H
     B, K, V = J["babak"], J["klip"], {q[0]: q[1:] for q in J["video"]}; SR = Y.SR; L = []; R = np.random.default_rng(39); T = lambda i: K[i]["tamat"]; kt = lambda i, w: next(a for q, a, b in K[i]["kata"] if q.lower().startswith(w))
@@ -47,7 +47,7 @@ def kesan(J, Y):
         if x == "chicken": [L.append((Y.langkah(), m+.1+.20*j, .10, -.4+.1*j)) for j in range(6)]
         l = V["l_"+x][0]; L += [(Y.blok(), l+j, .08+.04*(j % 2)) for j in range(4)]
     # 4. the song: backing track, claps and animal answers on the beat
-    hutan("song", .014, .2, .003); t0 = B["songS"]+.05; BAR = 2.4; x, _ = sf.read(os.environ.get("LAGU", sys.argv[1]+"/lagu.wav")); L += [(x[:, 0], t0, .95, -.35), (x[:, 1], t0, .95, .35)]
+    hutan("song", .014, .2, .003); t0 = B["songS"]+.05; BAR = 2.4; x, _ = sf.read(os.environ.get("LAGU", sys.argv[1]+"/lagu.wav")); L += [(x[:, 0], t0, .82, -.35), (x[:, 1], t0, .82, .35)]
     SHORT = dict(cat=H.meow(), bird=H.tweet(), lion=H.sound("lion")[:int(1.55*SR)]*np.minimum(1, np.linspace(8, 0, int(1.55*SR)))[:len(H.sound("lion"))], snake=H.hiss(.95), duck=H.quack(), chicken=H.cluck())
     for i, x in enumerate(XX):
         t = t0+(3+2*i)*BAR
