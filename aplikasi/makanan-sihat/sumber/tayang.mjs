@@ -1,5 +1,5 @@
 // Susunan versi MP4 (tayangan tanpa sentuhan): makanan kegemaran, YA atau TIDAK dan cabaran resipi ditayangkan dengan masa berfikir, kemudian kuiz lima saat. Dipakai oleh enjin/video.mjs.
-import siar,{css as c} from '../../enjin/web/siar.mjs';import './papan.js';
+import siar,{css as c} from '../../enjin/web/siar.mjs';import './gambar.js';import './papan.js';
 export default X=>{const{klip,kuiz,seg,T,fr,penuh,P,pop,detik,hujanB}=siar(X),{APL,dur,bk,konfeti}=X,{ytH,sukaH,resipiH,RS}=globalThis.PAPAN,tr=z=>[penuh(T.tirai('buka'),0,.62),penuh(T.tirai('tutupT'),z-.5,z+.5)];
 const suka=()=>{const pn=(i,a)=>P(`<div class="tk skM tyg">${sukaH({pil:i,mula:a})}</div>`),t0=bk(.75+dur('t_0')+.3),a=bk(t0+5),b=bk(a+.4+dur('t_buah')+1),z=bk(b+dur('t_9')+3);seg('suka',[['latarP',fr(z),0]],'cerita',{suara:[['t_0',.75],['t_buah',a+.4],['t_9',b]],kesan:[...pop(t0,5),['betul',a,.5]],lapis:[penuh(pn(-1,1),0,a),penuh(detik(5,'atM'),t0,a),penuh(pn(4,0),a,z),penuh(hujanB(22,3),a,a+4.2),...tr(z)]})};
 const yt=n=>{const o=APL.yt[n],N=APL.yt.length,tk=ok=>`<span class="titik">${APL.yt.map((_,i)=>`<i class="${i<n||(i===n&&ok)?'b':i===n?'k':''}"></i>`).join('')}</span>`,no=`Soalan ${n+1}/${N}`,pn=ok=>P(`<div class="tk kzT ytT tyg">${ytH(o,{no,titik:tk(ok),st:ok?o.j:undefined,soal:T.soalH(ok?o.ok:o.q,'',ok?'ok pop':'pop')})}</div>`),t0=.75+dur(o.sq)+.25,L=bk(t0+5);
