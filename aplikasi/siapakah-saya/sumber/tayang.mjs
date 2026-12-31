@@ -14,7 +14,8 @@ const tanya=(id,o,n,N,b,M=5)=>{let q=.5;const su=[];if(o.awal){su.push([o.awal,q
  seg(id,[[o.g,fr(L),.12]],'kuiz',{suara:[...su,...X.map(([i,t])=>[i,R+t])],kesan:[...pop(t0,M),['betul',R,.6]],lapis:[penuh(pn(0),0,R),penuh(detik(M,'tpN'),t0,R),penuh(pn(1),R,L),...ganjar(R,L,b)]})};
 klip('buka');
 // ---------- Siapakah saya? petunjuk, lima saat meneka, jawapan ----------
-HW.forEach(x=>{klip('m_'+x);seg('fikir_'+x,[['l_'+x,fr(5.6),1]],'cerita',{kesan:pop(.4,5),lapis:[penuh(P(`<div class="tk fkS"><div class="fkL"><div class="fkA naik"><p>Siapakah saya?</p><div class="detik"></div><small>Teka dengan kuat!</small></div></div></div>`),0,5.6),penuh(detik(5,'fkD'),.4,5.6)]});klip('n_'+x)});
+const fk=(k,d)=>P(`<div class="tk fkS"><div class="fkL"><div class="fkA ${k}"><p>Siapakah saya?</p>${d}<small>Teka dengan kuat!</small></div></div></div>`);
+HW.forEach(x=>{klip('m_'+x);seg('fikir_'+x,[['l_'+x,fr(5.7),1]],'cerita',{kesan:pop(.6,5),lapis:[penuh(fk('naik','<div class="detik"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/></svg></div>'),0,.6),penuh(fk('',detik(5,'')),.6,5.7)]});klip('n_'+x)});
 // ---------- Teka nama haiwan ----------
 [2,0,5,3,1,4].forEach((q,n)=>{const o=APL.teka[q],x=o.x;tanya('teka'+(n+1),{g:'teka',kls:'tkb',t:'Teka',h:`“${o.h}”`,awal:n?null:'teka0',s:o.s,r:['hebat',x+'5'],p:o.p.map(y=>BSR(NM[y])),j:o.j,pj:'Hebat! Kamu memang pandai mengenali haiwan!',u:`Saya ${NM[x].toLowerCase()}!`,isi:ok=>`<div class="byg">${gb(TK[x],46,25,ok?'':'sil')}</div>`},n,6,n+21)});
 // ---------- Ciri-ciri ----------
@@ -34,5 +35,4 @@ APL.kuiz.forEach((o,n)=>tanya('kuiz'+(n+1),{...o,g2:o.g,r:[o.r],awal:n?null:'kui
 klip('tutup')};
 export const css=`.detik .ang{opacity:0;animation:angka2 1s linear forwards}@keyframes angka2{0%{opacity:1;transform:scale(1.3)}20%{transform:scale(1)}98%{opacity:1;transform:scale(1)}100%{opacity:0}}
 .tyg .soal{padding-left:2.8em!important;padding-right:2.8em!important}.detik.tpN{left:auto;right:1.4em;top:1em;width:9.4em;height:9.4em}.pdn .soal{max-width:70em}
-.fkA .detik{visibility:hidden}.detik.fkD{left:12.7em;right:auto;top:20.4em;width:17em;height:17em}.detik.fkD b{font-size:8.4em}
 .mrk .jm span{white-space:nowrap}#papan .sijil{bottom:3em!important}.tkb .soal,.kzg .soal,.kzr .soal{max-width:74em}`;
