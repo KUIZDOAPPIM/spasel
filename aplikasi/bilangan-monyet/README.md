@@ -10,7 +10,7 @@ Untuk pautan awam, hidupkan GitHub Pages (Settings → Pages) dan buka `aplikasi
 
 ## Versi video
 
-`output/bilangan-monyet.mp4` ialah versi tayangan 1920×1080 (@@PANJANG@@). Dua masa berfikir 5 saat sudah dimasukkan.
+`output/bilangan-monyet.mp4` ialah versi tayangan 1920×1080 (4 minit 26 saat). Dua masa berfikir 5 saat sudah dimasukkan.
 
 ## Isi
 
