@@ -13,9 +13,9 @@ const skor=(ok,k='')=>`<div class="skor ${k}"><b>Cabaran</b><span class="titik">
 klip('kira');klip('lagu','senyap');klip('boneka');klip('cabaran','kuiz');
 // ---------- cabaran: 5 – 2, tiga pilihan jawapan, lima saat ----------
 const o=APL.kuiz[0],pn=(ok,T,u)=>P(`<div class="tk kzT tyg">${T}<div class="tghK">${skor(ok,ok?'':'naik')}</div><div class="pilihS">${o.p.map((x,i)=>`<button class="${ok?(i===o.j?'betul':'pudar'):'naik'}" style="--l:${.2+i*.25}s;--w:${['#d92546','#2374e1','#c25a00'][i]}"><b>${'ABC'[i]}</b><span>${x}</span></button>`).join('')}</div></div>`);
-{const M=5,t0=1.3,L=bk(t0+M);seg('soalan',[['kuiz',fr(L),0]],'kuiz',{kesan:[...[0,1,2].map(i=>['pop',.25+i*.25,.25]),...pop(t0,M)],lapis:[penuh(pn(0,soal('','Di atas pokok ada <em>LIMA</em> ekor monyet. <em>DUA</em> ekor turun bermain. Berapakah monyet yang masih tinggal?')),0,L),penuh(detik(M,'atM'),t0,L)]})}
+{const M=5,t0=1.3,L=bk(t0+M);seg('soalan',[['kuiz',fr(L),0]],'kuiz',{kesan:[...[0,1,2].map(i=>['pop',.25+i*.25,.25]),...pop(t0,M)],lapis:[penuh(pn(0,soal('','Di atas pokok ada <em>LIMA</em> ekor monyet. <em>DUA</em> ekor turun bermain. Berapakah monyet yang masih tinggal?')),0,L),penuh(detik(M,'atM bwS'),t0,L)]})}
 klip('semak','kuiz');
 {const a=dur('hebat'),b=dur(`j_${o.a}${o.b}`),L=bk(.35+a+.3+b+1.5);seg('jawapan',[['kuiz',fr(L),.3]],'kuiz',{suara:[['hebat',.35],[`j_${o.a}${o.b}`,.65+a]],kesan:[['betul',.05,.6],['tepuk',.3,.6]],lapis:[penuh(pn(1,soal('ok','HEBAT! JAWAPAN BETUL!',`${o.a} – ${o.b} = ${o.a-o.b}`)),0,L),penuh(hujanB(34,7),0,L),penuh(konfeti(50,11),0,Math.min(L,4.1))]})}
 klip('tutup')};
 export const css=`.detik .ang{opacity:0;animation:angka2 1s linear forwards}@keyframes angka2{0%{opacity:1;transform:scale(1.3)}20%{transform:scale(1)}98%{opacity:1;transform:scale(1)}100%{opacity:0}}
-.tyg .soal{padding-left:2.8em!important;padding-right:2.8em!important}.detik.atM{z-index:3}.tyg.kzT .soal{max-width:72em}`;
+.tyg .soal{padding-left:2.8em!important;padding-right:2.8em!important}.detik.atM{z-index:3}.detik.bwS{top:12.6em;right:1.6em}.tyg.kzT .soal{max-width:72em}`;
