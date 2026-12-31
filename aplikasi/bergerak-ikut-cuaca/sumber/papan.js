@@ -1,0 +1,13 @@
+/* Lukisan yang dikongsi oleh aplikasi interaktif, versi MP4 dan kad 3D: empat simbol cuaca dan kad misteri. */
+(g=>{const muka=(x,y,s=1,c='#5a3a10')=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-11" cy="0" r="4" fill="${c}"/><circle cx="11" cy="0" r="4" fill="${c}"/><path d="M-9 8a9.5 8 0 0 0 18 0" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><circle cx="-19" cy="9" r="4.5" fill="#ff8fb0" opacity=".75"/><circle cx="19" cy="9" r="4.5" fill="#ff8fb0" opacity=".75"/></g>`;
+const suria=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${Array.from({length:12},(_,i)=>`<path d="M-7-33L0-52L7-33z" fill="#ff9d1f" stroke="#ff9d1f" stroke-width="3" stroke-linejoin="round" transform="rotate(${i*30})"/>`).join('')}<circle r="33" fill="#ffd02e" stroke="#ffae1a" stroke-width="4"/></g>`;
+const awan=(x,y,s,c,d)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-linejoin="round"><path d="M-44 22a19 19 0 0 1 1-38a26 26 0 0 1 46-13a22 22 0 0 1 36 14a19 19 0 0 1 3 37z" fill="${c}" stroke="${d}" stroke-width="4.5"/></g>`;
+const titis=(x,y,s=1)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-11C2.5-6 7-2.5 7 3A7 7 0 0 1-7 3C-7-2.5-2.5-6 0-11z" fill="#2f97ee"/>`;
+const daun=(x,y,r,c)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-11 0C-6-9 6-9 11 0C6 9-6 9-11 0zM-11 0H7" fill="${c}" stroke="#2f7d3a" stroke-width="2.2" stroke-linecap="round"/>`;
+const kilat='<path d="M66 60L46 86H60L50 108L82 78H67L78 60z" fill="#ffd21f" stroke="#e89a00" stroke-width="3" stroke-linejoin="round"/>';
+const SIM={panas:suria(60,52,.98)+muka(60,50,1.05),hujan:awan(60,40,1.05,'#8fb8e6','#5a86bd')+muka(60,38,1,'#22365e')+titis(30,80)+titis(50,92)+titis(70,80)+titis(90,92),
+angin:`<g fill="none" stroke="#2f97ce" stroke-width="8" stroke-linecap="round"><path d="M4 36H74a15 15 0 1 0-14-20"/><path d="M14 58H98a14 14 0 1 1-13 19"/><path d="M2 80H56a11 11 0 1 1-10 15"/></g>`+daun(102,34,-28,'#6cc04a')+daun(84,98,20,'#8fd05a')+daun(20,18,30,'#6cc04a'),
+ribut:kilat+awan(60,38,1.05,'#7d6cc9','#51429a')+`<g fill="#fff"><circle cx="48" cy="36" r="5"/><circle cx="72" cy="36" r="5"/></g><g stroke="#fff" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M40 25l12 5M80 25l-12 5M51 50q9-7 18 0"/></g>`+titis(26,82,.9)+titis(98,82,.9)};
+const sim=(k,x='')=>`<svg viewBox="-8 -5 136 118" class="sM" aria-hidden="true" ${x}>${SIM[k]}</svg>`;
+const NM={panas:'Panas',hujan:'Hujan',angin:'Berangin',ribut:'Ribut'},AK={panas:'Berjalan sambil mengipas tangan',hujan:'Berlari mencari tempat berteduh',angin:'Gerakkan badan ke kiri dan kanan',ribut:'Berlari, kemudian berhenti'},WC={panas:'#c25a00',hujan:'#2374e1',angin:'#13808f',ribut:'#6a45c4'};
+g.PAPAN={sim,SIM,NM,AK,WC}})(globalThis);

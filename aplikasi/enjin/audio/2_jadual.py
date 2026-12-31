@@ -8,13 +8,15 @@ K, APP = sys.argv[1:3]; J = json.load(open(f"{K}/kata.json")); p = sf_("naskhah"
 MULA = {}; BB = {}; VD = []; t = 0.; X = {}
 def cakap(i, sela=.35):
     global t; t += sela; MULA[i] = round(t, 3); t += D(i); return MULA[i]
+def pada(i, m):   # letak klip suara tepat pada saat m (kiraan berirama)
+    global t; MULA[i] = round(m, 3); t = m+D(i); return m
 def tunggu(s): global t; t = float(round(t+s, 3)); return t
 def babak(n): BB[n] = float(round(t, 4)); return BB[n]
 def video(n):
     global t; t = float(np.ceil(t*30-1e-6)/30)
     if VD: VD[-1].append(round(t, 4))
     VD.append([n, round(t, 4)])
-N.susun(NS(cakap=cakap, tunggu=tunggu, babak=babak, video=video, D=D, X=X, kini=lambda: t)); t = float(np.ceil(t*30-1e-6)/30); VD[-1].append(round(t, 4)); TAMAT = round(t, 4); BB["tamat"] = TAMAT
+N.susun(NS(pada=pada, B=BB, cakap=cakap, tunggu=tunggu, babak=babak, video=video, D=D, X=X, kini=lambda: t)); t = float(np.ceil(t*30-1e-6)/30); VD[-1].append(round(t, 4)); TAMAT = round(t, 4); BB["tamat"] = TAMAT
 VI = {"a": (.95, .10), "e": (.52, .55), "i": (.34, .90), "o": (.62, -.75), "u": (.34, -1.0), "m": (0, 0), "b": (0, 0), "p": (0, 0), "f": (.10, .2), "v": (.10, .2), "w": (.22, -.8), "y": (.25, .6), "l": (.34, .25), "n": (.24, .25), "t": (.22, .3), "d": (.24, .3), "s": (.18, .45), "j": (.24, .1), "c": (.22, .1), "r": (.32, .1), "h": (.40, .1), "k": (.30, .1), "g": (.30, .1), "z": (.18, .4), "q": (.3, 0)}
 PJ = {**{c: 1.0 for c in "aeiou"}, **{c: .55 for c in "mbp"}}; out = {}
 for i, m in MULA.items():

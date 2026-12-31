@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><canvas id=o></canvas>
+<script type=importmap>{"imports":{"three":"/enjin/node_modules/three/build/three.module.js","three/addons/":"/enjin/node_modules/three/examples/jsm/","meshoptimizer":"/enjin/node_modules/meshoptimizer/meshopt_simplifier.js","@tiga/":"/enjin/tiga/"}}</script>
+<script type=module>
+// Gambar potongan (latar lut sinar) haiwan dan makanan untuk kad, bayang-bayang, permainan dan sijil. Model sama seperti dalam klip.
+import {dunia,T,PI} from '@tiga/dunia.js';import * as H from '@tiga/hutan.js';import {grp} from '@tiga/asas.js';import * as X from '@tiga/hutan_set.js';
+const D=await dunia(),r=D.r,N=1200;r.setSize(N,N);r.setClearColor(0,0);
+const S=new T.Scene();S.environment=D.set.x?.environment||null;S.add(new T.HemisphereLight(0xffffff,0xcfe3b0,2.3));const L=new T.DirectionalLight(0xfff2da,2.5);L.position.set(-3,6,7);S.add(L);const L2=new T.DirectionalLight(0xdfeaff,.9);L2.position.set(6,3,2);S.add(L2);
+const di=(o,x,y,z,k=1,ry=0,rz=0)=>{o.position.set(x,y,z);o.scale.setScalar(k);o.rotation.set(0,ry,rz);return o},set=(o,p)=>{o.set({t:.4,s:1,x:0,z:0,...p});return o},rb=H.maskotRimba();rb.set(.4,{buka:.4,kelip:1,L:[-1.72,-.35],R:[1.70,.45]});
+const G={ze:()=>set(H.zebra(),{ry:-.62,kepala:[0,.25,0],buka:.25}),ha:()=>set(H.harimau(),{ry:-.42,buka:.3}),ga:()=>set(H.gajah(),{ry:-.42,belalai:[-1.0,-.4,1.6],kipas:1.6,buka:.3}),ar:()=>set(H.arnabP(),{ry:-.32,buka:.25}),ku:()=>set(H.kura(),{ry:-.62,buka:.3}),bu:()=>set(H.burungH(),{ry:-.38,sayap:.35,buka:.3}),rb:()=>rb,
+ tze:()=>set(H.zebra(),{ry:-1.2,kepala:[0,.1,0],buka:.25}),tha:()=>set(H.harimau(),{ry:-1.15,buka:.3}),tga:()=>set(H.gajah(),{ry:-1.2,belalai:[-.55,.35,1.5],kipas:1.2,buka:.3}),tku:()=>set(H.kura(),{ry:-1.25,buka:.3}),
+ rumput:()=>grp(di(H.rumputM(3),-.3,0,0),di(H.rumputM(8),.25,0,.1)),daging:()=>grp(di(H.dagingM(),0,0,0,1,.3)),
+ buah:()=>grp(di(H.daunM(),-.45,.05,-.1,1.2,.3,.2),di(H.pisangM(),-.35,.05,.45,1.05,.4),di(H.tembikaiM(),.55,0,.1,.95,-.3)),
+ sayur:()=>grp(di(H.rumputM(3),-.6,0,-.1,.95),di(H.sawiM(),.02,0,0,1.1),di(H.lobakM(),.75,.12,.2,.85,.2,1.25),di(H.lobakM(),.62,.30,.0,.8,-.3,1.35)),
+ tumbuh:()=>grp(di(H.sawiM(),-.5,0,0,1.1),di(H.daunM(),.1,.05,.35,.9,.2,.1),di(H.tembikaiM(),.62,0,-.05,.85,-.3)),
+ biji:()=>grp(di(H.bijiM(),-.35,0,.1,1.15),di(H.beriM(),.45,0,0,1.0)),
+ fga:()=>grp(di(H.rumputM(3),-.95,0,-.1,1.05),di(H.daunM(),-.25,.05,-.1,1.1,.3,.2),di(H.pisangM(),-.2,.05,.5,.95,.4),di(H.tembikaiM(),.55,0,.05,.85,-.3),di(H.kulitM(),1.35,.10,.1,.75,.3)),
+ fze:()=>grp(di(H.rumputM(3),-.45,0,0),di(H.daunM(),.5,.08,.1,1.1,.4,.3)),fbu:()=>grp(di(H.bijiM(),-.5,0,.1,1.1),di(H.beriM(),.25,0,0,.95),di(H.ulatM(),.95,0,.35,1.0,-1.1)),
+ sotong:()=>X.sotong()};
+const c=new T.PerspectiveCamera(20,1,.1,100);
+window.potong=(n,mx)=>{const o=G[n]();S.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),m=b.getCenter(new T.Vector3()),q=b.getSize(new T.Vector3()).length()*.5,d=q/Math.tan(10*PI/180)*1.02,mk=['ze','ha','ga','ar','ku','bu','rb','tze','tha','tga','tku'].includes(n)?.12:n==='daging'?.85:.42;c.position.set(m.x,m.y+d*Math.sin(mk),m.z+d*Math.cos(mk));c.near=d-q*1.3;c.far=d+q*1.3;c.updateProjectionMatrix();c.lookAt(m);c.updateMatrixWorld();r.render(S,c);S.remove(o);
+ const k=document.createElement('canvas');k.width=k.height=N;const g=k.getContext('2d',{willReadFrequently:true});g.drawImage(r.domElement,0,0,N,N);const a=g.getImageData(0,0,N,N).data;let x0=N,y0=N,x1=0,y1=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(a[(y*N+x)*4+3]>24){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ x0-=4;y0-=4;x1+=5;y1+=5;const w=x1-x0,h=y1-y0,s=Math.min(1,mx/Math.max(w,h)),e=document.createElement('canvas');e.width=Math.round(w*s);e.height=Math.round(h*s);const f=e.getContext('2d');f.imageSmoothingQuality='high';f.drawImage(k,x0,y0,w,h,0,0,e.width,e.height);return[e.toDataURL('image/webp',.86),e.width,e.height]};
+window.senarai=Object.keys(G);window.siap=1;
+</script>

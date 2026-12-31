@@ -49,3 +49,6 @@ def simpan(n, L, d, kuat=.7):
     x = Y.campur(int(d*Y.SR), L); x[-480:] *= np.linspace(1, 0, 480)[:, None]; x *= kuat/np.abs(x).max(); sf.write(f"{K}/k_{n}.wav", x, Y.SR); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{K}/k_{n}.wav", "-c:a", "libmp3lame", "-b:a", "112k", f"{APP}/media/kesan/{n}.mp3"], check=True)
 simpan("klik", [(Y.klik(), 0, 1), (Y.pop(520, .09), .01, .8)], .16, .45); simpan("betul", Y.tahniah(0, .3)+Y.tepukan(.35, 2.1, .30), 2.8); simpan("salah", [(Y.salah(), 0, .6), (Y.boing(), .5, .35)], 1.0, .42)
 simpan("tepuk", Y.tepukan(0, 3.6, .3)+Y.tahniah(.1, .2), 3.9, .75); simpan("bintang", [(Y.kilau(9, 1175), 0, 1)], 1.8, .5); simpan("pop", [(Y.pop(460), 0, 1)], .16, .5)
+if GAYA == "cuaca":   # bunyi guruh pendek untuk aktiviti "berhenti apabila mendengar guruh"
+    import numpy as _n; u = _n.arange(int(2.4*Y.SR))/Y.SR; R_ = _n.random.default_rng(5); b = lambda a, z: Y.bp(R_.normal(size=len(u)), a, z)
+    simpan("guruh", [((b(40, 190)*3.2+b(190, 700)*1.4*_n.exp(-u*5)+b(60, 130)*1.5)*_n.exp(-u*1.6)*_n.minimum(1, u*60)*(1+.5*_n.sin(u*17)), 0, 1)], 2.4, .95)

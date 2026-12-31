@@ -104,3 +104,4 @@ export function latarKad(){const s=babak();s.cahaya={hi:1.15,si:1.0,ei:1.1};s.ta
  {const q=grp(box(1.5,.20,1.1,mat(0x2f8fe8,{roughness:.6}),0,.12,0,.04),box(1.42,.13,1.04,mat(0xfffaf0),.05,.12,.03,.02),box(1.35,.20,1.0,mat(0xff6f91,{roughness:.6}),-.05,.34,0,.04));const p=pensel();p.rotation.set(0,0,-.65);p.position.set(-.62,.56,.42);p.scale.setScalar(.95);q.add(p);q.rotation.y=.35;B.buku=q}
  {const q=grp(),c=cawan(),b=gulungBenang();c.position.set(-.42,0,0);b.position.set(.62,0,.25);b.scale.setScalar(1.05);q.add(c,b,tube([[.62,.40,.6],[.35,.05,.85],[-.05,.03,.75],[-.3,.03,.95],[-.75,.03,.8]],.024,mat(0xe8343c,{roughness:.8}),40));B.cawan=q}
  for(const n in B)s.add(B[n]);B.anjing=HAIWAN.anjing();s.add(B.anjing);s.gerak=()=>{for(const n in B)B[n].visible=false};return s}
+export {pokokBesar,paku,bungaK,warnaT};

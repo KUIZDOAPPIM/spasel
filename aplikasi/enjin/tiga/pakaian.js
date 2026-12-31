@@ -7,7 +7,19 @@ const zigzag=(a,b)=>`{float x=atan(vB.x,vB.z)*.9+vB.x*.4;float z=abs(fract(x*3.2
 const bintikT=c=>`{vec2 pp=vec2(atan(vB.x,vB.z)*1.1,vB.y)*4.2;pp.x+=step(.5,fract(pp.y*.5))*.5;vec2 f=fract(pp)-.5;float a=atan(f.y,f.x),d=length(f);c=mix(c,${c},(1.-smoothstep(.15,.18,d/(1.+.30*cos(a*5.))))*.8);}`;
 const SEK=`{vec2 q=abs(vec2(vB.x-.115,vB.y-(SR-.30)))-vec2(.070,.024);c=mix(c,vec3(.03,.07,.25),step(.25,vNb.z)*step(max(q.x,q.y),0.));}`;
 const APR=(a,b)=>`{float f=step(-.12,vNb.z);float bib=(1.-smoothstep(.21,.22,abs(vB.x)))*step(vB.y,SR-.13);float bwh=step(vB.y,SR-.42);float str=gr(abs(vB.x)-.17,.030)*step(SR-.15,vB.y)*step(vB.y,SR+.03);c=mix(c,${a},max(f*max(bib,bwh),str));vec2 q=abs(vec2(vB.x,vB.y-(SR-.62)))-vec2(.17,.09);c=mix(c,${b},step(.2,vNb.z)*step(max(q.x,q.y),0.));vec2 r=vec2(abs(vB.x)-.10,vB.y-(SR-.30));c=mix(c,${b},step(.2,vNb.z)*(1.-smoothstep(.030,.036,length(r))));}`;
+// baju sukan sekolah: putih berjalur biru, lengan dan kolar biru, lencana kuning (mengikut gambar buku teks Pendidikan Jasmani)
+const PJB=`{vec3 bi=${L(0x2f86dd)};float y=SR-vB.y,f=step(.25,vNb.z);float s=max(step(.25,y)*step(y,.34),step(.44,y)*step(y,.53));c=mix(c,bi,s);c=mix(c,bi,smoothstep(BH-.02,BH,abs(vB.x)));c=mix(c,bi,smoothstep(SR+.018,SR+.028,vB.y));float a=atan(vB.x-.17,vB.y-(SR-.165)),e=length(vec2(vB.x-.17,vB.y-(SR-.165)));c=mix(c,vec3(1.,.76,.10),f*(1.-smoothstep(.052,.057,e/(.74+.26*cos(a*5.)))));}`;
 export const PAKAI={
+ // ---- Bergerak Ikut Cuaca (Pendidikan Jasmani) ----
+ amirJ:['nasri',{baju:0xffffff,pBaju:PJB,seluar:0x2558a8,jalurS:0xffffff,kulit:0xefb98c,kasut:0xf4f6fa,kasut2:0x2f86dd}],
+ aisyahJ:['nabila',{baju:0xffffff,pBaju:PJB,seluar:0x2558a8,jalurS:0xffffff,tudung:0xff7fa6,kasut:0xf4f6fa,kasut2:0xff7fa6}],
+ raviJ:['nasri',{baju:0xffffff,pBaju:PJB,seluar:0x2558a8,jalurS:0xffffff,kulit:0xa86f48,tona:'.60,.46,.40',rambut:0x120c0a,kasut:0xf4f6fa,kasut2:0x37b35a}],
+ meiJ:['nasri',{wn:1,baju:0xffffff,pBaju:PJB,seluar:0x2558a8,jalurS:0xffffff,kulit:0xfad0b0,rambut:0x1c1412,tocang:0xffc21f,kasut:0xf4f6fa,kasut2:0xffc21f}],
+ // Angin dan Matahari: pengembara (dengan topi / tanpa topi) dan dua murid Pendidikan Moral
+ musafirT:['ayahT',{baju:0xf4e3bd,pBaju:kemeja(''),seluar:0x3f5b8c,jalurS:0,kulit:0xefb98c,kasut:0x7a4a2a,kasut2:0x5a3218,topiP:0xa9713d,pita:0x5b3018,jaket:0x7f8ea3}],
+ musafir:['ayah',{baju:0xf4e3bd,pBaju:kemeja(''),seluar:0x3f5b8c,jalurS:0,kulit:0xefb98c,kasut:0x7a4a2a,kasut2:0x5a3218,jaket:0x7f8ea3}],
+ raviS:['nasri',{baju:0xffffff,pBaju:SEK,seluar:0x24386e,jalurS:0,kulit:0xa86f48,tona:'.60,.46,.40',rambut:0x120c0a,kasut:0x23262e,kasut2:0x23262e}],
+ meiS:['nasri',{wn:1,baju:0xffffff,pBaju:SEK,seluar:0x24386e,jalurS:0,kulit:0xfad0b0,rambut:0x1c1412,tocang:0xff4f7a,kasut:0x23262e,kasut2:0x23262e}],
  nabila:['nabila',{baju:0x8a5fd0,pBaju:bahuT(L(0xb79be6),'.27')+`c=mix(c,vec3(.75,.62,.95),gr(vB.y-(HP-.21),.012));`,seluar:0xa53cc0,jalurS:0,tudung:0xb79be6,pTudung:bintikT(L(0xe9ddfb)),kasut:0xf27fa8,ayam:1}],
  nasri:['nasri',{baju:0x7fd08a,pBaju:`c=mix(c,vec3(.93,1.,.93),smoothstep(SR+.022,SR+.032,vB.y));{float e=length(vec2(vB.x,vB.y-(SR-.40)));float a=atan(vB.x,vB.y-(SR-.40));c=mix(c,vec3(1.,.80,.15),step(.25,vNb.z)*(1.-smoothstep(.115,.122,e/(.72+.28*cos(a*5.)))));}`,seluar:0x5b4a40,jalurS:0,kulit:0xefb98c,kasut:0x2458c8,ayam:1}],
  ayah:['ayah',{baju:0xe2504c,pBaju:kemeja(''),seluar:0x3f3c42,jalurS:0,kulit:0xefb98c,kasut:0x3a2a22,kasut2:0x3a2a22,ayam:1,jam:'L'}],
