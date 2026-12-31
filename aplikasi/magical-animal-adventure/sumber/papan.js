@@ -1,0 +1,9 @@
+/* Shared by the interactive app and the MP4 version: animals, foods, colours and picture helpers. */
+(g=>{const G=g.GAMBAR,AN=['cat','bird','lion','snake','duck','chicken'],SY={cat:'MEOW',bird:'TWEET',lion:'ROAR',snake:'HISS',duck:'QUACK',chicken:'CLUCK'},CL={cat:'MEOW! MEOW!',bird:'TWEET! TWEET!',lion:'ROARRRR!',snake:'HISSSSS!',duck:'QUACK! QUACK!',chicken:'CLUCK! CLUCK!'},WC={cat:'#c9590a',bird:'#1f6fd0',lion:'#a86400',snake:'#1d8a3f',duck:'#b07a00',chicken:'#8a4b2a',rabbit:'#c2417e'};
+const FD=['apple','banana','orange','strawberry','grapes','carrot','leaf'],PH={apple:'A <u>red</u> apple.',banana:'A <u>yellow</u> banana.',orange:'A <u>juicy</u> orange.',strawberry:'A <u>red</u> strawberry.',grapes:'<u>Purple</u> grapes.',carrot:'An <u>orange</u> carrot.',leaf:'A <u>green</u> leaf.'},PL={apple:'apples',banana:'bananas',orange:'oranges',strawberry:'strawberries',grapes:'grapes',carrot:'carrots',leaf:'leaves'},WF={apple:'#d92546',banana:'#a87400',orange:'#d86a00',strawberry:'#d92546',grapes:'#7a45c4',carrot:'#d86a00',leaf:'#1d8a3f'};
+// favourite animals and what they like to eat (the sentences are also recorded)
+const FA=['rabbit','cat','bird','duck','lion','chicken'],LI={rabbit:'carrots',cat:'fish',bird:'seeds',duck:'water plants',lion:'meat',chicken:'corn'};
+// a picture fitted into a W x H box (em); names that start with # are paint blobs
+const gb=(n,W,H,k='')=>{if(n[0]==='#')return`<i class="gb cat ${k}" style="background:${n};width:${Math.min(W,H)}em;height:${Math.min(W,H)}em"></i>`;const[u,w,h]=G[n],s=Math.min(W/w,H/h);return`<img class="gb ${k}" src="${u}" alt="" draggable="false" style="width:${(w*s).toFixed(2)}em;height:${(h*s).toFixed(2)}em">`};
+const LH=['#d92546','#d86a00','#1d8a3f','#1f6fd0','#7a45c4','#c2417e'],eja=(w,d=.09,k='pop')=>w.toUpperCase().split('').map((c,i)=>`<b class="${k}" style="--l:${(i*d).toFixed(2)}s;color:${LH[i%6]}">${c}</b>`).join('');
+g.PAPAN={gb,AN,SY,CL,WC,FD,PH,PL,WF,FA,LI,eja,LH}})(globalThis);
