@@ -28,7 +28,7 @@ V('cerita','',{sari:{c1:'Eh! Dua ekor monyet turun dari pokok',c2:'dan dimakan o
 V('kira','',{sari:{k1:'Jangan risau, kawan-kawan! Kami cuma berlakon!',k3:'Satu.',k4:'Dua.',k5:'Tiga.',k6:'Sekarang, dua ekor monyet pergi.',k7:'Tinggal seekor sahaja.'},lapis:[[B.k2,B.k8-.05,bab(3,'Jom Kira Bersama!',BR),KK],
  ...bina([3,'–',2,'=',1],TM('k8'),B.k9-.02,{kata:1,atas:1}),[kt('k8',/bersamaan/i),B.k9-.05,kilau(12,9,[4,3,96,45]),KK],[B.k9+.2,z.kira,`<div class="hslU2 naik tng"><b><em>PENOLAKAN</em> bermaksud bilangan sesuatu benda menjadi semakin <em>sedikit</em>.</b></div>`,KK]]}),
 V('lagu','',{sari:{j1:'Jom menyanyi bersama-sama!'},lapis:[[m.lagu+.2,B.s1-.10,bab(4,'Jom Menyanyi!',UG),KK],...lirik]}),
-V('boneka','',{sari:{p1:['Adik-adik, sekarang kita cuba','gunakan boneka monyet!'],p2:'Kira bersama-sama.',p6:'Turunkan dua boneka.',p8:['Inilah cara kita belajar penolakan','menggunakan bahan maujud!']},lapis:[[m.boneka+.2,B.p7-.05,bab(5,'Jom Guna Boneka!',JG),KK],
+V('boneka','',{sari:{p1:['Adik-adik, sekarang kita cuba','gunakan boneka monyet!'],p2:'Kira bersama-sama.',p6:'Turunkan dua boneka.',p8:['Inilah cara kita belajar penolakan','menggunakan bahan maujud!']},lapis:[[m.boneka+.2,B.p2-.05,bab(5,'Jom Guna Boneka!',JG),KK],
  ...bina([3,'–',2,'=',1],TM('p7'),B.p8-.05,{kata:1})]}),
 V('cabaran','',{sari:{q1:'Di atas pokok ada LIMA ekor monyet.',q2:'Dua ekor turun bermain.',q3:'Berapakah monyet yang masih tinggal?'},lapis:[[K.q0.mula-.1,B.q1-.03,`${kilau(14,4,[4,3,96,40])}${tajuk('CABARAN MATEMATIK!',7.4,'.18em','pop')}`,KK],[B.q1,z.cabaran,bab(6,'Cabaran Matematik!',MR),KK]]}),
 V('semak','',{sari:{r1:'Satu.',r2:'Dua.',r3:'Tiga.'},lapis:[[m.semak+.1,z.semak,bab(6,'Mari kita kira!',MR),KK]]}),
