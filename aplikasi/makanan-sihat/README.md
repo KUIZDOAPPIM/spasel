@@ -10,7 +10,7 @@ Untuk pautan awam, hidupkan GitHub Pages (Settings → Pages) dan buka `aplikasi
 
 ## Versi video
 
-`output/makanan-sihat.mp4` ialah versi tayangan 1920×1080 (9 minit 48 saat). Soalan YA atau TIDAK, contoh resipi *Sandwich Pelangi* dan lima soalan sudah dimasukkan.
+`output/makanan-sihat.mp4` ialah versi tayangan 1920×1080 (9 minit 49 saat). Soalan YA atau TIDAK, contoh resipi *Sandwich Pelangi* dan lima soalan sudah dimasukkan.
 
 ## Isi
 
