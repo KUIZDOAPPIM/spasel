@@ -17,3 +17,5 @@
 .pdn .rakP button{height:17.5em;min-width:18em;padding:.5em 1em .3em}.hjS .kadHj .ar{margin-top:-.1em}.kzT .pilihS.hj .ar{transform:translateY(-.09em)}
 @media (orientation:portrait) and (max-width:599px){.interaktif .pdn .rakP button{min-width:15em;height:17em}}
 .hjS .lekatP .gb{zoom:.84}
+#pentas:has(#L .nmB,#lapisan .nmB) #sari{bottom:auto;top:1.6em}
+@media (orientation:portrait){.interaktif #papan .kzT .pilihS.hj.hj.hj.hj{flex-direction:row;gap:1.4em}.interaktif #papan .kzT .pilihS.hj.hj.hj.hj button{flex:1 1 0;width:auto;max-width:15em;justify-content:center;padding:.4em;gap:.8em}.interaktif #papan .kzT .pilihS.hj.hj.hj.hj button>span{font-size:7.4em}.interaktif #papan .kzT .pilihS.hj.hj.hj.hj .ar{font-size:1em}}
