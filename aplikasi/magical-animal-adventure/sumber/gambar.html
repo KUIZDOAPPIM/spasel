@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><canvas id=o></canvas><style>@font-face{font-family:Baloo;font-weight:400 800;src:url(/enjin/public/fonts/Baloo2.ttf)}</style>
+<script type=importmap>{"imports":{"three":"/enjin/node_modules/three/build/three.module.js","three/addons/":"/enjin/node_modules/three/examples/jsm/","meshoptimizer":"/enjin/node_modules/meshoptimizer/meshopt_simplifier.js","@tiga/":"/enjin/tiga/"}}</script>
+<script type=module>
+// Cut-out pictures (transparent) for the cards, games and certificate. Same models as in the clips.
+import {dunia,T,PI} from '@tiga/dunia.js';import * as A from '@tiga/ajaib.js';
+const D=await dunia(),r=D.r,N=1100;r.setSize(N,N);r.setClearColor(0,0);
+const S=new T.Scene();S.add(new T.HemisphereLight(0xffffff,0xcfe3b0,2.3));const L=new T.DirectionalLight(0xfff2da,2.5);L.position.set(-3,6,7);S.add(L);const L2=new T.DirectionalLight(0xdfeaff,.9);L2.position.set(6,3,2);S.add(L2);
+const set=(o,p)=>{o.set({t:.4,s:1,x:0,z:0,...p});return o};
+const G={cat:()=>set(A.kucingJ(),{ry:-.45,buka:.35}),bird:()=>set(A.burungW(),{ry:-.38,sayap:.35,buka:.3}),lion:()=>set(A.singaK(),{ry:-.40,buka:.35}),snake:()=>set(A.ular(),{ry:-.55,buka:.2,lidah:.8,jarak:.4}),duck:()=>set(A.itikK(),{ry:-.55,buka:.35}),chicken:()=>set(A.ayamC(),{ry:-.60,buka:.3}),rabbit:()=>set(A.arnabM(),{ry:-.32,buka:.25}),
+ cater:()=>set(A.cater(),{ry:-.50,buka:.7,L:[-.42,.10,.22],R:[.46,.42,.12]}),fish:()=>A.ikanB(),...Object.fromEntries(Object.entries(A.MK).map(([k,f])=>[k,()=>{const g=f();if(k==='apple')g.rotation.y=.4;if(k==='orange')g.rotation.y=-.6;return g}]))};
+const c=new T.PerspectiveCamera(20,1,.1,100),BN=new Set(['cat','bird','lion','snake','duck','chicken','rabbit','cater']);
+window.potong=(n,mx)=>{const o=G[n]();S.add(o);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o),m=b.getCenter(new T.Vector3()),q=b.getSize(new T.Vector3()).length()*.5,d=q/Math.tan(10*PI/180)*1.02,mk=n==='snake'?.34:BN.has(n)?.12:.22;c.position.set(m.x,m.y+d*Math.sin(mk),m.z+d*Math.cos(mk));c.near=d-q*1.3;c.far=d+q*1.3;c.updateProjectionMatrix();c.lookAt(m);c.updateMatrixWorld();r.render(S,c);S.remove(o);
+ const k=document.createElement('canvas');k.width=k.height=N;const g=k.getContext('2d',{willReadFrequently:true});g.drawImage(r.domElement,0,0,N,N);const a=g.getImageData(0,0,N,N).data;let x0=N,y0=N,x1=0,y1=0;for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(a[(y*N+x)*4+3]>24){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+ x0-=4;y0-=4;x1+=5;y1+=5;const w=x1-x0,h=y1-y0,s=Math.min(1,mx/Math.max(w,h)),e=document.createElement('canvas');e.width=Math.round(w*s);e.height=Math.round(h*s);const f=e.getContext('2d');f.imageSmoothingQuality='high';f.drawImage(k,x0,y0,w,h,0,0,e.width,e.height);return[e.toDataURL('image/webp',.86),e.width,e.height]};
+window.senarai=Object.keys(G);window.siap=1;
+</script>
