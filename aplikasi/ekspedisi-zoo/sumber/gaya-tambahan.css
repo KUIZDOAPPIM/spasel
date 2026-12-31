@@ -72,3 +72,5 @@
 @media (orientation:landscape){#papan .kzT.smu .soal p{font-size:3.6em!important}#papan .kzT.smu .soal.ok p{font-size:3.7em!important}}.jmlB{font-size:1em;margin-top:5em}
 @media (orientation:portrait) and (max-width:599px){.interaktif .kadC button{height:19.5em}.interaktif .kadC .gb{max-height:14.5em}.interaktif .cri{gap:1.1em!important}}
 @media (orientation:portrait) and (min-width:600px){.interaktif .kzT.smu .jmlB{margin-top:13em}}
+.namaB.pj p{font-size:4.5em}.jml{font-size:.93em}.b32 b{font-size:17.5em}
+@media (orientation:landscape){.kzT .skor{font-size:.84em;top:.4em}}
