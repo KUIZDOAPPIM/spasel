@@ -20,7 +20,7 @@ for s in R["seg"]:
     if muzik and muzik[-1][0] == s["muzik"]: muzik[-1][2] = e
     else: muzik.append([s["muzik"], t, e])
 for i, a, z in muzik:
-    x = muat(f"{A}/media/muzik/{i}.mp3"); m = round((z-a)*SR); y = np.resize(x, (m, 2)) if m <= len(x) else np.tile(x, (m//len(x)+1, 1))[:m]
+    x = muat(f"{K}/{i}.mp3" if os.path.exists(f"{K}/{i}.mp3") else f"{A}/media/muzik/{i}.mp3"); m = round((z-a)*SR); y = np.resize(x, (m, 2)) if m <= len(x) else np.tile(x, (m//len(x)+1, 1))[:m]
     y = y.copy(); f = round(.6*SR); y[:f] *= np.linspace(0, 1, f)[:, None]; y[-f:] *= np.linspace(1, 0, f)[:, None]; p = round(a*SR); q = min(n, p+m); mz[p:q] += y[:q-p]
 h = SR//200; d = duk[::h].copy(); g = 1.0; k = 1-np.exp(-.005/.22)
 for i in range(len(d)): g += (d[i]-g)*k; d[i] = g

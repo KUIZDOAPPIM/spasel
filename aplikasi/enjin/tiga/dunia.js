@@ -1,8 +1,8 @@
 // Dunia 3D: satu pelukis WebGL dikongsi semua babak. Setiap bingkai dikira daripada masa t sahaja.
-import {T,PI,mix,ss,clamp,U} from './bina.js';import {sediaLangit,WAKTU} from './langit.js';import {watak} from './pakaian.js';import {gaya,S1,C1} from './gerak.js';
+import {T,PI,mix,ss,clamp,U} from './bina.js';import {sediaLangit,WAKTU} from './langit.js';import {watak} from './pakaian.js';import {gaya,S1,C1,J} from './gerak.js';
 export const LE=1600,TI=900;let janji=null;
 export const dunia=()=>janji||(janji=(async()=>{
- await document.fonts.load('800 40px Baloo');const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(LE,TI);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.NeutralToneMapping;await sediaLangit(r,['suria']);
+ await document.fonts.load('800 40px Baloo');const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(LE,TI);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.NeutralToneMapping;await sediaLangit(r,['suria',...(J.langit||[])]);
  const Wt={},cam=new T.PerspectiveCamera(36,LE/TI,.2,9000),v=new T.Vector3(),set={},D={r,W:Wt,cam,set,T};
  D.watak=async(...n)=>{for(const q of n)Wt[q]=Wt[q]||await watak(q)};D.babak=async(n,f)=>set[n]=set[n]||await f();
  D.proj=(x,y,z)=>{v.set(x,y,z).project(cam);return[(v.x*.5+.5)*LE,(.5-v.y*.5)*TI,v.z<1]};
