@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><title>Pentas</title><style>@font-face{font-family:Outfit;font-weight:100 900;src:url(media/fon/outfit-latin-wght-normal.woff2)}@font-face{font-family:Inter;font-weight:100 900;src:url(media/fon/inter-latin-wght-normal.woff2)}body{margin:0;background:#000}</style><canvas id=o width=1920 height=1080 style="width:100vw"></canvas>
+<script type=importmap>{"imports":{"three":"/enjin/node_modules/three/build/three.module.js","three/addons/":"/enjin/node_modules/three/examples/jsm/"}}</script><script type=module>
+import{dunia,sarikata,ss,LE,TI}from'./tiga/dunia.js';const v=new URLSearchParams(location.search).get('v'),J=await fetch(`${v}/masa.json`).then(r=>r.json()),D=await dunia(),o=document.getElementById('o'),g=o.getContext('2d',{willReadFrequently:true}),bk=document.createElement('canvas');bk.width=LE;bk.height=TI;const bg=bk.getContext('2d');
+const B=await(await import(`./${v}/adegan.js`)).default(D,J,g); // [mula,tamat,lukis(t,u),larut]
+B.forEach((b,i)=>{if(i&&Math.abs(b[0]-B[i-1][1])>.002)throw Error(`jurang syot ${i}: ${B[i-1][1]} ${b[0]}`)});
+const syot=(i,t)=>{D.sorok();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;const[a,z,f]=B[i];f(t,Math.min(1,Math.max(0,(t-a)/(z-a))))};
+window.lukis=t=>{let i=B.findIndex(b=>t<b[1]-1e-6);if(i<0)i=B.length-1;const L=B[i][3]??.5;let k=0;if(i&&L&&t-B[i][0]<L){syot(i-1,Math.min(t,B[i-1][1]+L));bg.drawImage(o,0,0);k=1-ss(0,L,t-B[i][0])}syot(i,t);if(k>0){g.globalAlpha=k;g.drawImage(bk,0,0);g.globalAlpha=1}const s=J.sub.find(q=>t>=q[0]&&t<q[1]);if(s)sarikata(g,s[2]);const F=Math.max(1-ss(0,.7,t),ss(J.tempoh-.8,J.tempoh-.05,t));if(F>0){g.fillStyle=`rgba(3,10,18,${F})`;g.fillRect(0,0,LE,TI)}return i};
+window.B=B.map(b=>[b[0],b[1]]);window.siap=1</script>

@@ -1,0 +1,167 @@
+1
+00:00:05,150 --> 00:00:08,407
+Welcome to our learning session.
+
+2
+00:00:08,527 --> 00:00:16,879
+Today we will learn about the factors that influence wound healing.
+
+3
+00:00:16,999 --> 00:00:21,741
+Surgical wounds do not heal at the same rate in every patient.
+
+4
+00:00:21,861 --> 00:00:24,738
+Let us look at seven main factors.
+
+5
+00:00:26,768 --> 00:00:33,664
+The first factor is surgical wound classification.
+
+6
+00:00:33,784 --> 00:00:39,586
+The level of wound contamination affects the risk of infection and the healing process.
+
+7
+00:00:39,706 --> 00:00:43,682
+Class one is a clean wound.
+
+8
+00:00:43,802 --> 00:00:46,830
+Class two is clean-contaminated.
+
+9
+00:00:46,950 --> 00:00:49,658
+Class three is contaminated.
+
+10
+00:00:49,778 --> 00:00:53,293
+And class four is dirty or infected.
+
+11
+00:00:53,413 --> 00:01:00,219
+The higher the class, the higher the risk of infection, and the slower the wound heals.
+
+12
+00:01:01,969 --> 00:01:08,318
+The second factor is the generalised health condition of the patient.
+
+13
+00:01:08,438 --> 00:01:11,653
+Chronic diseases such as diabetes mellitus,
+
+14
+00:01:11,603 --> 00:01:15,290
+uraemia and leukaemia can delay wound healing.
+
+15
+00:01:15,410 --> 00:01:20,417
+For example, a high blood glucose level impairs white blood cell function,
+
+16
+00:01:20,367 --> 00:01:23,816
+so the body finds it harder to fight infection.
+
+17
+00:01:25,566 --> 00:01:31,184
+The third factor is circulatory status.
+
+18
+00:01:31,304 --> 00:01:36,204
+Healing tissue needs oxygen and nutrients from the blood.
+
+19
+00:01:36,324 --> 00:01:38,823
+When circulation is inadequate,
+
+20
+00:01:38,773 --> 00:01:44,445
+the oxygen supply to the tissue falls, and wound healing slows down.
+
+21
+00:01:46,195 --> 00:01:50,332
+The fourth factor is smoking.
+
+22
+00:01:50,452 --> 00:01:55,501
+Smoking causes vasoconstriction, which means the blood vessels narrow.
+
+23
+00:01:55,621 --> 00:02:00,567
+As a result, the supply of blood and oxygen to the wound is reduced.
+
+24
+00:02:02,317 --> 00:02:06,039
+The fifth factor is age.
+
+25
+00:02:06,159 --> 00:02:11,607
+With increasing age, skin elasticity and blood supply to the tissue decrease.
+
+26
+00:02:11,727 --> 00:02:17,671
+That is why wounds in older patients usually take longer to heal.
+
+27
+00:02:19,421 --> 00:02:24,772
+The sixth factor is nutritional status.
+
+28
+00:02:24,892 --> 00:02:31,924
+The body needs protein, carbohydrates, vitamins and zinc to build and repair tissue.
+
+29
+00:02:32,044 --> 00:02:37,018
+A lack of these nutrients impairs tissue formation and repair.
+
+30
+00:02:38,768 --> 00:02:45,320
+The seventh factor is fluid and electrolyte balance.
+
+31
+00:02:45,440 --> 00:02:51,800
+Fluid and electrolyte imbalance impairs cell function and blood flow to the tissue.
+
+32
+00:02:51,920 --> 00:02:57,495
+So nurses need to monitor the patient’s fluid intake and output.
+
+33
+00:02:59,245 --> 00:03:03,168
+Now, let us review the seven factors.
+
+34
+00:03:03,288 --> 00:03:07,184
+One, surgical wound classification.
+
+35
+00:03:07,304 --> 00:03:10,722
+Two, generalised health condition.
+
+36
+00:03:10,842 --> 00:03:13,995
+Three, circulatory status.
+
+37
+00:03:14,115 --> 00:03:16,404
+Four, smoking.
+
+38
+00:03:16,524 --> 00:03:18,551
+Five, age.
+
+39
+00:03:18,671 --> 00:03:21,574
+Six, nutritional status.
+
+40
+00:03:21,694 --> 00:03:25,309
+And seven, fluid and electrolyte balance.
+
+41
+00:03:25,429 --> 00:03:32,964
+In the exam, name each factor, then explain its effect on wound healing.
+
+42
+00:03:33,084 --> 00:03:36,350
+Happy revising, and good luck!
