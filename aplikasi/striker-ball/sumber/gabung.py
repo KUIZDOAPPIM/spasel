@@ -3,7 +3,7 @@ import asyncio, json, os, subprocess, sys, numpy as np, edge_tts, soundfile as s
 from importlib.util import spec_from_file_location as sf_, module_from_spec as mo
 K, APP = sys.argv[1:3]; p = sf_("naskhah", f"{APP}/sumber/naskhah.py"); N = mo(p); p.loader.exec_module(N); PX = os.environ.get("HTTPS_PROXY"); J = json.load(open(f"{K}/kata.json")); os.makedirs(f"{K}/gab", exist_ok=True)
 arab = lambda t: any("\u0600" <= c <= "\u06ff" for c in t)
-V = lambda t: ((N.AH, -46, 14, 1.22), (N.AZ, -46, 12, 1.15)) if arab(t) else (N.SUARA["amir"], N.SUARA["aisyah"])
+V = lambda t: ((N.AH, -46, 14, 1.22), (N.AZ, -46, 12, 1.15)) if arab(t) else (N.SUARA["adam"], N.SUARA["lia"])
 async def tts(f, t, v):
     a, r, q, _ = v
     if os.path.exists(f) and os.path.getsize(f): return
