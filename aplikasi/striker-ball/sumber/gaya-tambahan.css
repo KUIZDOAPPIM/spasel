@@ -23,3 +23,7 @@
 .interaktif .glB{flex-direction:column-reverse;gap:1.6em}.interaktif .glR{width:50em;height:50em}.interaktif .glP{width:100%;grid-template-columns:auto auto;gap:.8em 2em;padding:1.2em;align-items:center;justify-content:center}.interaktif .glP h3{grid-column:1/3}.interaktif .glP>div{grid-column:1/3}.interaktif .glP p{font-size:3.4em}
 .interaktif .kadC:has(.gw){grid-template-columns:1fr 1fr!important;gap:1em!important}.interaktif .kadC:has(.gw) button{width:100%!important;min-width:0;height:auto!important;border-width:.5em;border-radius:1.8em}.interaktif .kadC .gw{width:100%!important;height:auto!important;aspect-ratio:1.33}.interaktif .kzT .pilihS.gsm span{font-size:3.1em!important}}
 @media (orientation:portrait) and (min-width:600px){#ruang.interaktif:has(.siT,.glM) .pentas{height:1px!important;min-height:0!important;aspect-ratio:auto!important;flex:none!important;overflow:hidden}#ruang.interaktif:has(.siT,.glM) #papan.ada{max-height:none}.interaktif .siT,.interaktif .glM{gap:3em}.interaktif .siG{width:94em;height:auto}.interaktif .glB{flex-direction:column-reverse}.interaktif .glR{width:66em;height:66em}.interaktif .glP{width:66em}}
+
+/* picture choices: the sentence stays on one line above the two tall pictures */
+.tyg.cri:has(.gw) .soal p,#papan .cri:has(.gw) .soal p{font-size:3.9em!important;white-space:nowrap}
+@media (max-aspect-ratio:1/1){#papan .cri:has(.gw) .soal p{font-size:3.9em!important;white-space:normal}}
