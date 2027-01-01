@@ -21,3 +21,5 @@
 
 /* long lyric lines: two balanced rows, never one word alone */
 .rapB p{text-wrap:balance;max-width:86%}
+/* MP4: countdown sits below the sentence so it never covers a word */
+.ynD{top:11.6em!important;right:2em!important}
