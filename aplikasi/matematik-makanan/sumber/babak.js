@@ -1,0 +1,20 @@
+// ---------- soalan di dalam aktiviti: lima saat berfikir, kemudian jawapan dengan gambar pasangan ----------
+tanya(s){const o=A.tanya[s.n],K='tanya'+s.n,D=rakam(K),{tanyaH}=window.PAPAN;let kunci=false;gelungK(s.l);sunyi=true;const rupa=st=>media(tanyaH(o,{no:'CUBA TEKA!',dengar:IK.dengar,st}));papan(`<div class="tk kzT tny">${rupa()}</div>`);window.TERAS?.muatP?.(PP);
+ let{SL,tulis}=papanS();const B=[...PP.querySelectorAll('.pilihS button')],DT=PP.querySelector('.kd'),GQ=PP.querySelector('.gq'),terang=j=>B.forEach((q,i)=>q.classList.toggle('sebut',i===j));
+ const selesai=()=>{D.siap=true;DT.innerHTML='';terang(-1);B.forEach((q,i)=>{q.disabled=true;q.style.animation='none';q.classList.remove('salah','goyang');q.classList.add(i===o.j?'betul':'pudar')});GQ.innerHTML=media(window.PAPAN.TG[o.i](true));GQ.className='gq riang';tulis('ok',o.ok)};
+ const baca=()=>{TG=[];DT.innerHTML='';terang(-1);if(D.siap)return cakap(o.sa);if(kunci)return;tulis('',o.q);cakap([o.sq,...o.sp.flatMap((x,i)=>[250,()=>terang(i),x]),()=>terang(-1)],()=>{detik(DT,5,()=>{DT.innerHTML='';tulis('',o.q,TX.pilih)});nanti(ajak,25000)})};
+ ulangi=()=>{if(!kunci)baca()};SL.querySelector('.dengar').onclick=()=>ulangi();if(D.siap){selesai();ajak();nanti(baca,700);return void nanti(()=>depanN(ix),1500)}
+ B.forEach((q,i)=>q.onclick=()=>{if(D.siap||q.disabled||berjeda||kunci)return;TG=[];diam();terang(-1);kesan('klik',.6);DT.innerHTML='';D.cuba++;
+  if(i===o.j){selesai();kesan('tepuk',.5);raikan(K,[A.puji,250,o.sa],()=>nanti(maju,1200))}
+  else{kunci=true;q.disabled=true;q.style.animation='none';q.classList.add('salah','goyang');tulis('cuba',TX.cuba);kesan('salah',.5);nanti(()=>cakap('cubaN',()=>{kunci=false;tulis('',o.q);nanti(ajak,20000)}),350)}});
+ nanti(baca,700);nanti(()=>depanN(ix),2500)},
+// ---------- simulasi jual beli dengan RM5: pilih, bayar sekeping demi sekeping, resit dan baki ----------
+kedai(s){const K='kedai',D=rakam(K),{kedaiH,HG,jum}=window.PAPAN,baharuK=()=>Object.assign(D,{l:1,ph:[],by:0});if(!D.l)baharuK();gelungK(s.l);papan('<div class="tk kdi"></div>');const W=PP.querySelector('.kdi'),TB=(t,id,x='')=>`<button class="terus ${x}" id="${id}">${t}</button>`,t=()=>jum(D.ph);
+ const baca=()=>{TG=[];cakap(D.l===1?'kd_0':D.l===2?['kd_1','rg_'+t(),200,'kd_2']:['kd_9',200,...(5-t()?['kd_b','rg_'+(5-t())]:['kd_h'])],()=>nanti(ajak,D.l===3?600:40000))};
+ const pindah=l=>{D.l=l;lukis(1);nanti(baca,350)};
+ const lukis=(m=0,akhir='')=>{sunyi=true;const bt=D.l===1?TB('BAYAR'+IK.kanan,'kB2',D.ph.length?'':'mati'):D.l===2?TB(IK.kiri+'BALIK','kU2','dua2'):TB('BELI LAGI','kL','dua2')+TB('SETERUSNYA'+IK.kanan,'kN');W.className='tk kdi l'+D.l;W.innerHTML=media(kedaiH({...D,akhir,dengar:IK.dengar,butang:`<div class="kdU">${bt}</div>`,mula:m}));
+  const q=x=>W.querySelector(x),qa=x=>[...W.querySelectorAll(x)];if(q('.dengar'))q('.dengar').onclick=baca;
+  if(D.l===1){qa('.rak button').forEach(b=>b.onclick=()=>{if(berjeda)return;TG=[];const k=b.dataset.k;if(t()+HG[k]>5){kesan('salah',.45);jalanK(b,'goyang');return void cakap('kd_x',()=>nanti(ajak,30000))}D.ph.push(k);kesan('pop',.7,1+.08*D.ph.length);lukis(0,D.ph.length-1);cakap(['n_'+k,'rg_'+HG[k]],()=>nanti(ajak,30000))});qa('.bkI button').forEach(b=>b.onclick=()=>{if(berjeda)return;TG=[];diam();D.ph.splice(+b.dataset.i,1);kesan('klik',.5);lukis()});q('#kB2').disabled=!D.ph.length;q('#kB2').onclick=()=>{if(berjeda||!D.ph.length)return;kesan('klik',.6);diam();TG=[];D.by=0;pindah(2)}}
+  if(D.l===2){qa('.dpt button:not([disabled])').forEach(b=>b.onclick=()=>{if(berjeda||D.by>=t())return;TG=[];D.by++;kesan('betul',.45,1+.08*D.by);lukis();const habis=D.by===t();cakap('rg_'+D.by,()=>{if(habis)nanti(()=>{const b1=!D.siap;D.siap=true;kesan('tepuk',.6);konfeti(50);hujanB(30);if(b1)bintang(K);pindah(3)},300)})});q('#kU2').onclick=()=>{if(berjeda)return;kesan('klik',.5);diam();TG=[];D.by=0;pindah(1)}}
+  if(D.l===3){q('#kL').onclick=()=>{if(berjeda)return;kesan('klik',.6);diam();TG=[];baharuK();pindah(1)};q('#kN').onclick=()=>{if(berjeda)return;kesan('klik',.6);maju()}}};
+ ulangi=()=>{diam();TG=[];baharuK();pindah(1)};lukis(1);if(D.siap)ajak();nanti(baca,800);nanti(()=>depanN(ix),2500)},

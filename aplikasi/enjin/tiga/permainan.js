@@ -1,0 +1,21 @@
+// "Maju ke Depan, Undur ke Belakang": dadu, papan permainan 10 petak hijau + jalur tengah + 10 petak biru, anak panah. Dasar y = 0.
+import {T,PI,ss,clamp} from './bina.js';import {mat,sph,cyl,box,grp,M,back} from './asas.js';import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';import {tek} from './sihat.js';import {duniaM} from './matematik.js';
+const S1=Math.sin,C1=Math.cos,V=(...a)=>new T.Vector3(...a);
+// ---------- dadu: muka 1 hadap +y, 6 -y, 2 +z, 5 -z, 3 +x, 4 -x (muka bertentangan berjumlah 7) ----------
+const TT={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[-1,0],[-1,1],[1,-1],[1,0],[1,1]]},MK={1:V(0,1,0),6:V(0,-1,0),2:V(0,0,1),5:V(0,0,-1),3:V(1,0,0),4:V(-1,0,0)};
+const qU=n=>new T.Quaternion().setFromUnitVectors(MK[n],V(0,1,0)),qZ=n=>new T.Quaternion().setFromUnitVectors(MK[n],V(0,0,1));
+// saiz sisi = 1, pusat di asalan. d.atas(n, yaw) : muka n di atas; d.depan(n) : muka n menghadap kamera; d.ttk[n] = senarai titik
+export function dadu(c=0xe0262e,tc=0xffffff){const g=grp(),b=M(new RoundedBoxGeometry(1,1,1,6,.15),new T.MeshPhysicalMaterial({color:c,roughness:.22,clearcoat:1,clearcoatRoughness:.12}));g.add(b);g.ttk={};for(let n=1;n<=6;n++){const h=grp();h.quaternion.copy(new T.Quaternion().setFromUnitVectors(V(0,0,1),MK[n]));g.ttk[n]=TT[n].map(([x,y])=>{const r=n===1?.135:.098,o=sph(r,new T.MeshStandardMaterial({color:tc,roughness:.35,emissive:tc,emissiveIntensity:.12}),x*.245,y*.245,.492,[1,1,.28],24);o.castShadow=false;h.add(o);return o});g.add(h)}
+ g.atas=(n,yaw=0)=>{g.quaternion.setFromAxisAngle(V(0,1,0),yaw).multiply(qU(n));return g};g.depan=(n,rx=0,ry=0)=>{g.quaternion.setFromEuler(new T.Euler(rx,ry,0,'XYZ')).multiply(qZ(n));return g};
+ // u 0..1: dibaling dari a ke b, melantun dua kali, berhenti dengan muka n di atas
+ g.baling=(u,a,b,n,yaw=.35,s=1,pus=3)=>{const p=clamp(u),e=1-Math.pow(1-p,1.7),h=s*.5;let y;if(p<.46){const q=p/.46;y=a[1]+(h-a[1])*q*q+1.5*q*(1-q)*2}else if(p<.74){const q=(p-.46)/.28;y=h+3.1*q*(1-q)*.75}else if(p<.9){const q=(p-.74)/.16;y=h+1.0*q*(1-q)*.75}else y=h;g.position.set(a[0]+(b[0]-a[0])*e,y+b[1],a[2]+(b[2]-a[2])*e);g.scale.setScalar(s);const k=Math.pow(1-clamp(p/.9),1.6)*pus*2*PI;const q0=new T.Quaternion().setFromAxisAngle(V(.6,.35,.72).normalize(),k);g.quaternion.setFromAxisAngle(V(0,1,0),yaw).multiply(q0).multiply(qU(n));return p>=.9};
+ return g}
+// ---------- papan: kedudukan -10..10 (negatif hijau di kiri, 0 jalur tengah, positif biru di kanan) ----------
+export const PW=.72,xPt=n=>n*PW,PT=.17;
+export function papanP(){const g=grp(),L={};const wh=[[0x62c64a,0xa5e07c],[0x3f9fe6,0x93d2f7]];for(let n=-10;n<=10;n++){const m=new T.MeshStandardMaterial({color:n===0?0xffa6c4:wh[n<0?0:1][Math.abs(n)%2],roughness:.45,emissive:0xffffff,emissiveIntensity:0}),b=box(PW-.05,PT,n===0?2.7:1.7,m,0,PT/2,0,.04),h=grp(b);h.position.x=xPt(n);if(n){const k=tek(String(Math.abs(n)),.62,.74,{c:n<0?'#14521a':'#0c3f7c',px:.92});k.rotation.x=-PI/2;k.position.set(0,PT+.006,.46);h.add(k)}else{const o=M(new T.RingGeometry(.17,.24,40).rotateX(-PI/2),mat(0xffffff),0,PT+.004,0);h.add(o)}h.m=m;L[n]=h;g.add(h)}
+ // pasang: k(n) 0..1 petak muncul; nyala(n) kecerahan
+ g.L=L;g.set=(k=()=>1,ny=()=>0)=>{for(let n=-10;n<=10;n++){const q=clamp(k(n)),h=L[n];h.visible=q>.01;h.scale.setScalar(Math.max(.001,back(q)));h.position.y=(1-q)*1.2;h.m.emissiveIntensity=.55*ny(n)}};return g}
+// anak panah tebal di atas petak: dari x=0 ke x=p (boleh negatif)
+export function panah(c=0x2fa84f){const g=grp(),m=new T.MeshPhysicalMaterial({color:c,roughness:.3,clearcoat:.6}),b=cyl(.085,.085,1,m,0,0,0,16),h=M(new T.ConeGeometry(.22,.42,24),m);const bt=grp(b);b.position.y=.5;bt.rotation.z=-PI/2;g.add(bt,h);g.set=(p,k=1)=>{const q=Math.max(.01,Math.abs(p)*k-.36),d=Math.sign(p)||1;g.visible=k>.02;bt.scale.y=q;h.position.x=q+.2;h.rotation.z=-PI/2;g.rotation.y=d<0?PI:0};return g}
+// dunia dengan dadu gergasi berwarna-warni
+export function duniaD(){const s=duniaM({donut:0});s.dg=[[0xe0262e,-9.4,-6.5,2.9,3,.5],[0x2f7fe0,9.8,-5.4,2.7,2,-.55],[0xffb42a,-3.9,-13,3.4,1,.35],[0x8a4fd0,4.3,-13.6,3.2,5,-.35]].map(([c,x,z,q,n,ry],i)=>{const d=dadu(c);d.scale.setScalar(q);d.depan(n,0,ry);d.position.set(x,q*.5-.15,z);s.add(d);return d});return s}
