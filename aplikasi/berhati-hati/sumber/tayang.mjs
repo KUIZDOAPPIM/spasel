@@ -1,0 +1,14 @@
+// Susunan versi MP4 (tayangan tanpa sentuhan): empat situasi, siasatan kantin dan lima soalan cabaran dengan lima saat berfikir. Dipakai oleh enjin/video.mjs.
+import siar,{css as c} from '../../enjin/web/siar.mjs';import './gambar.js';import './papan.js';
+export default X=>{const{klip,kuiz,seg,T,fr,penuh,P,pop,detik,hujanB}=siar(X),{APL,dur,bk,konfeti}=X;
+const SI=globalThis.PAPAN,{simH}=SI;
+const tanya=n=>{const o=APL.tanya[n],lt=APL.langkah.find(q=>q.j==='tanya'&&q.n===n).l,W=APL.klip[lt],pn=(ok,sb=-1,an=1)=>{let h=simH(ok?{...o,f:o.f2}:o,{no:'SITUASI '+(n+1),st:ok?o.j:undefined,soal:T.soalH(ok?o.ok:o.q,'',(ok?'ok ':'')+(an?'pop':''))});if(!an)h=h.replace(/naik/g,'').replace('class="gq pop"','class="gq"');if(sb>=0){let i=-1;h=h.replace(/<button class="/g,m=>++i===sb?m+'sebut ':m)}return P(`<div class="tk kzT tny tyg">${h}</div>`)};
+ let t=.75+dur(o.sq);const S=[[o.sq,.75]],sp=o.sp.map(x=>{t+=.28;const a=t;S.push([x,a]);t+=dur(x);return[a,t]}),t0=t+.2,L=bk(t0+5),lap=[];let k=0;sp.forEach(([a,z],i)=>{lap.push(penuh(pn(0,-1,k===0),k,a),penuh(pn(0,i,0),a,z));k=z});lap.push(penuh(pn(0,-1,0),k,L),penuh(detik(5,'atM atK'),t0,L),penuh(T.tirai('buka'),0,.62));
+ seg('tanya'+(n+1),[[lt,fr(L),0]],'kuiz',{suara:S,kesan:[...o.p.map((_,i)=>['pop',.30+i*.15,.22]),...pop(t0,5)],lapis:lap});
+ const b=dur(o.sa),M=bk(.5+b+2.2);seg('tanyaj'+(n+1),[[lt,fr(M),L%W]],'kuiz',{suara:[[o.sa,.5]],kesan:[['betul',.05,.6],['tepuk',.3,.6]],lapis:[penuh(pn(1),0,M),penuh(hujanB(34,27+n),0,M),penuh(konfeti(50,31+n),0,Math.min(M,4.1)),penuh(T.tirai('tutupT'),M-.5,M+.5)]})};
+const siasat=()=>{const lt='latarR',W=APL.klip[lt],BK=SI.BH.map(q=>q[0]),pn=(D,o={},an=0)=>{let h=SI.siasatH(D,o);if(an)h=h.replace('class="soal','class="soal pop');return P(`<div class="tk siT tyg">${h}</div>`)},t0=.75+dur('si_0')+.2,L=bk(t0+10);
+ seg('siasat',[[lt,fr(L),0]],'kuiz',{suara:[['si_0',.75]],kesan:[['pop',.3,.22],...pop(t0+5,5)],lapis:[penuh(pn({ada:[]},{},1),0,L),penuh(detik(5,'atM atK'),t0+5,L),penuh(T.tirai('buka'),0,.62)]});
+ let t=.5;const SU=[],KE=[],LP=[];BK.forEach((k,i)=>{const a=t,d=dur('si_'+k);SU.push(['si_'+k,a+.25]);KE.push(['betul',a+.05,.45]);t=a+.25+d+.55;LP.push(penuh(pn({ada:BK.slice(0,i+1)},{baru:k,q:`${SI.NB[k]}? <em>${SI.BT[k]}!</em>`}),i?a:0,t))});SU.push(['si_9',t+.3]);KE.push(['tepuk',t+.1,.6]);const M=bk(t+.3+dur('si_9')+1.4);LP.push(penuh(pn({ada:BK},{q:'SYABAS! JUMPA SEMUA!'}),t,M),penuh(hujanB(34,77),t,M),penuh(konfeti(50,79),t,Math.min(M,t+4.1)),penuh(T.tirai('tutupT'),M-.5,M+.5));
+ seg('siasatj',[[lt,fr(M),L%W]],'kuiz',{suara:SU,kesan:KE,lapis:LP})};
+['buka','keliling'].forEach(i=>klip(i));[0,1,2,3].forEach(tanya);['kantin','lapor'].forEach(i=>klip(i));siasat();['gaya','poster'].forEach(i=>klip(i));klip('cabar','kuiz');[0,1,2,3,4].forEach(n=>kuiz(n));klip('tutup')};
+export const css=c;

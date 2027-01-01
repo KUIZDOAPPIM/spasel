@@ -1,0 +1,24 @@
+tanya(s){const o=A.tanya[s.n],K='tanya'+s.n,D=rakam(K),{simH}=window.PAPAN;let kunci=false;gelungK(s.l);sunyi=true;papan(`<div class="tk kzT tny">${media(simH(o,{no:'SITUASI '+(s.n+1),dengar:IK.dengar}))}</div>`);
+ let{SL,tulis}=papanS();const B=[...PP.querySelectorAll('.pilihS button')],DT=PP.querySelector('.kd'),GQ=PP.querySelector('.gq'),terang=j=>B.forEach((q,i)=>q.classList.toggle('sebut',i===j));
+ const selesai=()=>{D.siap=true;DT.innerHTML='';terang(-1);B.forEach((q,i)=>{q.disabled=true;q.style.animation='none';q.classList.remove('salah','goyang');q.classList.add(i===o.j?'betul':'pudar')});GQ.innerHTML=media(window.PAPAN.gk(o.f2||o.f,'bsr'));GQ.className='gq riang';tulis('ok',o.ok)};
+ const baca=()=>{TG=[];DT.innerHTML='';terang(-1);if(D.siap)return cakap(o.sa);if(kunci)return;tulis('',o.q);cakap([o.sq,...o.sp.flatMap((x,i)=>[250,()=>terang(i),x]),()=>terang(-1)],()=>nanti(ajak,25000))};
+ ulangi=()=>{if(!kunci)baca()};SL.querySelector('.dengar').onclick=()=>ulangi();if(D.siap){selesai();ajak();nanti(baca,700);return void nanti(()=>depanN(ix),1500)}
+ B.forEach((q,i)=>q.onclick=()=>{if(D.siap||q.disabled||berjeda||kunci)return;TG=[];diam();terang(-1);kesan('klik',.6);D.cuba++;
+  if(i===o.j){selesai();kesan('tepuk',.5);raikan(K,o.sa,()=>nanti(maju,1200))}
+  else{kunci=true;q.disabled=true;q.style.animation='none';q.classList.add('salah','goyang');tulis('cuba',TX.cuba);kesan('salah',.5);nanti(()=>cakap('cubaN',()=>{kunci=false;tulis('',o.q);nanti(ajak,20000)}),350)}});
+ nanti(baca,700);nanti(()=>depanN(ix),2500)},
+// ---------- siasat: cari lima kesalahan di kantin ----------
+siasat(s){const K='siasat',D=rakam(K),{siasatH,BH,NB,BT}=window.PAPAN;if(!D.ada)D.ada=[];let sibuk=false;gelungK(s.l);sunyi=true;papan('<div class="tk siT"></div>');const W=PP.querySelector('.siT'),BK=BH.map(q=>q[0]),tamat=()=>D.ada.length===BK.length;
+ const baca=()=>{TG=[];cakap(tamat()?'si_9':'si_0',()=>nanti(ajak,40000))};
+ const lukis=baru=>{W.innerHTML=media(siasatH(D,{dengar:IK.dengar,baru,q:baru?`${NB[baru]}? <em>${BT[baru]}!</em>`:tamat()?'SYABAS! JUMPA SEMUA!':`Cari <em>5 kesalahan</em> di kantin.`}));W.querySelector('.dengar').onclick=()=>{if(!sibuk)baca()};W.querySelectorAll('.siH').forEach(b=>b.onclick=e=>{e.stopPropagation();pilih(b)});W.querySelector('.siG').onclick=()=>pilih(null);letak()};
+ const pilih=b=>{if(berjeda||sibuk||tamat())return;const k=b&&b.dataset.k;if(k&&D.ada.includes(k))return;TG=[];diam();if(!k){kesan('klik',.4);return void cakap('si_x',()=>nanti(ajak,40000))}
+  if(!BK.includes(k)){kesan('klik',.5);b.classList.add('slm');nanti(()=>b.classList.remove('slm'),1800);return void cakap('si_y',()=>nanti(ajak,40000))}
+  sibuk=true;D.ada.push(k);kesan('betul',.5);hujanB(12);lukis(k);cakap(['si_'+k,350],()=>{sibuk=false;if(tamat()){D.siap=true;lukis();kesan('tepuk',.5);return raikan(K,['si_9'])}lukis();nanti(ajak,40000)})};
+ ulangi=()=>{if(!sibuk)baca()};lukis();nanti(baca,800);nanti(()=>depanN(ix),2500)},
+// ---------- poster keselamatan: simbol, pesanan dan warna; simpan sebagai gambar dalam peranti murid ----------
+poster(s){const K='poster',D=rakam(K),{posterH,lukisPs,PR}=window.PAPAN,IM={};D.w=D.w??0;gelungK(s.l);sunyi=true;papan(`<div class="tk psM">${media(posterH(D,{dengar:IK.dengar}))}</div>`);const q=x=>PP.querySelector(x),qa=x=>[...PP.querySelectorAll(x)],C=q('.psK canvas'),c=C.getContext('2d'),semula=()=>lukisPs(c,D,IM);
+ PR.forEach(([k],n)=>{const i=new Image();i.onload=()=>{IM[k]=i;if(D.s===k)semula()};i.src=window.GAMBAR['p'+(n+1)][0]});semula();document.fonts&&document.fonts.ready.then(semula);
+ const baca=()=>{TG=[];cakap(!D.s?'ps_0':!D.p?'ps_1':D.siap?'ps_9':'ps_2',()=>nanti(ajak,40000))},tanda=()=>{qa('[data-s]').forEach(b=>b.classList.toggle('pl',b.dataset.s===D.s));qa('[data-p]').forEach(b=>b.classList.toggle('pl',b.dataset.p===D.p));qa('[data-w]').forEach(b=>b.classList.toggle('pl',+b.dataset.w===D.w));const ok=D.s&&D.p;qa('[data-a]').forEach(b=>{b.disabled=!ok;b.classList.toggle('mati',!ok)});semula()};
+ qa('[data-s]').forEach(b=>b.onclick=()=>{if(berjeda)return;TG=[];diam();D.s=b.dataset.s;kesan('pop',.6);tanda();cakap(D.p?'sg_'+D.s:['sg_'+D.s,250,'ps_1'],()=>nanti(ajak,40000))});qa('[data-p]').forEach(b=>b.onclick=()=>{if(berjeda)return;TG=[];diam();D.p=b.dataset.p;kesan('pop',.6,1.15);tanda();cakap(['tp_'+D.p,250,D.s?'ps_2':'ps_0'],()=>nanti(ajak,40000))});qa('[data-w]').forEach(b=>b.onclick=()=>{if(berjeda)return;D.w=+b.dataset.w;kesan('pop',.5,1.3);tanda()});
+ const siap=()=>{TG=[];diam();hujanB(20);if(!D.siap){D.siap=true;return raikan(K,['ps_9'],ajak)}cakap('ps_9',ajak)};q('[data-a=save]').onclick=()=>{if(berjeda)return;const a=document.createElement('a');a.download='poster-keselamatan.png';a.href=C.toDataURL('image/png');document.body.append(a);a.click();a.remove();siap()};q('[data-a=done]').onclick=()=>{if(!berjeda)siap()};
+ q('.dengar').onclick=baca;ulangi=baca;tanda();nanti(baca,800);if(D.siap)ajak();nanti(()=>depanN(ix),2500)},
