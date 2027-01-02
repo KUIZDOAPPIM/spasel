@@ -44,9 +44,9 @@
 {
 "b": "kiri",
 "f": "pramutiara",
-"teks": "Ini pula Pramutiara, kelas prasekolah untuk murid paling kecil.",
+"teks": "Seterusnya Pramutiara, kelas prasekolah untuk murid paling kecil.",
 "a": 37.183,
-"z": 41.787,
+"z": 41.77,
 "sm": {}
 },
 {
@@ -116,7 +116,7 @@
 "a": 79.473,
 "z": 84.109,
 "sm": {
-"k1k": 80.629,
+"k1k": 80.63,
 "k1b": 81.708
 }
 },
@@ -149,14 +149,14 @@
 "f": "wakaf",
 "teks": "Di tepi laluan, ada Wakaf Rehat. Tempat yang redup, untuk duduk berehat dan berbual.",
 "a": 102.848,
-"z": 109.457,
+"z": 109.458,
 "sm": {}
 },
 {
 "b": "utama",
 "f": "blokutama",
 "teks": "Kita tiba di blok utama, blok yang paling panjang.",
-"a": 110.257,
+"a": 110.258,
 "z": 113.559,
 "sm": {}
 },
@@ -215,7 +215,7 @@
 "a": 148.187,
 "z": 154.133,
 "sm": {
-"k2k": 150.228,
+"k2k": 150.229,
 "k2d": 151.159,
 "k4k": 151.877,
 "k3k": 153.207
@@ -226,17 +226,17 @@
 "f": "iqaf+smurid",
 "teks": "Diikuti Bilik IQAF, dan Bilik Selesa Murid, ruang untuk murid berehat dengan tenang.",
 "a": 154.633,
-"z": 160.197,
+"z": 160.198,
 "sm": {
-"iqaf": 155.153,
-"smurid": 156.403
+"iqaf": 155.154,
+"smurid": 156.404
 }
 },
 {
 "b": "bawah",
 "f": "dewan",
 "teks": "Di bahagian bawah pelan, berdirinya Dewan Terbuka, tempat perhimpunan, sukan dan majlis sekolah.",
-"a": 160.997,
+"a": 160.998,
 "z": 167.59,
 "sm": {}
 },
@@ -253,23 +253,23 @@
 "f": "tapak",
 "teks": "Dan akhir sekali, lokasi yang paling penting untuk kita ingat. Tapak Perhimpunan Kecemasan.",
 "a": 173.681,
-"z": 180.677,
+"z": 180.678,
 "sm": {}
 },
 {
 "b": "kecemasan",
 "f": "tapak",
 "teks": "Jika loceng kecemasan berbunyi, bertenang, ikut arahan guru, dan berkumpul di sini.",
-"a": 181.177,
+"a": 181.178,
 "z": 187.327,
 "sm": {}
 },
 {
 "b": "tutup",
 "f": "semua",
-"teks": "Itulah pelan bangunan sekolah kita. Kenali setiap ruang, jaga bersama-sama, dan sayangi sekolah kita.",
+"teks": "Demikianlah pelan bangunan sekolah kita. Kenali setiap ruang, jaga bersama-sama, dan sayangi sekolah kita.",
 "a": 188.227,
-"z": 195.628,
+"z": 195.901,
 "sm": {}
 },
 {
@@ -277,7 +277,7 @@
 "f": "semua",
 "teks": "Sekolah Kebangsaan Felda Sungai Panching Selatan. Terima kasih.",
 "a": 196.128,
-"z": 201.11,
+"z": 201.109,
 "sm": {}
 }
 ]

@@ -41,8 +41,8 @@ Di sebelahnya, Garaj Kereta,
 tempat meletakkan kenderaan.
 
 10
-00:00:37,183 --> 00:00:41,787
-Ini pula Pramutiara, kelas
+00:00:37,183 --> 00:00:41,770
+Seterusnya Pramutiara, kelas
 prasekolah untuk murid paling kecil.
 
 11
@@ -112,12 +112,12 @@ blok atas dengan blok utama.
 Di tepi laluan, ada Wakaf Rehat.
 
 25
-00:01:45,396 --> 00:01:49,457
+00:01:45,396 --> 00:01:49,458
 Tempat yang redup, untuk
 duduk berehat dan berbual.
 
 26
-00:01:50,257 --> 00:01:53,559
+00:01:50,258 --> 00:01:53,559
 Kita tiba di blok utama,
 blok yang paling panjang.
 
@@ -169,11 +169,11 @@ kelas 2K, 2D, 4K dan 3K.
 Diikuti Bilik IQAF, dan Bilik Selesa Murid,
 
 37
-00:02:37,516 --> 00:02:40,197
+00:02:37,516 --> 00:02:40,198
 ruang untuk murid berehat dengan tenang.
 
 38
-00:02:40,997 --> 00:02:44,467
+00:02:40,998 --> 00:02:44,467
 Di bahagian bawah pelan,
 berdirinya Dewan Terbuka,
 
@@ -188,16 +188,16 @@ Di sebelahnya, Makmal Komputer,
 tempat murid meneroka dunia digital.
 
 41
-00:02:53,681 --> 00:02:58,500
+00:02:53,681 --> 00:02:58,501
 Dan akhir sekali, lokasi yang
 paling penting untuk kita ingat.
 
 42
-00:02:58,500 --> 00:03:00,677
+00:02:58,501 --> 00:03:00,678
 Tapak Perhimpunan Kecemasan.
 
 43
-00:03:01,177 --> 00:03:04,327
+00:03:01,178 --> 00:03:04,327
 Jika loceng kecemasan berbunyi, bertenang,
 
 44
@@ -205,15 +205,15 @@ Jika loceng kecemasan berbunyi, bertenang,
 ikut arahan guru, dan berkumpul di sini.
 
 45
-00:03:08,227 --> 00:03:12,372
-Itulah pelan bangunan sekolah
+00:03:08,227 --> 00:03:12,685
+Demikianlah pelan bangunan sekolah
 kita. Kenali setiap ruang,
 
 46
-00:03:12,372 --> 00:03:15,628
+00:03:12,685 --> 00:03:15,901
 jaga bersama-sama, dan sayangi sekolah kita.
 
 47
-00:03:16,128 --> 00:03:21,110
+00:03:16,128 --> 00:03:21,109
 Sekolah Kebangsaan Felda Sungai
 Panching Selatan. Terima kasih.

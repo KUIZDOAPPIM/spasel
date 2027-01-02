@@ -19,8 +19,8 @@ Kita bermula dengan Pos Pengawal Keselamatan. Di sini, pengawal memantau keluar 
 Di sebelahnya, Garaj Kereta, tempat meletakkan kenderaan.
 
 6
-00:00:37,183 --> 00:00:41,787
-Ini pula, Pra Mutiara, kelas prasekolah untuk murid paling kecil.
+00:00:37,183 --> 00:00:41,770
+Seterusnya, Pra Mutiara, kelas prasekolah untuk murid paling kecil.
 
 7
 00:00:42,287 --> 00:00:47,994
@@ -67,11 +67,11 @@ Dan di hujung blok, Pranilam, satu lagi kelas prasekolah kita.
 Dua Laluan Ganti Menunggu menghubungkan blok atas dengan blok utama.
 
 18
-00:01:42,848 --> 00:01:49,457
+00:01:42,848 --> 00:01:49,458
 Di tepi laluan, ada Wakaf Rehat. Tempat yang redup, untuk duduk berehat dan berbual.
 
 19
-00:01:50,257 --> 00:01:53,559
+00:01:50,258 --> 00:01:53,559
 Kita tiba di blok utama, blok yang paling panjang.
 
 20
@@ -99,11 +99,11 @@ Di deretan bawah, Pusat Sumber Sekolah, gedung ilmu untuk membaca dan mencari ma
 Di sini juga terletaknya, kelas Dua Kei, Dua Di, Empat Kei, dan Tiga Kei.
 
 26
-00:02:34,633 --> 00:02:40,197
+00:02:34,633 --> 00:02:40,198
 Diikuti Bilik Ikaf, dan Bilik Selesa Murid, ruang untuk murid berehat dengan tenang.
 
 27
-00:02:40,997 --> 00:02:47,590
+00:02:40,998 --> 00:02:47,590
 Di bahagian bawah pelan, berdirinya Dewan Terbuka, tempat perhimpunan, sukan dan majlis sekolah.
 
 28
@@ -111,17 +111,17 @@ Di bahagian bawah pelan, berdirinya Dewan Terbuka, tempat perhimpunan, sukan dan
 Di sebelahnya, Makmal Komputer, tempat murid meneroka dunia digital.
 
 29
-00:02:53,681 --> 00:03:00,677
+00:02:53,681 --> 00:03:00,678
 Dan akhir sekali, lokasi yang paling penting untuk kita ingat. Tapak Perhimpunan Kecemasan.
 
 30
-00:03:01,177 --> 00:03:07,327
+00:03:01,178 --> 00:03:07,327
 Jika loceng kecemasan berbunyi, bertenang, ikut arahan guru, dan berkumpul di sini.
 
 31
-00:03:08,227 --> 00:03:15,628
-Itulah pelan bangunan sekolah kita. Kenali setiap ruang, jaga bersama-sama, dan sayangi sekolah kita.
+00:03:08,227 --> 00:03:15,901
+Demikianlah pelan bangunan sekolah kita. Kenali setiap ruang, jaga bersama-sama, dan sayangi sekolah kita.
 
 32
-00:03:16,128 --> 00:03:21,110
+00:03:16,128 --> 00:03:21,109
 Sekolah Kebangsaan Felda Sungai Panching Selatan. Terima kasih.

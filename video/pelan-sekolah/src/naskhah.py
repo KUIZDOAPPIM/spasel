@@ -8,7 +8,7 @@ B = [
 ("kiri", [
  ("pos", "Kita bermula dengan Pos Pengawal Keselamatan. Di sini, pengawal memantau keluar masuk ke kawasan sekolah.", dict(r=-5, p=2, j=.5)),
  ("garaj", "Di sebelahnya, Garaj Kereta, tempat meletakkan kenderaan.", dict(r=-5, p=2, j=.5)),
- ("pramutiara", "Ini pula Pramutiara, kelas prasekolah untuk murid paling kecil.", dict(sebut="Ini pula, Pra Mutiara, kelas prasekolah untuk murid paling kecil.", r=-5, p=10, j=.5)),
+ ("pramutiara", "Seterusnya Pramutiara, kelas prasekolah untuk murid paling kecil.", dict(sebut="Seterusnya, Pra Mutiara, kelas prasekolah untuk murid paling kecil.", r=-5, p=10, j=0.517)),
  ("baharu", "Dan di bawahnya, Bilik Darjah Baharu, ruang tambahan untuk belajar dengan lebih selesa.", dict(r=-5, p=5, j=.8))]),
 ("atas1", [
  ("blokatas", "Sekarang, kita beralih ke blok di bahagian atas pelan.", dict(r=-4, p=6, j=.5)),
@@ -41,6 +41,6 @@ B = [
  ("tapak", "Dan akhir sekali, lokasi yang paling penting untuk kita ingat. Tapak Perhimpunan Kecemasan.", dict(r=-9, p=-4, j=.5)),
  ("tapak", "Jika loceng kecemasan berbunyi, bertenang, ikut arahan guru, dan berkumpul di sini.", dict(r=-10, p=-4, j=.9))]),
 ("tutup", [
- ("semua", "Itulah pelan bangunan sekolah kita. Kenali setiap ruang, jaga bersama-sama, dan sayangi sekolah kita.", dict(r=-7, p=5, j=.5)),
+ ("semua", "Demikianlah pelan bangunan sekolah kita. Kenali setiap ruang, jaga bersama-sama, dan sayangi sekolah kita.", dict(r=-7, p=5, j=0.227)),
  ("semua", "Sekolah Kebangsaan Felda Sungai Panching Selatan. Terima kasih.", dict(r=-9, p=4, j=3.2))]),
 ]
