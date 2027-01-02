@@ -1,0 +1,284 @@
+{
+"tempoh": 204.33333333333334,
+"L": [
+{
+"b": "buka",
+"f": "semua",
+"teks": "Assalamualaikum, dan selamat datang ke Sekolah Kebangsaan Felda Sungai Panching Selatan.",
+"a": 2.6,
+"z": 7.988,
+"sm": {}
+},
+{
+"b": "buka",
+"f": "semua",
+"teks": "Hari ini, mari kita terokai pelan bangunan sekolah kita, dalam bentuk tiga dimensi.",
+"a": 8.538,
+"z": 14.102,
+"sm": {}
+},
+{
+"b": "buka",
+"f": "penanda",
+"teks": "Untuk mudah mencari lokasi, lihat penanda A di sebelah kiri, B di tengah, dan C di sebelah kanan.",
+"a": 14.602,
+"z": 24.292,
+"sm": {}
+},
+{
+"b": "kiri",
+"f": "pos",
+"teks": "Kita bermula dengan Pos Pengawal Keselamatan. Di sini, pengawal memantau keluar masuk ke kawasan sekolah.",
+"a": 25.092,
+"z": 32.305,
+"sm": {}
+},
+{
+"b": "kiri",
+"f": "garaj",
+"teks": "Di sebelahnya, Garaj Kereta, tempat meletakkan kenderaan.",
+"a": 32.805,
+"z": 36.683,
+"sm": {}
+},
+{
+"b": "kiri",
+"f": "pramutiara",
+"teks": "Ini pula Pramutiara, kelas prasekolah untuk murid paling kecil.",
+"a": 37.183,
+"z": 41.787,
+"sm": {}
+},
+{
+"b": "kiri",
+"f": "baharu",
+"teks": "Dan di bawahnya, Bilik Darjah Baharu, ruang tambahan untuk belajar dengan lebih selesa.",
+"a": 42.287,
+"z": 47.994,
+"sm": {}
+},
+{
+"b": "atas1",
+"f": "blokatas",
+"teks": "Sekarang, kita beralih ke blok di bahagian atas pelan.",
+"a": 48.794,
+"z": 52.283,
+"sm": {}
+},
+{
+"b": "atas1",
+"f": "spbt",
+"teks": "Bilik SPBT menyimpan buku teks pinjaman untuk murid.",
+"a": 52.783,
+"z": 57.26,
+"sm": {}
+},
+{
+"b": "atas1",
+"f": "pemulihan",
+"teks": "Bilik Pemulihan membantu murid menguasai asas membaca, menulis dan mengira.",
+"a": 57.71,
+"z": 62.96,
+"sm": {}
+},
+{
+"b": "atas1",
+"f": "gerakan",
+"teks": "Bilik Gerakan pula, tempat guru merancang dan memantau program sekolah.",
+"a": 63.41,
+"z": 67.851,
+"sm": {}
+},
+{
+"b": "atas1",
+"f": "kantin",
+"teks": "Inilah Kantin, tempat murid makan dan berehat bersama rakan.",
+"a": 68.351,
+"z": 72.256,
+"sm": {}
+},
+{
+"b": "atas1",
+"f": "dapur+kedai+ts25",
+"teks": "Di sebelahnya ada Dapur, Kedai Buku, dan ruang kecil TS25.",
+"a": 72.656,
+"z": 78.673,
+"sm": {
+"dapur": 73.94,
+"kedai": 74.571,
+"ts25": 76.94
+}
+},
+{
+"b": "atas2",
+"f": "k1k+k1b",
+"teks": "Seterusnya, kelas 1K dan 1B, untuk murid Tahun Satu.",
+"a": 79.473,
+"z": 84.109,
+"sm": {
+"k1k": 80.629,
+"k1b": 81.708
+}
+},
+{
+"b": "atas2",
+"f": "rbt",
+"teks": "Bilik RBT, iaitu Reka Bentuk dan Teknologi. Di sini, idea murid bertukar menjadi projek.",
+"a": 84.609,
+"z": 92.236,
+"sm": {}
+},
+{
+"b": "atas2",
+"f": "pranilam",
+"teks": "Dan di hujung blok, Pranilam, satu lagi kelas prasekolah kita.",
+"a": 92.736,
+"z": 97.208,
+"sm": {}
+},
+{
+"b": "laluan",
+"f": "laluan1+laluan2",
+"teks": "Dua Laluan Ganti Menunggu menghubungkan blok atas dengan blok utama.",
+"a": 98.008,
+"z": 102.348,
+"sm": {}
+},
+{
+"b": "laluan",
+"f": "wakaf",
+"teks": "Di tepi laluan, ada Wakaf Rehat. Tempat yang redup, untuk duduk berehat dan berbual.",
+"a": 102.848,
+"z": 109.457,
+"sm": {}
+},
+{
+"b": "utama",
+"f": "blokutama",
+"teks": "Kita tiba di blok utama, blok yang paling panjang.",
+"a": 110.257,
+"z": 113.559,
+"sm": {}
+},
+{
+"b": "utama",
+"f": "pejabat",
+"teks": "Di hujung kiri, Pejabat, pusat pentadbiran dan segala urusan sekolah.",
+"a": 114.059,
+"z": 118.941,
+"sm": {}
+},
+{
+"b": "utama",
+"f": "k5k+guru+jqaf",
+"teks": "Dalam deretan yang sama, ada kelas 5K, Bilik Guru, dan Bilik J-QAF, untuk pelajaran Jawi, al-Quran, bahasa Arab dan fardu ain.",
+"a": 119.441,
+"z": 130.013,
+"sm": {
+"k5k": 121.726,
+"guru": 122.768,
+"jqaf": 123.979
+}
+},
+{
+"b": "utama",
+"f": "k6k+sains+sguru",
+"teks": "Kemudian kelas 6K, Makmal Sains untuk menjalankan eksperimen, dan Bilik Selesa Guru.",
+"a": 130.513,
+"z": 137.181,
+"sm": {
+"k6k": 131.606,
+"sains": 132.661,
+"sguru": 135.812
+}
+},
+{
+"b": "utama",
+"f": "tangga",
+"teks": "Tangga ini pula memudahkan pergerakan murid dan guru.",
+"a": 137.681,
+"z": 141.053,
+"sm": {}
+},
+{
+"b": "utama2",
+"f": "pss",
+"teks": "Di deretan bawah, Pusat Sumber Sekolah, gedung ilmu untuk membaca dan mencari maklumat.",
+"a": 141.853,
+"z": 147.687,
+"sm": {}
+},
+{
+"b": "utama2",
+"f": "k2k+k2d+k4k+k3k",
+"teks": "Di sini juga terletaknya kelas 2K, 2D, 4K dan 3K.",
+"a": 148.187,
+"z": 154.133,
+"sm": {
+"k2k": 150.228,
+"k2d": 151.159,
+"k4k": 151.877,
+"k3k": 153.207
+}
+},
+{
+"b": "utama2",
+"f": "iqaf+smurid",
+"teks": "Diikuti Bilik IQAF, dan Bilik Selesa Murid, ruang untuk murid berehat dengan tenang.",
+"a": 154.633,
+"z": 160.197,
+"sm": {
+"iqaf": 155.153,
+"smurid": 156.403
+}
+},
+{
+"b": "bawah",
+"f": "dewan",
+"teks": "Di bahagian bawah pelan, berdirinya Dewan Terbuka, tempat perhimpunan, sukan dan majlis sekolah.",
+"a": 160.997,
+"z": 167.59,
+"sm": {}
+},
+{
+"b": "bawah",
+"f": "komputer",
+"teks": "Di sebelahnya, Makmal Komputer, tempat murid meneroka dunia digital.",
+"a": 168.09,
+"z": 172.781,
+"sm": {}
+},
+{
+"b": "kecemasan",
+"f": "tapak",
+"teks": "Dan akhir sekali, lokasi yang paling penting untuk kita ingat. Tapak Perhimpunan Kecemasan.",
+"a": 173.681,
+"z": 180.677,
+"sm": {}
+},
+{
+"b": "kecemasan",
+"f": "tapak",
+"teks": "Jika loceng kecemasan berbunyi, bertenang, ikut arahan guru, dan berkumpul di sini.",
+"a": 181.177,
+"z": 187.327,
+"sm": {}
+},
+{
+"b": "tutup",
+"f": "semua",
+"teks": "Itulah pelan bangunan sekolah kita. Kenali setiap ruang, jaga bersama-sama, dan sayangi sekolah kita.",
+"a": 188.227,
+"z": 195.628,
+"sm": {}
+},
+{
+"b": "tutup",
+"f": "semua",
+"teks": "Sekolah Kebangsaan Felda Sungai Panching Selatan. Terima kasih.",
+"a": 196.128,
+"z": 201.11,
+"sm": {}
+}
+]
+}
