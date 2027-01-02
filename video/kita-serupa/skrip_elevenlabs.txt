@@ -1,0 +1,63 @@
+[Pembukaan]
+Cikgu: Hai murid-murid! Hari ini, kita kenali rakan dengan dua aktiviti yang seronok.
+Semua: Jom!
+
+[Kita Serupa]
+Cikgu: Aktiviti satu. Kita Serupa!
+Cikgu: Semua murid, berdiri dalam satu bulatan.
+Cikgu: Cikgu akan bertanya soalan. Jika kamu serupa, bergerak ke tengah bulatan.
+Cikgu: Kemudian, tunjukkan aksi atau kongsi cerita. Selepas itu, kembali ke tempat asal.
+
+[Kereta]
+Cikgu: Siapa datang ke sekolah dengan menaiki kereta?
+Ali: Saya! Ayah hantar saya setiap pagi.
+Mei Mei: Saya pun sama! Pin, pin!
+Cikgu: Wah, kita serupa! Sekarang, kembali ke tempat asal.
+
+[Roti]
+Cikgu: Soalan seterusnya. Siapa suka makan roti?
+Aina: Saya suka roti dengan jem.
+Kumar: Saya pula suka roti canai!
+Cikgu: Sama-sama suka roti! Baik, kembali ke tempat asal.
+
+[Basikal]
+Cikgu: Siapa suka berbasikal?
+Awang: Saya berbasikal pada waktu petang.
+Danial: Saya pun suka! Kring, kring!
+Cikgu: Hebat! Jangan lupa pakai topi keledar. Kembali ke tempat asal.
+
+[Giliran kamu]
+Cikgu: Sekarang, giliran kamu pula! Siapa suka bermain dengan rakan?
+Cikgu: Jika suka, bangun dan lompat!
+Semua: Saya!
+Cikgu: Lihat, kita nampak berbeza, tetapi banyak persamaan kita.
+
+[Di Manakah Rakan Saya?]
+Cikgu: Aktiviti dua. Di Manakah Rakan Saya?
+Cikgu: Lihat tempat duduk rakan kita. Dengar soalan, kemudian sebut namanya.
+
+[Hadapan]
+Cikgu: Siapakah yang duduk di hadapan Ali?
+Hana: Saya, Hana!
+Cikgu: Betul! Hana duduk di hadapan Ali.
+
+[Belakang]
+Cikgu: Siapakah yang duduk di belakang Kumar?
+Danial: Saya, Danial!
+Cikgu: Tepat! Danial duduk di belakang Kumar.
+
+[Kiri]
+Cikgu: Siapakah yang duduk di sebelah kiri Mei Mei?
+Cikgu: Mari kita lihat dari belakang Mei Mei.
+Awang: Saya, Awang!
+Cikgu: Pandai! Awang duduk di sebelah kiri Mei Mei.
+
+[Meja guru]
+Cikgu: Siapakah yang duduk di hadapan meja guru?
+Aina: Saya, Aina!
+Cikgu: Ya, betul! Aina duduk di hadapan meja guru.
+
+[Penutup]
+Cikgu: Tahniah, semua! Sekarang, cuba tanya soalan tentang rakan di dalam kelas kamu.
+Cikgu: Kenali rakan, hargai rakan.
+Semua: Jumpa lagi!

@@ -1,0 +1,176 @@
+1
+00:00:00,600 --> 00:00:07,500
+Cikgu: Hai murid-murid! Hari ini, kita kenali
+rakan dengan dua aktiviti yang seronok.
+
+2
+00:00:07,800 --> 00:00:08,606
+Semua: Jom!
+
+3
+00:00:10,456 --> 00:00:14,290
+Cikgu: Aktiviti satu. Kita Serupa!
+
+4
+00:00:14,990 --> 00:00:18,307
+Cikgu: Semua murid, berdiri
+dalam satu bulatan.
+
+5
+00:00:19,807 --> 00:00:26,695
+Cikgu: Cikgu akan bertanya soalan. Jika
+kamu serupa, bergerak ke tengah bulatan.
+
+6
+00:00:27,195 --> 00:00:35,199
+Cikgu: Kemudian, tunjukkan aksi atau kongsi
+cerita. Selepas itu, kembali ke tempat asal.
+
+7
+00:00:36,949 --> 00:00:40,018
+Cikgu: Siapa datang ke sekolah
+dengan menaiki kereta?
+
+8
+00:00:42,318 --> 00:00:45,712
+Ali: Saya! Ayah hantar saya setiap pagi.
+
+9
+00:00:46,012 --> 00:00:49,996
+Mei Mei: Saya pun sama! Pin, pin!
+
+10
+00:00:50,996 --> 00:00:57,094
+Cikgu: Wah, kita serupa!
+Sekarang, kembali ke tempat asal.
+
+11
+00:00:59,544 --> 00:01:04,165
+Cikgu: Soalan seterusnya.
+Siapa suka makan roti?
+
+12
+00:01:06,365 --> 00:01:08,523
+Aina: Saya suka roti dengan jem.
+
+13
+00:01:08,823 --> 00:01:10,556
+Kumar: Saya pula suka roti canai!
+
+14
+00:01:12,056 --> 00:01:17,690
+Cikgu: Sama-sama suka roti!
+Baik, kembali ke tempat asal.
+
+15
+00:01:20,140 --> 00:01:22,090
+Cikgu: Siapa suka berbasikal?
+
+16
+00:01:24,390 --> 00:01:26,485
+Awang: Saya berbasikal pada waktu petang.
+
+17
+00:01:26,785 --> 00:01:29,618
+Danial: Saya pun suka! Kring, kring!
+
+18
+00:01:30,618 --> 00:01:37,582
+Cikgu: Hebat! Jangan lupa pakai topi
+keledar. Kembali ke tempat asal.
+
+19
+00:01:40,332 --> 00:01:46,462
+Cikgu: Sekarang, giliran kamu pula!
+Siapa suka bermain dengan rakan?
+
+20
+00:01:46,862 --> 00:01:49,613
+Cikgu: Jika suka, bangun dan lompat!
+
+21
+00:01:50,113 --> 00:01:51,147
+Semua: Saya!
+
+22
+00:01:53,547 --> 00:01:58,441
+Cikgu: Lihat, kita nampak berbeza,
+tetapi banyak persamaan kita.
+
+23
+00:02:00,291 --> 00:02:04,691
+Cikgu: Aktiviti dua. Di Manakah Rakan Saya?
+
+24
+00:02:05,391 --> 00:02:11,821
+Cikgu: Lihat tempat duduk rakan kita.
+Dengar soalan, kemudian sebut namanya.
+
+25
+00:02:14,871 --> 00:02:17,406
+Cikgu: Siapakah yang duduk di hadapan Ali?
+
+26
+00:02:21,806 --> 00:02:23,724
+Hana: Saya, Hana!
+
+27
+00:02:24,024 --> 00:02:27,925
+Cikgu: Betul! Hana duduk di hadapan Ali.
+
+28
+00:02:30,075 --> 00:02:32,621
+Cikgu: Siapakah yang duduk di belakang Kumar?
+
+29
+00:02:37,021 --> 00:02:38,151
+Danial: Saya, Danial!
+
+30
+00:02:38,451 --> 00:02:42,277
+Cikgu: Tepat! Danial duduk di belakang Kumar.
+
+31
+00:02:44,427 --> 00:02:47,413
+Cikgu: Siapakah yang duduk
+di sebelah kiri Mei Mei?
+
+32
+00:02:47,813 --> 00:02:50,791
+Cikgu: Mari kita lihat dari belakang Mei Mei.
+
+33
+00:02:55,391 --> 00:02:56,513
+Awang: Saya, Awang!
+
+34
+00:02:56,813 --> 00:03:01,259
+Cikgu: Pandai! Awang duduk
+di sebelah kiri Mei Mei.
+
+35
+00:03:03,409 --> 00:03:06,259
+Cikgu: Siapakah yang duduk
+di hadapan meja guru?
+
+36
+00:03:10,659 --> 00:03:12,521
+Aina: Saya, Aina!
+
+37
+00:03:12,821 --> 00:03:17,777
+Cikgu: Ya, betul! Aina
+duduk di hadapan meja guru.
+
+38
+00:03:19,627 --> 00:03:27,322
+Cikgu: Tahniah, semua! Sekarang, cuba tanya
+soalan tentang rakan di dalam kelas kamu.
+
+39
+00:03:27,722 --> 00:03:30,449
+Cikgu: Kenali rakan, hargai rakan.
+
+40
+00:03:30,749 --> 00:03:32,140
+Semua: Jumpa lagi!
