@@ -1,0 +1,179 @@
+SIAPA MENILAI PRODUK BAHARU?
+Skrip penuh ikut watak. Masa dalam [ ] ialah masa baris itu bermula dalam video.
+
+WATAK:
+- JURURAWAT AINA (wanita)
+- AHLI FARMASI (lelaki)
+- JURURAWAT PENDIDIK (wanita)
+- KAKITANGAN BIOMEDIKAL (lelaki)
+- PASUKAN PENJAGAAN LUKA (wanita)
+- JURURAWAT KAWALAN INFEKSI (lelaki)
+- PASUKAN TERAPI (wanita)
+- PENGURUS JURURAWAT (wanita)
+- JURURAWAT WAD SELEPAS PEMBEDAHAN (lelaki)
+
+=== Pembuka (0:00 - 0:33) ===
+
+JURURAWAT AINA:
+[0:00] Hai! Saya Jururawat Aina. Produk baharu sudah sampai ke hospital. Siapa yang patut menilainya?
+[0:11] Bukan seorang, tetapi satu jawatankuasa!
+[0:15] Ini soalannya. Terangkan peranan ahli jawatankuasa yang terlibat dalam penilaian produk dan peralatan baharu, dalam perkhidmatan penjagaan pesakit perioperatif.
+[0:27] Ada lapan peranan. Jom kenal satu demi satu!
+
+=== Peranan pertama, Pharmacists, iaitu ahli farmasi. (0:33 - 0:54) ===
+
+JURURAWAT AINA:
+[0:34] Peranan pertama, Pharmacists, iaitu ahli farmasi.
+
+AHLI FARMASI:
+[0:39] Saya menilai keselamatan dan kesesuaian produk ubat-ubatan.
+[0:43] Saya memastikan produk memenuhi keperluan penggunaan klinikal.
+[0:47] Saya juga memberi penerangan tentang penyimpanan dan pengendalian produk.
+
+JURURAWAT AINA:
+[0:51] Kata kuncinya, ubat.
+
+=== Kedua, Nurse Educators, iaitu jururawat pendidik. (0:54 - 1:16) ===
+
+JURURAWAT AINA:
+[0:55] Kedua, Nurse Educators, iaitu jururawat pendidik.
+
+JURURAWAT PENDIDIK:
+[1:00] Saya memberikan latihan kepada kakitangan mengenai cara penggunaan produk yang betul.
+[1:06] Saya memastikan pengguna memahami fungsi dan langkah keselamatan peralatan.
+
+JURURAWAT AINA:
+[1:12] Kata kuncinya, latihan.
+
+=== Ketiga, Biomedical Staff, iaitu kakitangan biomedikal. (1:16 - 1:39) ===
+
+JURURAWAT AINA:
+[1:16] Ketiga, Biomedical Staff, iaitu kakitangan biomedikal.
+
+KAKITANGAN BIOMEDIKAL:
+[1:21] Saya menilai fungsi, prestasi dan keselamatan teknikal peralatan.
+[1:27] Saya memastikan peralatan berfungsi dengan baik.
+[1:30] Saya juga menilai keperluan penyelenggaraan dan pembaikan peralatan.
+
+JURURAWAT AINA:
+[1:35] Kata kuncinya, teknikal.
+
+=== Keempat, Wound Care Team Members, iaitu pasukan penjagaan luka. (1:39 - 2:01) ===
+
+JURURAWAT AINA:
+[1:40] Keempat, Wound Care Team Members, iaitu pasukan penjagaan luka.
+
+PASUKAN PENJAGAAN LUKA:
+[1:45] Saya menilai keberkesanan produk dalam penjagaan dan rawatan luka.
+[1:50] Saya memastikan produk sesuai dengan keperluan pesakit.
+[1:54] Saya juga memberikan maklum balas tentang kualiti produk.
+
+JURURAWAT AINA:
+[1:58] Kata kuncinya, luka.
+
+=== Kelima, Infection Control Nurses, iaitu jururawat kawalan infeksi. (2:01 - 2:27) ===
+
+JURURAWAT AINA:
+[2:02] Kelima, Infection Control Nurses, iaitu jururawat kawalan infeksi.
+
+JURURAWAT KAWALAN INFEKSI:
+[2:08] Saya menilai risiko jangkitan yang berkaitan dengan penggunaan peralatan atau produk.
+[2:13] Saya memastikan produk mematuhi amalan pencegahan dan kawalan infeksi.
+[2:18] Saya juga menilai kesesuaian produk dari aspek kebersihan, disinfeksi dan pensterilan.
+
+JURURAWAT AINA:
+[2:24] Kata kuncinya, infeksi.
+
+=== Keenam, Occupational Therapy dan Physical Therapy, iaitu pasukan terapi cara kerja dan fisioterapi. (2:27 - 2:55) ===
+
+JURURAWAT AINA:
+[2:28] Keenam, Occupational Therapy dan Physical Therapy, iaitu pasukan terapi cara kerja dan fisioterapi.
+
+PASUKAN TERAPI:
+[2:36] Saya menilai kesesuaian produk berdasarkan aspek fungsi dan keselamatan pesakit.
+[2:41] Saya memastikan peralatan membantu pergerakan dan pemulihan pesakit.
+[2:46] Saya juga memberikan pandangan tentang keselesaan serta ergonomik penggunaan peralatan.
+
+JURURAWAT AINA:
+[2:52] Kata kuncinya, pergerakan.
+
+=== Ketujuh, Nurse Managers, iaitu pengurus jururawat. (2:55 - 3:21) ===
+
+JURURAWAT AINA:
+[2:56] Ketujuh, Nurse Managers, iaitu pengurus jururawat.
+
+PENGURUS JURURAWAT:
+[3:01] Saya menyelaras proses penilaian produk dalam jabatan.
+[3:06] Saya mengumpul maklum balas daripada kakitangan kejururawatan.
+[3:11] Saya juga memastikan produk memenuhi keperluan perkhidmatan dan peruntukan kewangan.
+
+JURURAWAT AINA:
+[3:18] Kata kuncinya, selaras.
+
+=== Kelapan, Nurses from Postsurgical Areas, iaitu jururawat kawasan selepas pembedahan. (3:21 - 3:50) ===
+
+JURURAWAT AINA:
+[3:22] Kelapan, Nurses from Postsurgical Areas, iaitu jururawat kawasan selepas pembedahan.
+
+JURURAWAT WAD SELEPAS PEMBEDAHAN:
+[3:29] Saya menilai kesesuaian produk berdasarkan keperluan penjagaan pesakit selepas pembedahan.
+[3:35] Saya memberikan maklum balas tentang keberkesanan produk dalam penjagaan pesakit.
+[3:40] Saya juga mengenal pasti sebarang masalah yang mungkin berlaku selepas penggunaan produk.
+
+JURURAWAT AINA:
+[3:46] Kata kuncinya, selepas bedah.
+
+=== Ringkasan (3:50 - 4:14) ===
+
+JURURAWAT AINA:
+[3:50] Jom ulang kaji pantas!
+[3:52] Pharmacists, ubat.
+[3:54] Nurse Educators, latihan.
+[3:57] Biomedical Staff, teknikal.
+[4:00] Wound Care Team, luka.
+[4:02] Infection Control Nurses, infeksi.
+[4:06] Terapi, pergerakan.
+[4:08] Nurse Managers, selaras.
+[4:11] Postsurgical Nurses, selepas bedah.
+
+=== Cara ingat (4:14 - 4:36) ===
+
+JURURAWAT AINA:
+[4:15] Susah nak ingat susunannya? Guna ayat ini.
+[4:20] Puan Ema Buka Warung, Ikan Tongkol Menu Popular!
+[4:24] Huruf pertama setiap perkataan mewakili satu peranan.
+[4:28] Sebut sekali lagi! Puan Ema Buka Warung, Ikan Tongkol Menu Popular!
+
+=== Cara jawab (4:36 - 5:02) ===
+
+JURURAWAT AINA:
+[4:36] Untuk menghuraikan tugas, ingat tiga kata kerja ini. Menilai, memastikan dan memberi.
+[4:45] Contohnya, Pharmacists menilai keselamatan produk ubat, memastikan keperluan klinikal dipenuhi, dan memberi penerangan.
+[4:54] Tetapi tidak semua peranan sama. Nurse Managers menyelaras proses dan mengumpul maklum balas.
+
+=== Kuiz 1 (5:02 - 5:20) ===
+
+JURURAWAT AINA:
+[5:03] Masa untuk uji diri! Siapa saya? Saya menilai risiko jangkitan daripada penggunaan produk.
+(diam kira-kira 4 saat, masa untuk pelajar menjawab)
+[5:16] Jawapannya B, Infection Control Nurses.
+
+=== Kuiz 2 (5:20 - 5:35) ===
+
+JURURAWAT AINA:
+[5:21] Soalan kedua. Saya menilai keperluan penyelenggaraan dan pembaikan peralatan.
+(diam kira-kira 4 saat, masa untuk pelajar menjawab)
+[5:31] Jawapannya A, Biomedical Staff.
+
+=== Kuiz 3 (5:35 - 5:50) ===
+
+JURURAWAT AINA:
+[5:36] Soalan terakhir. Saya menyelaras proses penilaian produk dalam jabatan.
+(diam kira-kira 4 saat, masa untuk pelajar menjawab)
+[5:46] Jawapannya C, Nurse Managers.
+
+=== Penutup (5:50 - 6:06) ===
+
+JURURAWAT AINA:
+[5:50] Setiap ahli melihat produk dari sudut yang berbeza. Gabungan mereka membantu menjaga keselamatan pesakit.
+[5:59] Selamat mengulang kaji, dan semoga berjaya dalam peperiksaan!
