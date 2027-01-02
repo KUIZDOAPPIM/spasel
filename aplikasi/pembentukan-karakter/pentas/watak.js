@@ -33,9 +33,9 @@ const W={
  nenek:{k:'sawo',rb:'tudung',tw:'#e6d3a8',baju:'kurung',b1:'#a8d5c0',b2:'#5f9f86',p:1,d:1,cermin:1}};
 
 // lengan dua sendi dari bahu ke sasaran
-function lengan(c,sx,sy,hx,hy,arah,D,kl,tebal){const L=D.d?62:46,dx=hx-sx,dy=hy-sy,d=Math.min(Math.hypot(dx,dy),L*2-1)||1,a=Math.atan2(dy,dx),q=Math.acos(had(d/(2*L),-1,1))*arah,ex=sx+Math.cos(a+q)*L,ey=sy+Math.sin(a+q)*L,tx=sx+Math.cos(a)*d,ty=sy+Math.sin(a)*d,pj=D.baju=='kurung'||D.baju=='panjang';
+function lengan(c,sx,sy,hx,hy,arah,D,kl,tebal){const L=D.d?62:46,dx=hx-sx,dy=hy-sy,d=Math.min(Math.hypot(dx,dy),L*2-1)||1,a=Math.atan2(dy,dx),q=Math.acos(had(d/(2*L),-1,1))*arah,ex=sx+Math.cos(a+q)*L,ey=sy+Math.sin(a+q)*L,tx=sx+Math.cos(a)*d,ty=sy+Math.sin(a)*d,pj=D.baju=='kurung'||D.baju=='panjang'||!!D.kot;
  const gr=(w,f,t)=>{c.lineWidth=w;c.strokeStyle=f;c.beginPath();c.moveTo(sx,sy);if(t)c.lineTo(lin(sx,ex,t),lin(sy,ey,t));else c.quadraticCurveTo(ex,ey,tx,ty);c.stroke()};
- gr(tebal+9,INK);gr(tebal,pj?D.b1:kl);if(!pj){gr(tebal+17,INK,.52);gr(tebal+8,D.b1,.52)}g0(c);bn(c,el(tx,ty,tebal*.68),kl,{t:[tx,ty,14]});return[tx,ty]}
+ gr(tebal+9,INK);gr(tebal,pj?(D.kot||D.b1):(D.lp||kl));if(!pj){gr(tebal+17,INK,.52);gr(tebal+8,D.b1,.52)}g0(c);bn(c,el(tx,ty,tebal*.68),kl,{t:[tx,ty,14]});return[tx,ty]}
 
 /* P: {toleh -1..1, kiri:[x,y], kanan:[x,y] (nisbah bahu; +y ke bawah), mata, mulut 0..1, senyum, jalan (fasa), condong, lompat, duduk, peg:(c,kiri,kanan)=>void, t, benih} */
 function orang(c,nama,x,y,s,P={}){const D=W[nama],[kl,pp]=KULIT[D.k],t=P.t||0,bn0=P.benih??nama.length*3.3,kaki=P.duduk?20:P.rendah?(D.d?58:44):D.d?96:64,tor=D.d?128:92,nafas=Math.sin(t*2.1+bn0)*1.6,to=had((P.toleh||0)+Math.sin(t*.7+bn0)*.06,-1,1);
@@ -47,7 +47,7 @@ function orang(c,nama,x,y,s,P={}){const D=W[nama],[kl,pp]=KULIT[D.k],t=P.t||0,bn
  if(!P.duduk){for(const k of[-1,1]){const f=j!==undefined?Math.sin(j+(k>0?0:Math.PI)):0,a=j!==undefined?Math.max(0,Math.cos(j+(k>0?0:Math.PI)))*16:0,kx=k*20,fx=kx+f*26,fy=-10-a,kn=D.baju=='kurung'||D.skirt||D.baju=='pinafore';
    c.lineWidth=33;c.strokeStyle=INK;c.beginPath();c.moveTo(kx,hip+4);c.lineTo(fx,fy-6);c.stroke();c.lineWidth=24;c.strokeStyle=kn?(D.baju=='kurung'?D.b2:'#fff'):D.b2;c.stroke();g0(c);
    if(P.kakiAyam)bn(c,el(fx+4,fy+2,21,11),kl,{t:[fx,fy,20]});else if(P.selipar){bn(c,rr(fx-20,fy+5,48,9,5),'#ff5d73',{teduh:0});bn(c,el(fx+4,fy,20,10),kl,{t:[fx,fy,20]});c.lineWidth=8;c.strokeStyle='#ff5d73';c.beginPath();c.moveTo(fx-8,fy+4);c.quadraticCurveTo(fx+4,fy-14,fx+16,fy+4);c.stroke();g0(c)}
-   else bn(c,`M${fx-20} ${fy+10}V${fy-4}Q${fx-18} ${fy-16} ${fx-2} ${fy-14}Q${fx+28} ${fy-10} ${fx+30} ${fy+10}Z`,D.d?'#4a3a4f':D.baju=='tshirt'?'#fff':'#39303f',{teduh:0})}}
+   else bn(c,`M${fx-20} ${fy+10}V${fy-4}Q${fx-18} ${fy-16} ${fx-2} ${fy-14}Q${fx+28} ${fy-10} ${fx+30} ${fy+10}Z`,D.kasut||(D.d?'#4a3a4f':0)||(D.baju=='tshirt'?'#fff':'#39303f'),{teduh:0})}}
  // rambut belakang
  const hy=bahuY-50,R=64;
  const kep=()=>{c.translate(0,hy);c.rotate((P.angguk||0)+Math.sin(t*1.1+bn0)*.015)};
@@ -63,12 +63,15 @@ function orang(c,nama,x,y,s,P={}){const D=W[nama],[kl,pp]=KULIT[D.k],t=P.t||0,bn
   if(D.baju=='kemeja'){if(!P.duduk){c.lineWidth=9;c.strokeStyle=D.b2;c.beginPath();c.moveTo(-w,hip+8);c.quadraticCurveTo(0,hip+18,w,hip+8);c.stroke();g0(c)}bn(c,`M-18 ${b}L0 ${b+20}L-24 ${b+22}Z`,'#fff',{teduh:0});bn(c,`M18 ${b}L0 ${b+20}L24 ${b+22}Z`,'#fff',{teduh:0});if(D.tali)bn(c,`M-7 ${b+16}H7L5 ${b+26}L12 ${b+62}L0 ${b+74}L-12 ${b+62}L-5 ${b+26}Z`,D.tali,{teduh:0})}
   if(D.baju=='tshirt'){c.lineWidth=5;c.beginPath();c.arc(0,b-4,20,.3,Math.PI-.3);c.stroke();if(nama=='adam')bintang(c,0,b+46,17,'#fff')}}
  if(D.sampin)bn(c,`M${-w-3} ${hip-30}Q0 ${hip-16} ${w+3} ${hip-30}L${w+8} ${hip+(D.baju=='kurung'?24:30)}Q0 ${hip+44} ${-w-8} ${hip+(D.baju=='kurung'?24:30)}Z`,D.sampin,{t:[0,hip,70]});
+ if(D.baju=='skrub'){if(D.rb!='tudung'){bn(c,`M-17 ${b-4}L0 ${b+30}L17 ${b-4}Q0 ${b+6} -17 ${b-4}Z`,kl,{teduh:0})}c.lineWidth=3.5;c.globalAlpha=.55;c.stroke(new Path2D(`M${-w+10} ${hip-26}H-8V${hip-2}M8 ${hip-2}V${hip-26}H${w-10}`));c.globalAlpha=1;g0(c)}
+ if(D.kot){for(const k of[-1,1]){bn(c,`M${k*15} ${b+1}L${k*(w-7)} ${b-7}Q${k*(w+7)} ${b+14} ${k*(w+11)} ${hip+36}Q${k*32} ${hip+47} ${k*10} ${hip+44}L${k*13} ${b+54}Z`,D.kot,{t:[0,b+70,110]});bn(c,`M${k*15} ${b+1}L${k*30} ${b-5}L${k*33} ${b+28}L${k*13} ${b+54}Z`,'#fff',{teduh:0});c.lineWidth=3.5;c.stroke(new Path2D(`M${k*20} ${hip+2}H${k*42}`));g0(c)}}
  if(D.apron){bn(c,`M-26 ${b+20}H26L32 ${hip-24}Q50 ${hip} 46 ${hip+30}Q0 ${hip+44} -46 ${hip+30}Q-50 ${hip} -32 ${hip-24}Z`,D.apron,{t:[0,b+60,100]})}
  if(P.beg&&!P.kilasBeg){for(const k of[-1,1]){c.lineWidth=17;c.strokeStyle=INK;c.beginPath();c.moveTo(k*24,b-4);c.lineTo(k*31,b+52);c.stroke();c.lineWidth=9;c.strokeStyle=P.beg;c.stroke()}g0(c)}
  const SX=w-7,SY=b+14,lt=(p,k)=>p?[k*SX+p[0],SY+p[1]]:[k*(SX+13)+(j!==undefined?-Math.sin(j+(k>0?Math.PI:0))*-22:0),SY+(D.d?96:72)],tb=D.d?24:21;
  const buatLengan=()=>{const a=lt(P.kiri,-1),q=lt(P.kanan,1),A=lengan(c,-SX,SY,a[0],a[1],P.sikuKiri||1,D,kl,tb),Q=lengan(c,SX,SY,q[0],q[1],P.sikuKanan||-1,D,kl,tb);P.peg&&P.peg(c,A,Q)};
  const tudungDepan=()=>{const tw=D.tw;bn(c,`M-46 ${b-30}Q-62 ${b+14} -50 ${b+34}Q0 ${b+(D.d?76:62)} 50 ${b+34}Q62 ${b+14} 46 ${b-30}Z`,tw,{t:[0,b+10,80]});c.globalAlpha=.25;c.lineWidth=4;c.beginPath();c.moveTo(-6,b+2);c.quadraticCurveTo(4,b+30,24,b+44);c.stroke();c.globalAlpha=1;g0(c)};
  const atas=P.tanganAtas;if(!atas)buatLengan();if(D.rb=='tudung')tudungDepan();
+ if(D.steto){const y=b+(D.rb=='tudung'?26:6);for(const[q,f]of[[11,INK],[5.5,D.steto]]){c.lineWidth=q;c.strokeStyle=f;c.stroke(new Path2D(`M-27 ${y-6}Q-30 ${y+34} -4 ${y+46}M27 ${y-6}Q32 ${y+30} 22 ${y+52}`))}g0(c);bn(c,el(-2,y+48,6),D.steto,{teduh:0});bn(c,el(21,y+60,11),'#dfe6f0',{t:[21,y+60,11]})}
  if(D.tag||D.lencana){bn(c,rr(14,b+(D.d?40:26),26,13,3),D.tag?'#fff':'#ffd23f',{teduh:0})}
  // kepala
  c.save();kep();const gx=to*17;
@@ -101,6 +104,7 @@ function orang(c,nama,x,y,s,P={}){const D=W[nama],[kl,pp]=KULIT[D.k],t=P.t||0,bn
  if(D.cermin){c.lineWidth=5;c.strokeStyle='#8a5a3a';for(const k of[-1,1]){c.beginPath();c.arc(gx+k*23,4,20,0,TAU);c.stroke()}c.beginPath();c.moveTo(gx-3,2);c.lineTo(gx+3,2);c.stroke();g0(c)}
  if(D.topi){bn(c,'M-66 -34C-70 -96 70 -96 66 -34Q0 -52 -66 -34Z',D.topi,{t:[0,-60,70]});bn(c,`M${-50+gx} -40Q${gx} -56 ${50+gx} -40Q${46+gx} -20 ${gx} -24Q${-46+gx} -20 ${-50+gx} -40Z`,D.topi,{teduh:0});bn(c,el(gx,-58,9),'#ffd23f',{teduh:0})}
  if(D.jerami){bn(c,el(0,-40,112,24),'#f0c75e',{t:[0,-40,110]});bn(c,'M-58 -44C-60 -108 60 -108 58 -44Q0 -28 -58 -44Z','#f6d77c',{t:[0,-70,70]});c.lineWidth=11;c.strokeStyle='#c8553d';c.beginPath();c.moveTo(-56,-50);c.quadraticCurveTo(0,-36,56,-50);c.stroke();g0(c)}
+ if(D.capb){bn(c,'M-70 -16C-80 -100 80 -100 70 -16Q0 -50 -70 -16Z',D.capb,{t:[0,-60,80]});c.globalAlpha=.5;c.lineWidth=4;c.stroke(new Path2D('M-66 -28Q0 -60 66 -28'));c.globalAlpha=1;g0(c)}
  if(D.skaf)bn(c,'M-70 -22C-78 -84 -40 -96 0 -96C40 -96 78 -84 70 -22Q0 -58 -70 -22Z',D.skaf,{t:[0,-60,80]});
  c.restore();if(atas)buatLengan();c.restore()}
 

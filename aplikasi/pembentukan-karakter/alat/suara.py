@@ -5,7 +5,8 @@ K = sys.argv[1]; os.makedirs(K, exist_ok=True); PX = os.environ.get("HTTPS_PROXY
 # suara, kadar %, nada Hz, nisbah sampel semula (>1 = lebih muda)
 W = dict(kiki=(Y, -17, 22, 1.11), ibu=(Y, -8, -2, .96), cikgu=(Y, -8, 6, 1), makcik=(Y, -6, -14, .92), aina=(Y, -25, 14, 1.17), mei=(Y, -24, 26, 1.2), adam=(O, -24, 16, 1.24), kavi=(O, -24, 4, 1.21), ayah=(O, -10, -4, .97), pakcik=(O, -8, 6, 1), jiran=(O, -12, -10, .94), kuman=(O, -14, 30, 1.34),
  abang=(O, -14, 6, 1.07), adik=(Y, -22, 32, 1.28), hana=(Y, -24, 4, 1.18), nenek=(Y, -20, -20, .88), mentol=(O, -14, 26, 1.28),
- deta=(Y, -16, 12, 1.1), emir=(O, -24, 20, 1.22), liwei=(O, -24, 8, 1.27), danial=(O, -24, 24, 1.28), datuk=(O, -18, -16, .9))
+ deta=(Y, -16, 12, 1.1), emir=(O, -24, 20, 1.22), liwei=(O, -24, 8, 1.27), danial=(O, -24, 24, 1.28), datuk=(O, -18, -16, .9),
+ aina_j=(Y, -6, 0, 1), farmasi=(O, -7, 4, 1.03), pendidik=(Y, -6, -12, .95), biomed=(O, -8, -8, .94), luka=(Y, -7, 14, 1.06), infeksi=(O, -8, 12, 1.08), terapi=(Y, -6, 24, 1.09), pengurus=(Y, -7, -20, .91), wad=(O, -7, 0, .99))
 FX = dict(deta="aecho=0.9:0.85:8|15:0.34|0.2,")  # sedikit gema logam untuk robot
 G = asyncio.Semaphore(5)
 async def satu(i, w, t):
