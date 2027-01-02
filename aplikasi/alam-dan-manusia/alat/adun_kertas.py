@@ -1,14 +1,15 @@
 """Muzik kalimba + ukulele asal, kesan bunyi kertas (disintesis) dan suara; kemudian kod MP4 dan sari kata.
 python adun_kertas.py <kerja> bunyi | kod <keluaran.mp4>   (FluidR3 GM, lesen MIT)"""
 import json, subprocess, sys, os, mido, numpy as np, soundfile as sf
-K, MOD = sys.argv[1:3]; J = json.load(open(f"{K}/m/sayang.json")); D = J["tempoh"]; BB = J["babak"]; SR = 48000; G = f"{K}/b_sayang"; n = round(D*SR); B = 60/100; BAR = 4*B
+K, MOD = sys.argv[1:3]; VID = os.environ.get("VID", "sayang"); J = json.load(open(f"{K}/m/{VID}.json")); D = J["tempoh"]; BB = J["babak"]; SR = 48000; G = f"{K}/b_{VID}"; n = round(D*SR); B = 60/100; BAR = 4*B
 def lufs(f): e = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr; return float(e[e.rindex("I:")+2:].split()[0])
 AK = [(43, (59, 62, 67)), (40, (59, 64, 67)), (36, (60, 64, 67)), (38, (60, 62, 66)), (43, (59, 62, 67)), (47, (59, 62, 66)), (36, (60, 64, 67)), (38, (57, 62, 66))]  # G Em C D7 | G Bm C D
+BENIH, PENUH, SEPI = 21, ("buka", "ulang", "tutup"), ("kuiz", "s5")
 def muzik():
-    r = np.random.default_rng(21); E = []; SK = [67, 69, 71, 74, 76, 79, 81]; mot = {}
+    r = np.random.default_rng(BENIH); E = []; SK = [67, 69, 71, 74, 76, 79, 81]; mot = {}
     def m(t, c, k, v, d): E.append((max(0, t+float(r.normal(0, .005))), c, int(k), int(np.clip(v+r.normal(0, 4), 8, 110)), d))
     for b in range(int(D/BAR)+1):
-        t = b*BAR; j = next((q["id"] for q in BB if t+.1 < q["z"]), "tutup"); bs, ch = AK[b % 8]; penuh = j in ("buka", "ulang", "tutup"); sepi = j in ("kuiz", "s5")
+        t = b*BAR; j = next((q["id"] for q in BB if t+.1 < q["z"]), "tutup"); bs, ch = AK[b % 8]; penuh = j in PENUH; sepi = j in SEPI
         m(t, 1, bs, 66, B*1.5); m(t+2*B, 1, bs+(7 if b % 2 else 0), 56, B*1.2)
         for q, x in enumerate((0, 1, 1.5, 2.5, 3, 3.5)):
             for i, k in enumerate(ch if q % 2 == 0 else ch[::-1]): m(t+x*B+i*.012, 0, k+12, 46 if x in (0, 2.5) else 34, B*.45)
@@ -65,7 +66,7 @@ def kesan():
     for i, p in enumerate(("laik", "syer", "sabs")): s(w("tutup", 1, p)-.05, ketuk(i), .24); s(w("tutup", 1, p), nada([784, 988, 1175][i], .5), .045)
     s(a("tutup", 2)-.1, urut([784, 988, 1175, 1568, 1976], .08, 1.3), .05); return o[:n]
 def bunyi():
-    muzik(); v, _ = sf.read(f"{K}/sayang.wav"); v = np.pad(v[:n], (0, max(0, n-len(v)))); sf.write(G+"_s1.wav", v, SR); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", G+"_s1.wav", "-af", "highpass=f=85,equalizer=f=3200:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=140", "-ar", str(SR), G+"_s2.wav"], check=True)
+    muzik(); v, _ = sf.read(f"{K}/{VID}.wav"); v = np.pad(v[:n], (0, max(0, n-len(v)))); sf.write(G+"_s1.wav", v, SR); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", G+"_s1.wav", "-af", "highpass=f=85,equalizer=f=3200:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=140", "-ar", str(SR), G+"_s2.wav"], check=True)
     v, _ = sf.read(G+"_s2.wav"); v = np.resize(v, n)*10**((-16-lufs(G+"_s2.wav"))/20); mz, _ = sf.read(G+"_mz.wav"); mz = mz[:n]; mz = np.pad(mz, ((0, n-len(mz)), (0, 0)))*10**((-22-lufs(G+"_mz.wav"))/20); duk = np.ones(n)
     for b in BB:
         for l in b["L"]: duk[max(0, round((l["a"]-.2)*SR)):round((l["z"]+.25)*SR)] = .34
@@ -74,5 +75,5 @@ def bunyi():
     mix = mz*np.interp(np.arange(n), np.arange(len(d))*h, d)[:, None]+(v+kesan())[:, None]; f = round(1.3*SR); mix[-f:] *= (np.linspace(1, 0, f)**1.3)[:, None]
     w = G+"_mix.wav"; sf.write(w, mix, SR, subtype="FLOAT"); subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", w, "-af", f"volume={-14-lufs(w):.2f}dB,aresample=192000,alimiter=limit=0.80:level=0:attack=2:release=60,aresample=48000", "-c:a", "aac", "-b:a", "192k", G+".m4a"], check=True); print("LUFS", lufs(G+".m4a"), flush=True); [os.remove(G+x) for x in ("_s1.wav", "_s2.wav", "_mz.wav", "_mix.wav")]
 def kod():
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{K}/klip/sayang/senarai.txt", "-i", G+".m4a", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "4000k", "-bufsize", "9000k", "-g", "60", "-profile:v", "high", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "copy", "-movflags", "+faststart", sys.argv[3]], check=True); print("SIAP", round(os.path.getsize(sys.argv[3])/1e6, 1), "MB", flush=True)
-dict(bunyi=bunyi, kod=kod)[MOD]()
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{K}/klip/{VID}/senarai.txt", "-i", G+".m4a", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "4000k", "-bufsize", "9000k", "-g", "60", "-profile:v", "high", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "copy", "-movflags", "+faststart", sys.argv[3]], check=True); print("SIAP", round(os.path.getsize(sys.argv[3])/1e6, 1), "MB", flush=True)
+if __name__ == "__main__": dict(bunyi=bunyi, kod=kod)[MOD]()

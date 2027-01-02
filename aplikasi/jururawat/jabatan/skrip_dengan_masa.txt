@@ -1,0 +1,83 @@
+EMPAT JABATAN, SATU PESAKIT
+Skrip penuh dengan masa. Satu pencerita: Jururawat Aina. Masa dalam [ ] ialah masa baris bermula dalam video.
+
+=== Pembuka (0:00 - 0:39) ===
+[0:00] Hai! Saya Jururawat Aina. Selamat datang ke hospital kertas kita!
+[0:08] Hari ini, kita belajar peranan jabatan penjagaan pesakit dalam perkhidmatan perioperatif.
+[0:15] Perioperatif bermaksud sebelum, semasa dan selepas pembedahan.
+[0:20] Ada empat jabatan. A, Patient Care Division. B, Emergency Department. C, Outpatient Department. D, Intensive Care Unit.
+[0:36] Jom masuk, satu demi satu!
+
+=== Patient Care Division (0:39 - 1:29) ===
+[0:40] Jabatan A, Patient Care Division, iaitu wad pesakit.
+[0:45] Pertama, wad menerima pesakit sebelum dan selepas pembedahan.
+[0:50] Kedua, menyediakan pesakit untuk prosedur pembedahan.
+[0:55] Ketiga, memastikan ujian dan persediaan praoperatif sudah lengkap.
+[1:01] Keempat, menyampaikan sejarah perubatan, keadaan pesakit dan keperluan kejururawatan kepada staf dewan bedah.
+[1:09] Kelima, memantau dan merawat pesakit selepas pembedahan.
+[1:14] Keenam, mengekalkan kesinambungan penjagaan semasa pesakit dipindahkan antara jabatan.
+[1:21] Ringkasnya: terima, sedia, lengkapkan, maklum, pantau, sambung.
+
+=== Emergency Department / Trauma Center (1:29 - 2:16) ===
+[1:30] Jabatan B, Emergency Department, atau Trauma Center. Di sini, setiap saat penting!
+[1:39] Pertama, memberi penilaian dan rawatan segera kepada pesakit kecemasan.
+[1:45] Kedua, menstabilkan keadaan awal pesakit yang tenat atau cedera.
+[1:51] Ketiga, memberi resusitasi kecemasan apabila perlu.
+[1:56] Keempat, menyelaras dengan pasukan dewan bedah jika pembedahan kecemasan diperlukan.
+[2:02] Kelima, menyerahkan maklumat penting pesakit kepada pasukan perioperatif.
+[2:08] Ringkasnya: nilai, stabilkan, resusitasi, selaras, serah.
+
+=== Outpatient / Ambulatory Care Department (2:16 - 3:03) ===
+[2:17] Jabatan C, Outpatient, atau Ambulatory Care Department. Pesakit datang dan pulang pada hari yang sama.
+[2:26] Pertama, menerima pesakit untuk day surgery, iaitu pembedahan harian.
+[2:33] Kedua, melengkapkan penilaian dan persediaan praoperatif.
+[2:38] Ketiga, memberi arahan kepada pesakit tentang pembedahan dan penjagaan selepas pembedahan.
+[2:45] Keempat, menyelaras pemindahan pesakit ke dewan bedah.
+[2:50] Kelima, memerhati pesakit selepas pembedahan sebelum pesakit dibenarkan pulang.
+[2:56] Ringkasnya: terima, lengkapkan, ajar, pindah, perhati.
+
+=== Intensive Care Unit (ICU) (3:03 - 3:50) ===
+[3:04] Jabatan D, Intensive Care Unit, atau ICU, iaitu unit rawatan rapi.
+[3:11] Pertama, memberi penjagaan khusus kepada pesakit kritikal.
+[3:16] Kedua, memantau tanda vital dan fungsi fisiologi yang penting.
+[3:22] Ketiga, memberi bantuan ventilasi dan sokongan hayat lain apabila diperlukan.
+[3:28] Keempat, menyediakan pesakit yang memerlukan pembedahan kecemasan atau berisiko tinggi.
+[3:35] Kelima, memantau secara berterusan pesakit selepas pembedahan yang memerlukan rawatan rapi.
+[3:42] Ringkasnya: jaga, pantau, sokong, sedia, teruskan.
+
+=== Kata kunci (3:50 - 4:08) ===
+[3:50] Macam mana nak bezakan keempat-empatnya? Ingat kata kuncinya.
+[3:56] Wad, kesinambungan.
+[3:59] Kecemasan, segera.
+[4:01] Outpatient, pembedahan harian.
+[4:04] ICU, pemantauan rapi.
+
+=== Cara ingat (4:08 - 4:32) ===
+[4:08] Nak ingat susunannya? Sebut ayat ini.
+[4:13] Pak Elias Order Ikan!
+[4:15] P, Patient Care. E, Emergency. O, Outpatient. I, Intensive Care.
+[4:26] Sebut sekali lagi! Pak Elias Order Ikan!
+
+=== Kuiz 1 (4:32 - 4:47) ===
+[4:32] Masa untuk uji diri! Jabatan mana yang menerima pesakit day surgery?
+(diam kira-kira 4 saat, masa untuk pelajar menjawab)
+[4:42] Jawapannya C, Outpatient atau Ambulatory Care.
+
+=== Kuiz 2 (4:47 - 5:01) ===
+[4:48] Soalan kedua. Jabatan mana yang memberi resusitasi kecemasan?
+(diam kira-kira 4 saat, masa untuk pelajar menjawab)
+[4:57] Jawapannya B, Emergency Department.
+
+=== Kuiz 3 (5:01 - 5:15) ===
+[5:02] Soalan ketiga. Jabatan mana yang memberi bantuan ventilasi?
+(diam kira-kira 4 saat, masa untuk pelajar menjawab)
+[5:11] Jawapannya D, Intensive Care Unit.
+
+=== Kuiz 4 (5:15 - 5:30) ===
+[5:16] Soalan terakhir. Jabatan mana yang mengekalkan kesinambungan penjagaan antara jabatan?
+(diam kira-kira 4 saat, masa untuk pelajar menjawab)
+[5:26] Jawapannya A, Patient Care Division.
+
+=== Penutup (5:30 - 5:46) ===
+[5:31] Empat jabatan, satu matlamat. Pesakit selamat sebelum, semasa dan selepas pembedahan.
+[5:39] Selamat mengulang kaji, dan semoga berjaya dalam peperiksaan!
