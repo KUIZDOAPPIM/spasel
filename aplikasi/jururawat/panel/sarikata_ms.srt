@@ -1,0 +1,267 @@
+1
+00:00:00,600 --> 00:00:10,985
+Hai! Saya Jururawat Aina. Produk baharu sudah sampai ke hospital. Siapa yang patut menilainya?
+
+2
+00:00:11,235 --> 00:00:15,010
+Bukan seorang, tetapi satu jawatankuasa!
+
+3
+00:00:15,310 --> 00:00:27,473
+Ini soalannya. Terangkan peranan ahli jawatankuasa yang terlibat dalam penilaian produk dan peralatan baharu, dalam perkhidmatan penjagaan pesakit perioperatif.
+
+4
+00:00:27,873 --> 00:00:32,827
+Ada lapan peranan. Jom kenal satu demi satu!
+
+5
+00:00:34,257 --> 00:00:38,931
+Peranan pertama, Pharmacists, iaitu ahli farmasi.
+
+6
+00:00:39,031 --> 00:00:43,092
+Saya menilai keselamatan dan kesesuaian produk ubat-ubatan.
+
+7
+00:00:43,342 --> 00:00:47,255
+Saya memastikan produk memenuhi keperluan penggunaan klinikal.
+
+8
+00:00:47,505 --> 00:00:51,711
+Saya juga memberi penerangan tentang penyimpanan dan pengendalian produk.
+
+9
+00:00:51,961 --> 00:00:54,259
+Kata kuncinya, ubat.
+
+10
+00:00:55,809 --> 00:01:00,482
+Kedua, Nurse Educators, iaitu jururawat pendidik.
+
+11
+00:01:00,582 --> 00:01:06,430
+Saya memberikan latihan kepada kakitangan mengenai cara penggunaan produk yang betul.
+
+12
+00:01:06,680 --> 00:01:12,357
+Saya memastikan pengguna memahami fungsi dan langkah keselamatan peralatan.
+
+13
+00:01:12,607 --> 00:01:15,364
+Kata kuncinya, latihan.
+
+14
+00:01:16,914 --> 00:01:21,886
+Ketiga, Biomedical Staff, iaitu kakitangan biomedikal.
+
+15
+00:01:21,986 --> 00:01:26,995
+Saya menilai fungsi, prestasi dan keselamatan teknikal peralatan.
+
+16
+00:01:27,245 --> 00:01:30,636
+Saya memastikan peralatan berfungsi dengan baik.
+
+17
+00:01:30,886 --> 00:01:35,547
+Saya juga menilai keperluan penyelenggaraan dan pembaikan peralatan.
+
+18
+00:01:35,797 --> 00:01:38,612
+Kata kuncinya, teknikal.
+
+19
+00:01:40,162 --> 00:01:45,391
+Keempat, Wound Care Team Members, iaitu pasukan penjagaan luka.
+
+20
+00:01:45,491 --> 00:01:50,166
+Saya menilai keberkesanan produk dalam penjagaan dan rawatan luka.
+
+21
+00:01:50,416 --> 00:01:54,211
+Saya memastikan produk sesuai dengan keperluan pesakit.
+
+22
+00:01:54,461 --> 00:01:58,196
+Saya juga memberikan maklum balas tentang kualiti produk.
+
+23
+00:01:58,446 --> 00:02:01,077
+Kata kuncinya, luka.
+
+24
+00:02:02,627 --> 00:02:08,455
+Kelima, Infection Control Nurses, iaitu jururawat kawalan infeksi.
+
+25
+00:02:08,556 --> 00:02:13,376
+Saya menilai risiko jangkitan yang berkaitan dengan penggunaan peralatan atau produk.
+
+26
+00:02:13,627 --> 00:02:18,208
+Saya memastikan produk mematuhi amalan pencegahan dan kawalan infeksi.
+
+27
+00:02:18,459 --> 00:02:24,031
+Saya juga menilai kesesuaian produk dari aspek kebersihan, disinfeksi dan pensterilan.
+
+28
+00:02:24,282 --> 00:02:27,033
+Kata kuncinya, infeksi.
+
+29
+00:02:28,583 --> 00:02:36,341
+Keenam, Occupational Therapy dan Physical Therapy, iaitu pasukan terapi cara kerja dan fisioterapi.
+
+30
+00:02:36,442 --> 00:02:41,744
+Saya menilai kesesuaian produk berdasarkan aspek fungsi dan keselamatan pesakit.
+
+31
+00:02:41,995 --> 00:02:46,458
+Saya memastikan peralatan membantu pergerakan dan pemulihan pesakit.
+
+32
+00:02:46,709 --> 00:02:52,189
+Saya juga memberikan pandangan tentang keselesaan serta ergonomik penggunaan peralatan.
+
+33
+00:02:52,439 --> 00:02:55,285
+Kata kuncinya, pergerakan.
+
+34
+00:02:56,835 --> 00:03:01,402
+Ketujuh, Nurse Managers, iaitu pengurus jururawat.
+
+35
+00:03:01,502 --> 00:03:06,036
+Saya menyelaras proses penilaian produk dalam jabatan.
+
+36
+00:03:06,287 --> 00:03:11,327
+Saya mengumpul maklum balas daripada kakitangan kejururawatan.
+
+37
+00:03:11,578 --> 00:03:17,924
+Saya juga memastikan produk memenuhi keperluan perkhidmatan dan peruntukan kewangan.
+
+38
+00:03:18,175 --> 00:03:20,959
+Kata kuncinya, selaras.
+
+39
+00:03:22,510 --> 00:03:29,248
+Kelapan, Nurses from Postsurgical Areas, iaitu jururawat kawasan selepas pembedahan.
+
+40
+00:03:29,348 --> 00:03:35,250
+Saya menilai kesesuaian produk berdasarkan keperluan penjagaan pesakit selepas pembedahan.
+
+41
+00:03:35,501 --> 00:03:40,469
+Saya memberikan maklum balas tentang keberkesanan produk dalam penjagaan pesakit.
+
+42
+00:03:40,719 --> 00:03:46,221
+Saya juga mengenal pasti sebarang masalah yang mungkin berlaku selepas penggunaan produk.
+
+43
+00:03:46,472 --> 00:03:49,357
+Kata kuncinya, selepas bedah.
+
+44
+00:03:50,608 --> 00:03:52,722
+Jom ulang kaji pantas!
+
+45
+00:03:52,823 --> 00:03:54,866
+Pharmacists, ubat.
+
+46
+00:03:54,886 --> 00:03:57,577
+Nurse Educators, latihan.
+
+47
+00:03:57,597 --> 00:04:00,436
+Biomedical Staff, teknikal.
+
+48
+00:04:00,457 --> 00:04:02,790
+Wound Care Team, luka.
+
+49
+00:04:02,810 --> 00:04:06,095
+Infection Control Nurses, infeksi.
+
+50
+00:04:06,115 --> 00:04:08,428
+Terapi, pergerakan.
+
+51
+00:04:08,448 --> 00:04:11,259
+Nurse Managers, selaras.
+
+52
+00:04:11,279 --> 00:04:14,626
+Postsurgical Nurses, selepas bedah.
+
+53
+00:04:15,597 --> 00:04:20,188
+Susah nak ingat susunannya? Guna ayat ini.
+
+54
+00:04:20,387 --> 00:04:24,232
+Puan Ema Buka Warung, Ikan Tongkol Menu Popular!
+
+55
+00:04:24,732 --> 00:04:28,565
+Huruf pertama setiap perkataan mewakili satu peranan.
+
+56
+00:04:28,765 --> 00:04:35,227
+Sebut sekali lagi! Puan Ema Buka Warung, Ikan Tongkol Menu Popular!
+
+57
+00:04:36,777 --> 00:04:45,017
+Untuk menghuraikan tugas, ingat tiga kata kerja ini. Menilai, memastikan dan memberi.
+
+58
+00:04:45,317 --> 00:04:54,219
+Contohnya, Pharmacists menilai keselamatan produk ubat, memastikan keperluan klinikal dipenuhi, dan memberi penerangan.
+
+59
+00:04:54,520 --> 00:05:02,231
+Tetapi tidak semua peranan sama. Nurse Managers menyelaras proses dan mengumpul maklum balas.
+
+60
+00:05:03,481 --> 00:05:12,483
+Masa untuk uji diri! Siapa saya? Saya menilai risiko jangkitan daripada penggunaan produk.
+
+61
+00:05:16,183 --> 00:05:19,848
+Jawapannya B, Infection Control Nurses.
+
+62
+00:05:21,098 --> 00:05:27,953
+Soalan kedua. Saya menilai keperluan penyelenggaraan dan pembaikan peralatan.
+
+63
+00:05:31,653 --> 00:05:34,760
+Jawapannya A, Biomedical Staff.
+
+64
+00:05:36,011 --> 00:05:42,611
+Soalan terakhir. Saya menyelaras proses penilaian produk dalam jabatan.
+
+65
+00:05:46,311 --> 00:05:49,409
+Jawapannya C, Nurse Managers.
+
+66
+00:05:50,660 --> 00:05:59,008
+Setiap ahli melihat produk dari sudut yang berbeza. Gabungan mereka membantu menjaga keselamatan pesakit.
+
+67
+00:05:59,308 --> 00:06:04,099
+Selamat mengulang kaji, dan semoga berjaya dalam peperiksaan!
